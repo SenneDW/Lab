@@ -50,3 +50,6 @@ next-env.d.ts
 .idea/
 Thumbs.db
 *.log
+
+# shared rules from the Lab hub (a local link, see CLAUDE.md)
+/lab-docs
