@@ -1,8 +1,7 @@
 # Rules for every project
 
-This folder is the source for every repo in the Lab. Each project sees it as `lab-docs/rules/`
-(a link to this folder, created by `bun scripts/sync.ts`), and each project's `CLAUDE.md` loads
-it. Change something here and it applies everywhere at once.
+These rules apply to every app in the Lab monorepo. The root `CLAUDE.md` loads them, also when
+you work inside an app folder. Change something here and it applies everywhere at once.
 
 | File | About |
 |---|---|

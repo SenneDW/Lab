@@ -177,10 +177,10 @@ e-mailadres, en een kleurthema dat je op de ene kiest, krijg je ook op de andere
 
 | | |
 |---|---|
-| 🏛️ **[Formateur](https://formateur.sennedewever.be)** | Bouw je eigen meerderheid met de Belgische verkiezingsuitslag van 2024, zetel per zetel. ([code](https://github.com/SenneDW/Formateur)) |
+| 🏛️ **[Formateur](https://formateur.sennedewever.be)** | Bouw je eigen meerderheid met de Belgische verkiezingsuitslag van 2024, zetel per zetel. ([code](https://github.com/SenneDW/Lab/tree/main/apps/formateur)) |
 
-Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De gedeelde regels
-en de code van de Lab-site staan in [SenneDW/Lab](https://github.com/SenneDW/Lab).
+Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De code van alle
+projecten, de gedeelde regels en de Lab-site staan samen in [SenneDW/Lab](https://github.com/SenneDW/Lab).
 
 ---
 
@@ -218,10 +218,11 @@ voor België, verzameld door de NBB), het tariefbesluit op [notaris.be](https://
 Je hebt [Bun](https://bun.sh) 1.3+ en Node.js 20+ nodig.
 
 ```bash
-git clone https://github.com/SenneDW/Hypotheur.git
-cd Hypotheur
-bun install
-bun dev          # http://localhost:3000
+git clone https://github.com/SenneDW/Lab.git
+cd Lab
+bun install      # alle apps in één keer
+cd apps/hypotheur
+bun dev          # http://localhost:3001
 ```
 
 | Commando | Wat het doet |

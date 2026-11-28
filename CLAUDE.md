@@ -1,17 +1,18 @@
-# Lab (hub)
+# Lab (monorepo)
 
-This folder is the hub repo. `Formateur/` and `Hypotheur/` are git submodules, each its own repo
-with its own `AGENTS.md`: commit project changes inside that folder, then commit the updated
-submodule pointer here. `site/` is the Lab collection site (lab.sennedewever.be).
+One repo for every project in the Lab, as Bun workspaces:
 
-- Shared rules for every project: `docs/conventions.md`.
-- Code that must be identical in every project lives in `shared/`; never edit the copies in the
-  projects. Change `shared/`, run `bun scripts/sync.ts`, commit in each project.
-- The project list for the site is `site/src/lib/projects.ts`; the sync script reads it too.
-- Rules for every project (design, copy, product, code) live in `docs/rules/`. Each project
-  has a gitignored `lab-docs/` junction to `docs/` and a `CLAUDE.md` that imports the rules;
-  `bun scripts/sync.ts` creates missing junctions.
-- Code is copied, not linked: each project builds alone on Vercel.
+- `apps/<name>/`: each app (formateur, hypotheur, netto) and `apps/site/`, the Lab collection site
+  (lab.sennedewever.be). Each app is its own Vercel project with that folder as Root Directory.
+- `packages/shared/`: code every app uses, imported as `@lab/shared/theme`,
+  `@lab/shared/theme-store` and `@lab/shared/lab-link`. Edit it once there; never copy it into an
+  app. Apps list it in `transpilePackages` and in an `@source` line in `globals.css`.
+- Shared rules for every project: `docs/conventions.md` and `docs/rules/` (imported below; Claude
+  Code also loads this file when working inside an app folder).
+- The project list for the site is `apps/site/src/lib/projects.ts`; `bun scripts/sync.ts` reads it
+  to copy each app's README images into the site.
+- Run `bun install` once at the root. `bun run lint`, `bun run typecheck` and `bun run test` at the
+  root run them in every workspace; inside an app folder they run for that app only.
 
 @docs/rules/README.md
 @docs/rules/product.md

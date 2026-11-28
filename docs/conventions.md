@@ -10,6 +10,8 @@ Vitest · Biome. Next 16 differs from older versions: read the guide in
 
 ## Commands
 
+Run `bun install` once at the repo root (Bun workspaces). Inside an app folder:
+
 | Command | What it does |
 |---|---|
 | `bun dev` | Dev server |
@@ -25,22 +27,27 @@ Vitest · Biome. Next 16 differs from older versions: read the guide in
 | Formateur | 3000 |
 | Hypotheur | 3001 |
 | Lab site | 3002 |
+| Netto | 3003 |
 
 A new project takes the next free port.
 
+`bun run lint`, `bun run typecheck` and `bun run test` at the root run them in every workspace.
+
 ## Deploys and domains
 
-Each project is its own Vercel project. A push to `main` with `[deploy]` in the commit message
-goes live on `<project>.sennedewever.be`; other pushes are skipped (see
+Each app is its own Vercel project, connected to this repo with **Root Directory**
+`apps/<name>`. A push to `main` with `[deploy]` in the commit message goes live on
+`<project>.sennedewever.be`, but only for the apps whose folder (or `packages/`, or the root
+`package.json`/`bun.lock`) changed since their last deploy; other pushes are skipped (see
 [rules/code.md](rules/code.md#deploys)). The same goes for preview URLs on other branches.
 
-The Lab site is the Vercel project `lab` with **Root Directory** `site`. It has two domains:
+The Lab site is the Vercel project `lab` with **Root Directory** `apps/site`. It has two domains:
 `lab.sennedewever.be` (the main address; canonical links point there) and `sennedewever.be`.
 Set `sennedewever.be` up in Vercel as a redirect to `lab.sennedewever.be`, or let it show the same
 site; if the root domain later gets its own homepage, just remove it here.
 
-The site doesn't need the submodules to build: `bun scripts/sync.ts` copies the screenshots to
-`site/public/projecten/`, and those are committed.
+Next.js only serves the site's own `public/` folder, so `bun scripts/sync.ts` copies each app's
+hero and screenshots to `apps/site/public/projecten/`, and those copies are committed.
 
 ## What the projects share
 
@@ -52,15 +59,10 @@ The site doesn't need the submodules to build: `bun scripts/sync.ts` copies the 
   a *Meer uit het Lab* section listing the other projects, with a link to lab.sennedewever.be and
   the Lab repo. When a project is added, update that section in every README.
 
-## Docs linked, code copied
+## One repo, one copy of everything
 
-- **Docs and rules: a link.** Each project has a `lab-docs/` folder that points to `docs/` in the
-  hub (a junction on Windows, which needs no admin rights). What you change here shows up in
-  every project right away, and each project's `CLAUDE.md` loads [the rules](rules/README.md).
-  The link is in each project's `.gitignore`: it only exists on a computer with the hub.
-- **Shared code: a copy.** Each project builds on its own on Vercel, with only its own repo; a
-  link to `../shared` doesn't exist there. So shared code lives once in `shared/` and
-  `scripts/sync.ts` copies it into each project.
-
-`bun scripts/sync.ts` creates missing links and updates the copies; `--check` only reports what
-is out of sync.
+- **Docs and rules:** `docs/` at the root. The root `CLAUDE.md` loads [the rules](rules/README.md),
+  and Claude Code reads it from inside every app folder too.
+- **Shared code:** the workspace package `packages/shared` (`@lab/shared`). Apps import it, so a
+  change there reaches every app in the same commit. Next.js compiles it through
+  `transpilePackages`, and each `globals.css` has an `@source` line so Tailwind sees its classes.

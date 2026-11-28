@@ -155,10 +155,10 @@ e-mailadres, en een kleurthema dat je op de ene kiest, krijg je ook op de andere
 
 | | |
 |---|---|
-| 🏡 **[Hypotheur](https://hypotheur.sennedewever.be)** | Je eerste woning in België: weet wat je kan kopen, tot op de cent berekend. ([code](https://github.com/SenneDW/Hypotheur)) |
+| 🏡 **[Hypotheur](https://hypotheur.sennedewever.be)** | Je eerste woning in België: weet wat je kan kopen, tot op de cent berekend. ([code](https://github.com/SenneDW/Lab/tree/main/apps/hypotheur)) |
 
-Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De gedeelde regels
-en de code van de Lab-site staan in [SenneDW/Lab](https://github.com/SenneDW/Lab).
+Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De code van alle
+projecten, de gedeelde regels en de Lab-site staan samen in [SenneDW/Lab](https://github.com/SenneDW/Lab).
 
 ---
 
@@ -209,9 +209,10 @@ De tests controleren dat de zetels in `elections.ts` exact overeenkomen met de o
 Je hebt [Bun](https://bun.sh) 1.3+ en Node.js 20+ nodig.
 
 ```bash
-git clone https://github.com/SenneDW/Formateur.git
-cd Formateur
-bun install
+git clone https://github.com/SenneDW/Lab.git
+cd Lab
+bun install      # alle apps in één keer
+cd apps/formateur
 bun dev          # http://localhost:3000
 ```
 

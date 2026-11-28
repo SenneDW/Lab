@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="site/public/hero.svg" alt="Lab: kleine webapps die één vraag goed beantwoorden. Formateur en Hypotheur." width="100%">
+  <img src="apps/site/public/hero.svg" alt="Lab: kleine webapps die één vraag goed beantwoorden. Formateur en Hypotheur." width="100%">
 </p>
 
 <h3 align="center">Kleine webapps die één vraag goed beantwoorden. 🧪</h3>
@@ -30,22 +30,22 @@ kleurkeuze van de ene app naar de andere.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://formateur.sennedewever.be"><img src="site/public/projecten/formateur/hero.svg" alt="Formateur" width="100%"></a>
+      <a href="https://formateur.sennedewever.be"><img src="apps/site/public/projecten/formateur/hero.svg" alt="Formateur" width="100%"></a>
       <h3>🏛️ <a href="https://formateur.sennedewever.be">Formateur</a></h3>
       <p><b>Welke regering is er mogelijk?</b> Kies partijen in de Kamer, het Vlaams, Waals of
       Brussels Parlement en zie meteen of je coalitie een meerderheid haalt, met de officiële
       uitslag van 9 juni 2024.</p>
       <p><a href="https://formateur.sennedewever.be">Open de app</a> ·
-      <a href="https://github.com/SenneDW/Formateur">Broncode</a></p>
+      <a href="apps/formateur">Broncode</a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://hypotheur.sennedewever.be"><img src="site/public/projecten/hypotheur/hero.svg" alt="Hypotheur" width="100%"></a>
+      <a href="https://hypotheur.sennedewever.be"><img src="apps/site/public/projecten/hypotheur/hero.svg" alt="Hypotheur" width="100%"></a>
       <h3>🏡 <a href="https://hypotheur.sennedewever.be">Hypotheur</a></h3>
       <p><b>Wat kan ik kopen?</b> Vul in wat je verdient en gespaard hebt, en zie hoeveel je
       eerste woning in België mag kosten, mét registratierechten, notariskosten en de rente
       van vandaag.</p>
       <p><a href="https://hypotheur.sennedewever.be">Open de app</a> ·
-      <a href="https://github.com/SenneDW/Hypotheur">Broncode</a></p>
+      <a href="apps/hypotheur">Broncode</a></p>
     </td>
   </tr>
 </table>
@@ -67,39 +67,36 @@ kleurkeuze van de ene app naar de andere.
 
 ### Hoe deze repo werkt
 
-Dit is de **hub**. Elk project is een eigen repo en zit hier als git submodule in. Daarnaast
-staan hier de regels die voor elk project gelden, de code die ze delen en de Lab-site.
+Alle projecten zitten in deze ene repo, als Bun-workspaces. Daarnaast staan hier de regels die
+voor elk project gelden, de code die ze delen en de Lab-site.
 
 ```
-Formateur/        submodule → github.com/SenneDW/Formateur
-Hypotheur/        submodule → github.com/SenneDW/Hypotheur
-site/             de Lab-site (Next.js) voor lab.sennedewever.be
+apps/formateur/   Formateur (formateur.sennedewever.be)
+apps/hypotheur/   Hypotheur (hypotheur.sennedewever.be)
+apps/netto/       Netto (in opbouw)
+apps/site/        de Lab-site voor lab.sennedewever.be
+packages/shared/  code die elke app gebruikt (@lab/shared: thema, Lab-link)
 docs/             afspraken voor alle projecten (in het Engels)
-  rules/          product, design, copy en code: de regels voor elke repo
-shared/           code die in elk project identiek moet zijn (theme-store.ts)
-scripts/sync.ts   houdt alles gelijk (zie hieronder)
+  rules/          product, design, copy en code: de regels voor elke app
+scripts/sync.ts   kopieert de screenshots van elke app naar de site
 ```
 
-**Regels op één plek.** Elk project heeft een map `lab-docs/` die naar `docs/` hier wijst, en
-een `CLAUDE.md` die de regels inlaadt. Pas je iets aan in `docs/rules/`, dan geldt het meteen
-voor elke repo.
+**Alles op één plek.** Gedeelde code is een gewoon pakket dat elke app importeert, en de regels in
+`docs/rules/` gelden meteen voor elke app. Eén wijziging, één commit.
 
 ### Aan de slag
 
 ```powershell
-git clone --recursive https://github.com/SenneDW/Lab.git
+git clone https://github.com/SenneDW/Lab.git
 cd Lab
-bun scripts/sync.ts
+bun install
 ```
-
-`sync.ts` maakt de `lab-docs/`-koppelingen in elk project, kopieert `shared/` naar elk project
-en de screenshots naar de site. Met `--check` kijkt hij alleen na of alles gelijk loopt.
 
 | Commando | Wat het doet |
 |---|---|
-| `bun scripts/sync.ts` | Koppelingen maken, gedeelde code en screenshots kopiëren |
-| `bun scripts/sync.ts --check` | Nakijken of alles gelijk loopt |
-| `cd site; bun dev` | De Lab-site op http://localhost:3002 |
+| `bun run lint` / `typecheck` / `test` | Nakijken in elke app tegelijk |
+| `cd apps/formateur; bun dev` | Eén app lokaal draaien (poorten: zie [afspraken](docs/conventions.md)) |
+| `bun scripts/sync.ts` | Screenshots van de apps naar de site kopiëren (`--check` kijkt alleen na) |
 
 ### Documentatie
 
@@ -110,9 +107,9 @@ en de screenshots naar de site. Met `--check` kijkt hij alleen na of alles gelij
 
 ### Deployen
 
-De Lab-site is het Vercel-project `lab` met Root Directory `site`. Een push naar `main` gaat
+De Lab-site is het Vercel-project `lab` met Root Directory `apps/site`. Een push naar `main` gaat
 live op [lab.sennedewever.be](https://lab.sennedewever.be); `sennedewever.be` en
-`www.sennedewever.be` sturen door naar daar (zie [`site/next.config.ts`](site/next.config.ts)).
+`www.sennedewever.be` sturen door naar daar (zie [`apps/site/next.config.ts`](apps/site/next.config.ts)).
 De DNS staat bij Cloudflare.
 
 </details>

@@ -1,13 +1,7 @@
 @AGENTS.md
 
-# Shared rules (Lab hub)
+# Lab rules
 
-This project is part of the Lab hub (github.com/SenneDW/Lab). The rules below apply to every
-project in it. `lab-docs/` is a local link to the hub's `docs/` folder: change the rules there,
-not here. If `lab-docs/` is missing, run `bun scripts/sync.ts` in the hub.
-
-@lab-docs/rules/README.md
-@lab-docs/rules/product.md
-@lab-docs/rules/design.md
-@lab-docs/rules/copy.md
-@lab-docs/rules/code.md
+This app lives in the Lab monorepo (`apps/hypotheur`). The rules for every app are in the repo root:
+`CLAUDE.md` there imports `docs/rules/`, and Claude Code loads it from here too. Shared code is
+the `@lab/shared` package in `packages/shared`; edit it there, never copy it into this app.

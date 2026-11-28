@@ -20,12 +20,13 @@ docs/             hero.svg and screenshots for the README and the Lab site
 - Calculations are pure functions in `src/lib/`, separate from React, with tests next to them
   (`*.test.ts`).
 - Generated data comes from a script in `scripts/`; never edit it by hand.
-- `src/lib/theme-store.ts` comes from the hub (`shared/`): change it there, then run
-  `bun scripts/sync.ts`.
+- Code every app uses lives in `packages/shared` and is imported as `@lab/shared/…` (theme,
+  theme store, Lab link). Change it there; never copy it into an app.
 
 ## Checks before a commit
 
-`bun run lint`, `bun run typecheck`, `bun run test` (not `bun test`) and, for visible changes, a
+`bun run lint`, `bun run typecheck`, `bun run test` (not `bun test`; at the repo root they run in
+every workspace, which you need after a change in `packages/`) and, for visible changes, a
 check in the browser: light and dark, desktop and mobile.
 
 ## Commits
@@ -35,9 +36,9 @@ check in the browser: light and dark, desktop and mobile.
   what the user notices: `feat: show the party chair on party cards`.
 - Types: `feat` (something new for the user), `fix` (a bug), `docs`, `style` (formatting only),
   `refactor`, `perf`, `test`, `build` (dependencies, build setup), `ci`, `chore` (anything
-  else, such as a submodule bump or synced shared files).
-- Scope when it helps: the area of the app (`feat(kaart): …`) or, in the hub, the folder
-  (`docs(rules): …`, `chore(site): …`).
+  else, such as synced images).
+- Scope: the app (`feat(formateur): …`, `fix(site): …`), `shared` for `packages/shared`, or the
+  folder for the rest (`docs(rules): …`). One app per commit where you can.
 - A breaking change gets `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` line in the
   body explaining what to do.
 - One topic per commit. Never commit secrets (`.env`).
@@ -45,16 +46,20 @@ check in the browser: light and dark, desktop and mobile.
 
 ## Deploys
 
-Every push reaches Vercel, but it doesn't always build (a `vercel.json` decides):
+Every app is its own Vercel project on this one repo (Root Directory `apps/<name>`). Every push
+reaches all of them, but each one's `vercel.json` decides whether it builds:
 
-- **Projects (Formateur, Hypotheur, …):** only builds when the commit message contains
-  `[deploy]`, lowercase, for example `feat: show the party chair on party cards [deploy]`.
-  Without it, the push is skipped and the live site stays as it was. The next `[deploy]` push
-  builds everything since. Only add it when the user asks for a deploy.
-  To deploy without a code change: `git commit --allow-empty -m "chore: deploy [deploy]"`.
-- **Lab site (hub):** builds whenever a push changes something in `site/`; pushes that only
-  touch `docs/`, `shared/`, `scripts/` or a submodule are skipped.
-- New project: copy `vercel.json` from an existing project.
+- **Projects (Formateur, Hypotheur, Netto, …):** build only when the commit message contains
+  `[deploy]`, lowercase, **and** something changed since that app's last deploy in its own
+  folder, `packages/`, or the root `package.json`/`bun.lock`. Example:
+  `feat(formateur): show the party chair on party cards [deploy]`. Without `[deploy]`, the push
+  is skipped and the live sites stay as they were; the next `[deploy]` push builds everything
+  since. Only add it when the user asks for a deploy.
+  To deploy what is already committed: `git commit --allow-empty -m "chore: deploy [deploy]"`.
+  It builds only the apps that changed since their last deploy.
+- **Lab site:** builds whenever a push changes something in `apps/site/`, `packages/` or the root
+  `package.json`/`bun.lock`; no `[deploy]` needed.
+- New project: copy `vercel.json` from an existing app.
 
 ## Public repos
 

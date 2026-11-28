@@ -19,7 +19,7 @@ already exists.
 ## Every app has
 
 - A live address at `<name>.sennedewever.be`.
-- A link back to the Lab (lab.sennedewever.be): `<LabLink />` (from `shared/lab-link.tsx`) in
+- A link back to the Lab (lab.sennedewever.be): `<LabLink />` (from `@lab/shared/lab-link`) in
   the nav bar next to the theme toggle, plus a line in the footer. And the shared theme
   (see [design.md](design.md)).
 - A README that is a Dutch product page: `docs/hero.svg` at the top (1200 × 420), a
