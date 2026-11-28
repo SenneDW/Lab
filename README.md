@@ -74,14 +74,14 @@ staan hier de regels die voor elk project gelden, de code die ze delen en de Lab
 Formateur/        submodule → github.com/SenneDW/Formateur
 Hypotheur/        submodule → github.com/SenneDW/Hypotheur
 site/             de Lab-site (Next.js) voor lab.sennedewever.be
-docs/             afspraken voor alle projecten
-  regels/         product, design, teksten en code: de regels voor elke repo
+docs/             afspraken voor alle projecten (in het Engels)
+  rules/          product, design, copy en code: de regels voor elke repo
 shared/           code die in elk project identiek moet zijn (theme-store.ts)
 scripts/sync.ts   houdt alles gelijk (zie hieronder)
 ```
 
 **Regels op één plek.** Elk project heeft een map `lab-docs/` die naar `docs/` hier wijst, en
-een `CLAUDE.md` die de regels inlaadt. Pas je iets aan in `docs/regels/`, dan geldt het meteen
+een `CLAUDE.md` die de regels inlaadt. Pas je iets aan in `docs/rules/`, dan geldt het meteen
 voor elke repo.
 
 ### Aan de slag
@@ -103,10 +103,10 @@ en de screenshots naar de site. Met `--check` kijkt hij alleen na of alles gelij
 
 ### Documentatie
 
-- [Regels voor alle projecten](docs/regels/README.md): product, design, teksten, code
-- [Afspraken](docs/afspraken.md): stack, poorten, deployen en domeinen
-- [Gedeeld thema](docs/thema.md): één kleurkeuze voor alle sites op sennedewever.be
-- [Een nieuw project toevoegen](docs/nieuw-project.md)
+- [Regels voor alle projecten](docs/rules/README.md): product, design, copy, code
+- [Afspraken](docs/conventions.md): stack, poorten, deployen en domeinen
+- [Gedeeld thema](docs/theme.md): één kleurkeuze voor alle sites op sennedewever.be
+- [Een nieuw project toevoegen](docs/new-project.md)
 
 ### Deployen
 
