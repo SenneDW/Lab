@@ -65,6 +65,8 @@ export type PartyProfile = {
    * order). A rough estimate, like `economic`.
    */
   social: number;
+  /** Current party chair(s). */
+  chair: string;
   /** Political family / ideology. */
   family: string;
   /** Where the party runs candidates. */
@@ -82,6 +84,7 @@ const pvdaPtb: PartyProfile = {
   position: "Radicaal links",
   economic: 5,
   social: 22,
+  chair: "Raoul Hedebouw",
   family: "Marxisme, socialisme",
   region: "Heel België",
   founded: "1979",
@@ -99,6 +102,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Links",
     economic: 25,
     social: 8,
+    chair: "Marie-Colline Leroy en Gilles Vanden Burre",
     family: "Groene politiek",
     region: "Wallonië en Brussel",
     founded: "1980",
@@ -111,6 +115,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Links",
     economic: 27,
     social: 6,
+    chair: "Aimen Horch",
     family: "Groene politiek",
     region: "Vlaanderen en Brussel",
     founded: "1979 (als Agalev)",
@@ -123,6 +128,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrumlinks",
     economic: 18,
     social: 25,
+    chair: "Paul Magnette",
     family: "Sociaaldemocratie",
     region: "Wallonië en Brussel",
     founded: "1978",
@@ -135,6 +141,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrumlinks",
     economic: 33,
     social: 30,
+    chair: "Conner Rousseau",
     family: "Sociaaldemocratie",
     region: "Vlaanderen en Brussel",
     founded: "1978 (als SP)",
@@ -147,6 +154,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrumlinks",
     economic: 35,
     social: 65,
+    chair: "Fouad Ahidar",
     family: "Gemeenschapspartij",
     region: "Brussel",
     founded: "2024",
@@ -159,6 +167,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrum",
     economic: 52,
     social: 20,
+    chair: "Sophie Rohonyi",
     family: "Sociaal-liberalisme, francofonie",
     region: "Brussel en Wallonië",
     founded: "1964 (als FDF)",
@@ -171,6 +180,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrum",
     economic: 46,
     social: 50,
+    chair: "Yvan Verougstraete",
     family: "Centrisme, christendemocratie",
     region: "Wallonië en Brussel",
     founded: "1945 (als PSC)",
@@ -183,6 +193,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrum",
     economic: 52,
     social: 58,
+    chair: "Sammy Mahdi",
     family: "Christendemocratie",
     region: "Vlaanderen en Brussel",
     founded: "1945 (als CVP)",
@@ -195,6 +206,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrumrechts",
     economic: 78,
     social: 15,
+    chair: "Frédéric De Gucht",
     family: "Liberalisme",
     region: "Vlaanderen en Brussel",
     founded: "1961 (als PVV)",
@@ -207,6 +219,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Centrumrechts",
     economic: 82,
     social: 52,
+    chair: "Georges-Louis Bouchez",
     family: "Liberalisme",
     region: "Wallonië en Brussel",
     founded: "2002",
@@ -219,6 +232,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Rechts",
     economic: 75,
     social: 72,
+    chair: "Valerie Van Peel",
     family: "Vlaams-nationalisme, conservatisme",
     region: "Vlaanderen en Brussel",
     founded: "2001",
@@ -231,6 +245,7 @@ export const profiles: Record<PartyId, PartyProfile> = {
     position: "Extreemrechts",
     economic: 58,
     social: 92,
+    chair: "Tom Van Grieken",
     family: "Vlaams-nationalisme, rechts-populisme",
     region: "Vlaanderen en Brussel",
     founded: "1978 (als Vlaams Blok)",

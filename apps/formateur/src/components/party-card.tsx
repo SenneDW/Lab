@@ -3,7 +3,7 @@ import { type PartyId, parties } from "@/lib/elections";
 import { economicLabel, profiles, socialLabel } from "@/lib/party-profiles";
 import { cn } from "@/lib/utils";
 
-const W = 340;
+const W = 380;
 const PAD = 16;
 const INNER = W - PAD * 2;
 
@@ -204,7 +204,7 @@ export function PartyCard({
 
   const header = 66;
   const factsY = header + AXIS_H * 3 + 20;
-  const themesY = factsY + 116;
+  const themesY = factsY + 152;
   const { pills, rows } = pillRows(p.themes, 11, 9, 6);
   const pillH = 22;
   const blurbY = themesY + 14 + rows * (pillH + 6) + 14;
@@ -297,15 +297,21 @@ export function PartyCard({
         />
 
         {/* Facts */}
-        <Fact x={PAD} y={factsY} label="Stroming" value={p.family} />
-        <Fact x={PAD} y={factsY + 36} label="Opgericht" value={p.founded} />
+        <Fact
+          x={PAD}
+          y={factsY}
+          label={p.chair.includes(" en ") ? "Voorzitters" : "Voorzitter"}
+          value={p.chair}
+        />
+        <Fact x={PAD} y={factsY + 36} label="Stroming" value={p.family} />
+        <Fact x={PAD} y={factsY + 72} label="Opgericht" value={p.founded} />
         <Fact
           x={PAD + INNER / 2 + 4}
-          y={factsY + 36}
+          y={factsY + 72}
           label="Actief in"
           value={p.region}
         />
-        <Fact x={PAD} y={factsY + 72} label="Europees" value={p.euGroup} />
+        <Fact x={PAD} y={factsY + 108} label="Europees" value={p.euGroup} />
 
         {/* Known for */}
         <text
