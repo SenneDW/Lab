@@ -50,20 +50,23 @@ export function ProjectCard({
         </div>
         <p className="font-medium">{project.tagline}</p>
         <p className="text-sm text-muted-foreground">{project.description}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
-            >
-              {tag}
-            </span>
-          ))}
+        {/* On mobile the button sits under the tags, so a long tag row can't push it around. */}
+        <div className="mt-auto flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md bg-secondary px-2 py-0.5 text-xs text-secondary-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
           <a
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            className="relative z-10 ml-auto inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:ml-auto"
           >
             Open
             <ArrowUpRight className="size-4" />
