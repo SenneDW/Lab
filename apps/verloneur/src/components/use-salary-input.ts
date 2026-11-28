@@ -31,6 +31,7 @@ function writeUrl(input: SalaryInput) {
  */
 export function useSalaryInput() {
   const [input, setInput] = useState<SalaryInput>(DEFAULT_INPUT);
+  const [restored, setRestored] = useState(false);
 
   useEffect(() => {
     let query = window.location.search;
@@ -41,18 +42,19 @@ export function useSalaryInput() {
         query = "";
       }
     }
-    const restored = parseInput(new URLSearchParams(query));
-    setInput(restored);
-    writeUrl(restored);
+    setInput(parseInput(new URLSearchParams(query)));
+    setRestored(true);
   }, []);
 
+  // Write the URL after rendering, never inside a state update: Next's router
+  // listens to replaceState and must not update while this component renders.
+  useEffect(() => {
+    if (restored) writeUrl(input);
+  }, [input, restored]);
+
   const update = useCallback((patch: Partial<SalaryInput>) => {
-    setInput((current) => {
-      // Defaults first, so a field added later is never missing.
-      const next = { ...DEFAULT_INPUT, ...current, ...patch };
-      writeUrl(next);
-      return next;
-    });
+    // Defaults first, so a field added later is never missing.
+    setInput((current) => ({ ...DEFAULT_INPUT, ...current, ...patch }));
   }, []);
 
   return [input, update] as const;
