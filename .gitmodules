@@ -1,6 +1,0 @@
-[submodule "Formateur"]
-	path = Formateur
-	url = https://github.com/SenneDW/Formateur.git
-[submodule "Hypotheur"]
-	path = Hypotheur
-	url = https://github.com/SenneDW/Hypotheur.git
