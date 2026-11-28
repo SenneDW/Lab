@@ -54,6 +54,15 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
     [items],
   );
 
+  const groups = useMemo(() => {
+    const map = new Map<string, GlossaryItem[]>();
+    for (const item of items) {
+      const l = letterOf(item.term);
+      map.set(l, [...(map.get(l) ?? []), item]);
+    }
+    return map;
+  }, [items]);
+
   const words = fold(query).split(/\s+/).filter(Boolean);
   const shown =
     words.length === 0
@@ -71,7 +80,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-2">
+      <div className="grid max-w-2xl gap-2">
         <label className="relative block">
           <span className="sr-only">Zoek een begrip</span>
           <Search
@@ -118,37 +127,77 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
         </p>
       </div>
 
-      {words.length === 0 && (
-        <nav aria-label="Snel naar" className="flex flex-wrap gap-1.5">
-          {items.map((e) => (
-            <a
-              key={e.id}
-              href={`#${e.id}`}
-              className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground hover:bg-primary hover:text-primary-foreground"
-            >
-              {e.term}
-            </a>
-          ))}
-        </nav>
-      )}
-
-      <dl className="grid gap-3 sm:grid-cols-2">
-        {shown.map((e) => (
-          <div
-            key={e.id}
-            id={e.id}
-            className="flex scroll-mt-24 flex-col gap-1.5 rounded-xl border bg-card p-4 target:border-primary target:ring-2 target:ring-primary/30"
-          >
-            <dt className="font-semibold text-primary">{e.term}</dt>
-            <dd className="text-sm leading-relaxed">{e.short}</dd>
-            {e.more && (
-              <dd className="text-sm leading-relaxed text-muted-foreground">
-                {e.more}
-              </dd>
+      {words.length === 0 ? (
+        <>
+          <nav aria-label="Snel naar letter" className="flex flex-wrap gap-1">
+            {ALPHABET.map((l) =>
+              groups.has(l) ? (
+                <a
+                  key={l}
+                  href={`#letter-${l}`}
+                  className="grid size-7 place-items-center rounded-md bg-secondary text-sm font-medium text-secondary-foreground hover:bg-primary hover:text-primary-foreground"
+                >
+                  {l}
+                </a>
+              ) : (
+                <span
+                  key={l}
+                  aria-hidden
+                  className="grid size-7 place-items-center text-sm text-muted-foreground/40"
+                >
+                  {l}
+                </span>
+              ),
             )}
-          </div>
-        ))}
-      </dl>
+          </nav>
+
+          {[...groups].map(([letter, group]) => (
+            <section
+              key={letter}
+              id={`letter-${letter}`}
+              aria-labelledby={`letter-${letter}-title`}
+              className="grid scroll-mt-24 gap-3"
+            >
+              <h2
+                id={`letter-${letter}-title`}
+                className="text-lg font-semibold text-muted-foreground"
+              >
+                {letter}
+              </h2>
+              <TermList items={group} />
+            </section>
+          ))}
+        </>
+      ) : (
+        <TermList items={shown} />
+      )}
     </div>
+  );
+}
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+/** First letter without accents, so a term starting with É files under E. */
+const letterOf = (term: string) => fold(term).charAt(0).toUpperCase();
+
+function TermList({ items }: { items: GlossaryItem[] }) {
+  return (
+    <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((e) => (
+        <div
+          key={e.id}
+          id={e.id}
+          className="flex scroll-mt-24 flex-col gap-1.5 rounded-xl border bg-card p-4 target:border-primary target:ring-2 target:ring-primary/30"
+        >
+          <dt className="font-semibold text-primary">{e.term}</dt>
+          <dd className="text-sm leading-relaxed">{e.short}</dd>
+          {e.more && (
+            <dd className="text-sm leading-relaxed text-muted-foreground">
+              {e.more}
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
   );
 }
