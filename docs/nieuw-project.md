@@ -12,7 +12,9 @@
    Staat de map er al als repo, dan neemt git ze gewoon over.
 3. **Voeg het toe aan de site** in [`site/src/lib/projects.ts`](../site/src/lib/projects.ts):
    naam, tagline, beschrijving, URL, repo, tint en de screenshots in `<Naam>/docs/screenshots/`.
-4. **Synchroniseer.** De sync leest `projects.ts`, dus er valt niets anders in te stellen:
+4. **Synchroniseer.** De sync leest `projects.ts`, dus er valt niets anders in te stellen. Hij
+   maakt ook `lab-docs/` aan in het project; zet `/lab-docs` in de `.gitignore` van het project
+   en kopieer de `CLAUDE.md` van een bestaand project, zodat de regels ingeladen worden:
 
    ```powershell
    bun scripts/sync.ts

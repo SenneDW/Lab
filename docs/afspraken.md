@@ -50,9 +50,16 @@ screenshots naar `site/public/projecten/`, en die worden mee gecommit.
 - **README:** een Nederlandse productpagina met `docs/hero.svg` bovenaan en screenshots in
   `docs/screenshots/`. De Lab-site gebruikt precies die bestanden.
 
-## Waarom kopieën en geen symlinks
+## Docs gekoppeld, code gekopieerd
 
-Elk project bouwt los op Vercel, met alleen zijn eigen repo. Een symlink naar `../shared` bestaat
-daar niet, en op Windows werken symlinks in git bovendien alleen met Developer Mode. Daarom
-staat gedeelde code één keer in `shared/` en kopieert `scripts/sync.ts` ze naar elk project.
-`bun scripts/sync.ts --check` zegt of er iets uit de pas loopt.
+- **Docs en regels: een koppeling.** Elk project heeft een map `lab-docs/` die naar `docs/` in de
+  hub wijst (op Windows een junction, daar zijn geen adminrechten voor nodig). Wat je hier
+  aanpast, zie je meteen in elk project, en de `CLAUDE.md` van elk project laadt
+  [de regels](regels/README.md). De koppeling staat in de `.gitignore` van elk project: ze
+  bestaat alleen op een computer met de hub.
+- **Gedeelde code: een kopie.** Elk project bouwt los op Vercel, met alleen zijn eigen repo; een
+  koppeling naar `../shared` bestaat daar niet. Daarom staat gedeelde code één keer in `shared/`
+  en kopieert `scripts/sync.ts` ze naar elk project.
+
+`bun scripts/sync.ts` maakt ontbrekende koppelingen aan en werkt de kopieën bij;
+`--check` zegt alleen wat er uit de pas loopt.

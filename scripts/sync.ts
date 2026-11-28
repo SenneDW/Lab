@@ -9,8 +9,18 @@
  *    breaks its build. Edit the file in shared/, run this, commit in each project.
  * 2. <project>/docs → site/public/projecten/<slug>/ (hero + screenshots), so the Lab
  *    site builds without the submodules being checked out.
+ * 3. <project>/lab-docs → the hub's docs/ folder, a link (a junction on Windows, no admin
+ *    needed), so every project sees the same rules. The link is gitignored in each project:
+ *    it only exists on a machine that has the hub, and Vercel never needs it.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  symlinkSync,
+} from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { projects } from "../site/src/lib/projects";
 
@@ -58,6 +68,24 @@ for (const { from, to } of pairs) {
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(from, to);
     console.log(`bijgewerkt: ${relative(root, to)}`);
+  }
+}
+
+const docs = join(root, "docs");
+for (const p of projects) {
+  const link = join(root, p.folder, "lab-docs");
+  if (!existsSync(join(root, p.folder))) continue;
+  let present = false;
+  try {
+    present = lstatSync(link).isSymbolicLink() || existsSync(link);
+  } catch {}
+  if (present) continue;
+  stale++;
+  if (check) {
+    console.log(`geen koppeling: ${relative(root, link)}`);
+  } else {
+    symlinkSync(docs, link, "junction");
+    console.log(`gekoppeld: ${relative(root, link)} → docs`);
   }
 }
 
