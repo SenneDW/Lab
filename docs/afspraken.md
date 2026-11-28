@@ -48,7 +48,9 @@ screenshots naar `site/public/projecten/`, en die worden mee gecommit.
 - **Geen account, geen e-mailadres**, gegevens blijven in de browser.
 - **Thema:** één cookie op sennedewever.be, zie [thema.md](thema.md).
 - **README:** een Nederlandse productpagina met `docs/hero.svg` bovenaan en screenshots in
-  `docs/screenshots/`. De Lab-site gebruikt precies die bestanden.
+  `docs/screenshots/`. De Lab-site gebruikt precies die bestanden. Vóór *Onder de motorkap* staat
+  een blok *Meer uit het Lab* met de andere projecten en een link naar lab.sennedewever.be en de
+  Lab-repo. Komt er een project bij, vul dat blok dan aan in elke README.
 
 ## Docs gekoppeld, code gekopieerd
 
