@@ -68,7 +68,7 @@ export const glossary = {
     keepCase: true,
     term: "Zweedse coalitie",
     short:
-      "N-VA, MR, CD&V en Open VLD: de regering-Michel (2014–2018). Geel, blauw en een kruis, zoals de Zweedse vlag.",
+      "N-VA, MR, CD&V en Open VLD (nu Anders): de regering-Michel (2014–2018). Geel, blauw en een kruis, zoals de Zweedse vlag.",
   },
   kamer: {
     keepCase: true,
@@ -219,7 +219,7 @@ export const glossary = {
     term: "Progressief en conservatief",
     short:
       "Hoe een partij naar verandering in de samenleving kijkt. Progressief: individuele vrijheid, diversiteit, ruimte voor euthanasie of het homohuwelijk. Conservatief: traditie, gemeenschap, nationale identiteit, orde en gezag.",
-    more: "Dat staat los van economie: Open VLD is economisch rechts maar maatschappelijk progressief.",
+    more: "Dat staat los van economie: Anders (het vroegere Open VLD) is economisch rechts maar maatschappelijk progressief.",
   },
   centrum: {
     term: "Centrum",
@@ -457,7 +457,7 @@ export const glossary = {
   renew: {
     keepCase: true,
     term: "Renew Europe",
-    short: "De liberale fractie in het Europees Parlement, met MR en Open VLD.",
+    short: "De liberale fractie in het Europees Parlement, met MR en Anders.",
   },
   evp: {
     keepCase: true,

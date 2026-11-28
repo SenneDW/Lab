@@ -87,7 +87,7 @@ const PARTY_PATTERNS: [PartyKey, RegExp][] = [
   ["vb", /vlaams\s*belang/i],
   ["vooruit", /vooruit/i],
   ["cdv", /cd\s*&\s*v|cdenv/i],
-  // Open VLD renamed itself "Anders" in 2025: council groups use the new name.
+  // Open VLD renamed itself "Anders" in January 2026: council groups use the new name.
   ["openvld", /open\s*vld|\bvld\b|\banders\b/i],
   ["groen", /\bgroen\b/i],
   ["pvda", /\bpvda\b/i],

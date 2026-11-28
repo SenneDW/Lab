@@ -20,7 +20,7 @@ const chamber: { seats: number; color: string; inCoalition: boolean }[] = [
   { seats: 1, color: "#D6247F", inCoalition: false }, // DéFI
   { seats: 14, color: "#00B3A4", inCoalition: true }, // Les Engagés
   { seats: 11, color: "#F28C1C", inCoalition: true }, // CD&V
-  { seats: 7, color: "#2FA6E8", inCoalition: false }, // Open VLD
+  { seats: 7, color: "#2FA6E8", inCoalition: false }, // Anders (Open VLD)
   { seats: 20, color: "#1E4FB4", inCoalition: true }, // MR
   { seats: 24, color: "#F5C400", inCoalition: true }, // N-VA
   { seats: 20, color: "#4A3B12", inCoalition: false }, // VB

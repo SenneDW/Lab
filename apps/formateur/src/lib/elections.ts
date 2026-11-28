@@ -124,8 +124,8 @@ export const parties: Record<PartyId, Party> = {
   },
   openvld: {
     id: "openvld",
-    name: "Open VLD",
-    fullName: "Open Vlaamse Liberalen en Democraten",
+    name: "Anders",
+    fullName: "Anders, tot januari 2026 Open VLD",
     color: "#2FA6E8",
     ink: "#04202e",
     spectrum: 62,
