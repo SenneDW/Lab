@@ -48,7 +48,8 @@ export function useSalaryInput() {
 
   const update = useCallback((patch: Partial<SalaryInput>) => {
     setInput((current) => {
-      const next = { ...current, ...patch };
+      // Defaults first, so a field added later is never missing.
+      const next = { ...DEFAULT_INPUT, ...current, ...patch };
       writeUrl(next);
       return next;
     });

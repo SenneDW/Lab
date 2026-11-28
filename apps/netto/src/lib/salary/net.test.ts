@@ -77,3 +77,15 @@ describe("yearly", () => {
     ).toBeNull();
   });
 });
+
+describe("missing fields", () => {
+  it("treats amounts missing from older saved input as 0 instead of NaN", () => {
+    const { companyCar: _car, allowances: _allow, ...old } = DEFAULT_INPUT;
+    const input = { ...old, gross: 2950 } as typeof DEFAULT_INPUT;
+    const full = monthly({ ...DEFAULT_INPUT, gross: 2950 }, RATES_2026);
+    expect(monthly(input, RATES_2026).net).toBe(full.net);
+    expect(Number.isFinite(raiseEffect(input, RATES_2026, 100).kept)).toBe(
+      true,
+    );
+  });
+});

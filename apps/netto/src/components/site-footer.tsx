@@ -1,3 +1,4 @@
+import { labUrl } from "@lab/shared/lab-urls";
 import { RATES_2026, SOURCES } from "@/lib/salary/rates-2026";
 import { LogoMark } from "./logo";
 
@@ -38,8 +39,8 @@ const link = "text-primary underline-offset-2 hover:underline";
 
 export function SiteFooter() {
   return (
-    // Leave room under the footer for the fixed net bar on phones (home page only).
-    <footer className="mt-auto border-t bg-card [body:has(#netto-bar)_&]:pb-20 lg:[body:has(#netto-bar)_&]:pb-0">
+    // Leave room under the footer for the fixed net bar (home page only).
+    <footer className="mt-auto border-t bg-card [body:has(#netto-bar)_&]:pb-20">
       <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 text-sm sm:px-6 md:grid-cols-[1.2fr_2fr]">
         <div className="grid h-fit gap-2">
           <div className="flex items-center gap-2 font-semibold">
@@ -55,15 +56,15 @@ export function SiteFooter() {
           </p>
           <p className="text-xs text-muted-foreground">
             Deel van het{" "}
-            <a href="https://lab.sennedewever.be" className={link}>
+            <a href={labUrl("lab")} className={link}>
               Lab
             </a>
             , gratis webapps zonder account. Ontdek ook{" "}
-            <a href="https://formateur.sennedewever.be" className={link}>
+            <a href={labUrl("formateur")} className={link}>
               Formateur
             </a>{" "}
             en{" "}
-            <a href="https://hypotheur.sennedewever.be" className={link}>
+            <a href={labUrl("hypotheur")} className={link}>
               Hypotheur
             </a>
             .
