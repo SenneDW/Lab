@@ -4,7 +4,7 @@ import { LogoMark } from "./logo";
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t bg-card">
-      <div className="mx-auto grid w-full max-w-7xl gap-4 px-4 py-8 text-xs text-muted-foreground sm:px-6 md:grid-cols-[1.2fr_2fr]">
+      <div className="mx-auto grid w-full max-w-7xl gap-6 px-4 py-8 text-xs text-muted-foreground sm:px-6 md:grid-cols-[1.2fr_2fr]">
         <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <LogoMark className="size-7" />
           Formateur
