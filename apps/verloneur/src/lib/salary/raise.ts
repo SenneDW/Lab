@@ -3,7 +3,7 @@
  * year (holiday pay and year-end bonus grow with it), where the rest goes, and
  * what it costs your employer.
  */
-import type { SalaryInput } from "./input";
+import type { RaiseMode, SalaryInput } from "./input";
 import { monthly, yearly } from "./net";
 import type { Rates } from "./rates-2026";
 import { round2 } from "./social";
@@ -69,4 +69,18 @@ export function raiseReport(input: SalaryInput, rates: Rates): RaiseReport {
     keptPerYear: round2(y1.total - y0.total),
     employerCostPerYear: round2(y1.employerCost - y0.employerCost),
   };
+}
+
+/**
+ * The same raise in the other unit, so switching between "bedrag per maand" and
+ * "percentage" keeps what you entered: € 150 on € 3.000 becomes 5 %, and back
+ * (two decimals for a percentage, whole euros for an amount).
+ */
+export function convertRaise(input: SalaryInput, to: RaiseMode): number {
+  if (input.raiseMode === to) return input.raise;
+  const raise = Number.isFinite(input.raise) ? Math.max(0, input.raise) : 0;
+  if (!(input.gross > 0)) return to === "pct" ? 0 : raise;
+  return to === "pct"
+    ? Math.round((raise / input.gross) * 10000) / 100
+    : Math.round((input.gross * raise) / 100);
 }

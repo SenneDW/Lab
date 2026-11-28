@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_INPUT, parseInput, serializeInput } from "./input";
 import { monthly } from "./net";
-import { raiseReport } from "./raise";
+import { convertRaise, raiseReport } from "./raise";
 import { RATES_2026 } from "./rates-2026";
 
 const r = RATES_2026;
@@ -60,5 +60,25 @@ describe("raise in the URL", () => {
     const pct = { ...DEFAULT_INPUT, raise: 3, raiseMode: "pct" as const };
     expect(serializeInput(pct).get("rm")).toBe("p");
     expect(parseInput(serializeInput(pct))).toEqual(pct);
+  });
+});
+
+describe("convertRaise", () => {
+  it("turns an amount into the same percentage, and back", () => {
+    const eur = { ...DEFAULT_INPUT, gross: 3000, raise: 150 };
+    expect(convertRaise(eur, "pct")).toBe(5);
+    const pct = { ...eur, raise: 5, raiseMode: "pct" as const };
+    expect(convertRaise(pct, "eur")).toBe(150);
+  });
+
+  it("rounds to two decimals for a percent and whole euros", () => {
+    const eur = { ...DEFAULT_INPUT, gross: 2964, raise: 150 };
+    expect(convertRaise(eur, "pct")).toBe(5.06);
+    const pct = { ...eur, raise: 3, raiseMode: "pct" as const };
+    expect(convertRaise(pct, "eur")).toBe(89);
+  });
+
+  it("keeps the value when the mode doesn't change", () => {
+    expect(convertRaise({ ...DEFAULT_INPUT, raise: 120 }, "eur")).toBe(120);
   });
 });

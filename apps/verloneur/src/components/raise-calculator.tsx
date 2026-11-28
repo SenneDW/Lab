@@ -2,7 +2,7 @@
 
 import { ArrowRight, Receipt } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Card,
   CardContent,
@@ -12,9 +12,9 @@ import {
 } from "@/components/ui/card";
 import { formatEurRounded, formatPercent } from "@/lib/format";
 import { compareOptions } from "@/lib/salary/compare";
-import { serializeInput } from "@/lib/salary/input";
+import { type RaiseMode, serializeInput } from "@/lib/salary/input";
 import { monthly, raiseEffect } from "@/lib/salary/net";
-import { raiseReport } from "@/lib/salary/raise";
+import { convertRaise, raiseReport } from "@/lib/salary/raise";
 import { RATES_2026 } from "@/lib/salary/rates-2026";
 import { cn } from "@/lib/utils";
 import { ShareButton } from "./calculator";
@@ -38,6 +38,29 @@ export function RaiseCalculator() {
     Number.isFinite,
   );
   const pct = input.raiseMode === "pct";
+
+  // The last value entered in each mode. Switching back without changing
+  // anything returns exactly what you typed (€ 150, not € 151 after rounding).
+  const lastValue = useRef<Record<RaiseMode, number | null>>({
+    eur: null,
+    pct: null,
+  });
+  const switchMode = (to: RaiseMode) => {
+    if (to === input.raiseMode) return;
+    lastValue.current[input.raiseMode] = input.raise;
+    const remembered = lastValue.current[to];
+    // Only if the current value is still the conversion of the remembered one.
+    const unchanged =
+      remembered !== null &&
+      convertRaise(
+        { ...input, raiseMode: to, raise: remembered },
+        input.raiseMode,
+      ) === input.raise;
+    update({
+      raiseMode: to,
+      raise: unchanged ? remembered : convertRaise(input, to),
+    });
+  };
   const query = serializeInput(input).toString();
 
   // Phones: show a small result bar once the big result has scrolled away.
@@ -106,9 +129,7 @@ export function RaiseCalculator() {
                 { value: "eur", label: "Bedrag per maand" },
                 { value: "pct", label: "Percentage" },
               ]}
-              onChange={(raiseMode) =>
-                update({ raiseMode, raise: raiseMode === "pct" ? 3 : 100 })
-              }
+              onChange={switchMode}
             />
             <NumberField
               label={pct ? "Opslag in procent" : "Opslag bruto per maand"}
@@ -119,7 +140,7 @@ export function RaiseCalculator() {
               min={0}
               max={pct ? 10 : 1000}
               step={pct ? 0.5 : 25}
-              decimals={pct ? 1 : 0}
+              decimals={pct ? 2 : 0}
               unit={pct ? "%" : "€"}
               hint={
                 pct
