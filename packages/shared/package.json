@@ -6,7 +6,8 @@
   "exports": {
     "./theme": "./src/theme.ts",
     "./theme-store": "./src/theme-store.ts",
-    "./lab-link": "./src/lab-link.tsx"
+    "./lab-link": "./src/lab-link.tsx",
+    "./not-found": "./src/not-found.tsx"
   },
   "scripts": {
     "lint": "biome check",
