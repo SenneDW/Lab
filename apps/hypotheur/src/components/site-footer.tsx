@@ -92,6 +92,23 @@ export async function SiteFooter() {
             jaarlijkse kostenpercentage (<Term id="jkp" />) zijn niet
             meegerekend.
           </p>
+          <p className="text-xs text-muted-foreground">
+            Deel van het{" "}
+            <a
+              href="https://lab.sennedewever.be"
+              className="text-primary underline-offset-2 hover:underline"
+            >
+              Lab
+            </a>
+            , gratis webapps zonder account. Ontdek ook{" "}
+            <a
+              href="https://formateur.sennedewever.be"
+              className="text-primary underline-offset-2 hover:underline"
+            >
+              Formateur
+            </a>
+            .
+          </p>
         </div>
 
         <dl className="grid gap-3 text-xs sm:grid-cols-3 sm:gap-x-6">
