@@ -1,6 +1,14 @@
 "use client";
 
-import { Check, Handshake, Info, Link2, RotateCcw, X } from "lucide-react";
+import {
+  Check,
+  Handshake,
+  Info,
+  Landmark,
+  Link2,
+  RotateCcw,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -17,6 +25,7 @@ import {
   parties,
   type Seat,
 } from "@/lib/elections";
+import { governments } from "@/lib/governments";
 import { cn } from "@/lib/utils";
 import { Hemicycle } from "./hemicycle";
 import { PartyCard } from "./party-card";
@@ -71,6 +80,7 @@ export function CoalitionBuilder() {
   }, []);
 
   const parliament = parliaments[active];
+  const government = governments[active];
   const selected = useMemo(() => new Set(picks[active]), [picks, active]);
   const result = evaluate(parliament, selected);
 
@@ -529,6 +539,61 @@ export function CoalitionBuilder() {
           </CardContent>
         </Card>
       </div>
+
+      {government && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Landmark className="size-4 text-primary" aria-hidden />
+              Huidige regering: {government.name}
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Sinds {government.since} · {government.members.length} leden. Wie
+              is bevoegd voor wat?
+            </p>
+          </CardHeader>
+          <CardContent>
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {government.members.map((m) => {
+                const party = parties[m.party];
+                return (
+                  <li
+                    key={m.name}
+                    className="grid content-start gap-2 rounded-lg border p-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="grid min-w-0">
+                        <span className="font-medium">{m.name}</span>
+                        <span className="text-xs text-muted-foreground">
+                          {m.role}
+                        </span>
+                      </div>
+                      <span
+                        className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold"
+                        style={{ background: party.color, color: party.ink }}
+                      >
+                        {party.name}
+                      </span>
+                    </div>
+                    {m.portfolios.length > 0 && (
+                      <ul className="flex flex-wrap gap-1">
+                        {m.portfolios.map((p) => (
+                          <li
+                            key={p}
+                            className="rounded bg-muted px-1.5 py-0.5 text-xs"
+                          >
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

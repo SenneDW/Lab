@@ -163,7 +163,8 @@ export type Seat = { party: PartyId; seats: number; group?: Group };
 
 export type Preset = {
   name: string;
-  parties: PartyId[];
+  /** List ids: the party, and in Brussels `party:group` (see `listId`). */
+  parties: string[];
   /** True for the government that was actually formed after the elections. */
   actual?: boolean;
   note?: string;
@@ -306,7 +307,22 @@ export const parliaments: Record<ParliamentId, Parliament> = {
       { party: "pvda", seats: 1, group: "nl" },
       { party: "cdv", seats: 1, group: "nl" },
     ],
-    presets: [],
+    presets: [
+      {
+        name: "Regering-Dilliès",
+        parties: [
+          "mr:fr",
+          "ps:fr",
+          "engages:fr",
+          "groen:nl",
+          "openvld:nl",
+          "vooruit:nl",
+          "cdv:nl",
+        ],
+        actual: true,
+        note: "Brusselse regering-Dilliès, sinds 2026",
+      },
+    ],
     cordon: ["vb"],
   },
 };
