@@ -27,10 +27,11 @@ import { projects } from "../site/src/lib/projects";
 const root = join(import.meta.dir, "..");
 const check = process.argv.includes("--check");
 
-/** Files in shared/ and where they go inside each app. */
-const SHARED = [
+/** Files in shared/ and where they go inside each app. `projectsOnly`: skip the Lab site. */
+const SHARED: { file: string; to: string; projectsOnly?: boolean }[] = [
   { file: "theme-store.ts", to: "src/lib/theme-store.ts" },
   { file: "theme-store.test.ts", to: "src/lib/theme-store.test.ts" },
+  { file: "lab-link.tsx", to: "src/components/lab-link.tsx", projectsOnly: true },
 ];
 
 const apps = [...projects.map((p) => p.folder), "site"];
@@ -38,6 +39,7 @@ const apps = [...projects.map((p) => p.folder), "site"];
 const pairs: { from: string; to: string }[] = [];
 for (const app of apps) {
   for (const s of SHARED) {
+    if (s.projectsOnly && app === "site") continue;
     pairs.push({ from: join(root, "shared", s.file), to: join(root, app, s.to) });
   }
 }
