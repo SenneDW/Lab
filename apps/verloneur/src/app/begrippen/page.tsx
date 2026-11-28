@@ -3,7 +3,7 @@ import { GlossarySearch } from "@/components/glossary-search";
 import { glossary } from "@/lib/glossary";
 import { socialMetadata } from "@/lib/site";
 
-const title = "Begrippen – Netto";
+const title = "Begrippen – Verloneur";
 const description =
   "De woorden op je loonstrook, in gewone taal uitgelegd: RSZ, werkbonus, bedrijfsvoorheffing en meer.";
 

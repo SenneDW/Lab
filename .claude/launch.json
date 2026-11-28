@@ -20,9 +20,9 @@
       "port": 3002
     },
     {
-      "name": "netto",
+      "name": "verloneur",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["apps/netto/node_modules/next/dist/bin/next", "dev", "apps/netto", "--port", "3003"],
+      "runtimeArgs": ["apps/verloneur/node_modules/next/dist/bin/next", "dev", "apps/verloneur", "--port", "3003"],
       "port": 3003
     }
   ]

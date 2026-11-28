@@ -50,7 +50,7 @@
 }
 
 /*
- * Netto themes. Every color is built from three variables, so a palette only sets:
+ * Verloneur themes. Every color is built from three variables, so a palette only sets:
  *   --h   hue of the brand color (primary, capital in charts, tinted neutrals)
  *   --s   saturation multiplier (1 = normal, 0 = grey)
  *   --ah  hue of the contrast color (interest and costs in charts)
@@ -231,7 +231,7 @@
 }
 
 /* Small animations for info cards and the tutorial. */
-@keyframes netto-grow-y {
+@keyframes verloneur-grow-y {
   from {
     transform: scaleY(0);
   }
@@ -239,7 +239,7 @@
     transform: scaleY(1);
   }
 }
-@keyframes netto-grow-x {
+@keyframes verloneur-grow-x {
   from {
     transform: scaleX(0);
   }
@@ -247,7 +247,7 @@
     transform: scaleX(1);
   }
 }
-@keyframes netto-draw {
+@keyframes verloneur-draw {
   from {
     stroke-dashoffset: var(--dash, 400);
   }
@@ -255,7 +255,7 @@
     stroke-dashoffset: 0;
   }
 }
-@keyframes netto-fade-up {
+@keyframes verloneur-fade-up {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -268,22 +268,22 @@
 .anim-grow-y {
   transform-box: fill-box;
   transform-origin: bottom;
-  animation: netto-grow-y 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: verloneur-grow-y 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--delay, 0s);
 }
 .anim-grow-x {
   transform-box: fill-box;
   transform-origin: left;
-  animation: netto-grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: verloneur-grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--delay, 0s);
 }
 .anim-draw {
   stroke-dasharray: var(--dash, 400);
-  animation: netto-draw 1.2s ease-out both;
+  animation: verloneur-draw 1.2s ease-out both;
   animation-delay: var(--delay, 0s);
 }
 .anim-fade-up {
-  animation: netto-fade-up 0.5s ease-out both;
+  animation: verloneur-fade-up 0.5s ease-out both;
   animation-delay: var(--delay, 0s);
 }
 @media (prefers-reduced-motion: reduce) {

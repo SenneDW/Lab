@@ -68,7 +68,7 @@ check in the browser: light and dark, desktop and mobile.
 Every app is its own Vercel project on this one repo (Root Directory `apps/<name>`). Every push
 reaches all of them, but each one's `vercel.json` decides whether it builds:
 
-- **Projects (Formateur, Hypotheur, Netto, …):** build only when the commit message contains
+- **Projects (Formateur, Hypotheur, Verloneur, …):** build only when the commit message contains
   `[deploy]`, lowercase, **and** something changed since that app's last deploy in its own
   folder, `packages/`, or the root `package.json`/`bun.lock`. Example:
   `feat(formateur): show the party chair on party cards [deploy]`. Without `[deploy]`, the push

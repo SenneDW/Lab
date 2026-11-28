@@ -9,7 +9,7 @@ import { labUrl } from "./lab-urls";
 const apps = [
   { slug: "formateur", name: "Formateur" },
   { slug: "hypotheur", name: "Hypotheur" },
-  { slug: "netto", name: "Netto" },
+  { slug: "verloneur", name: "Verloneur" },
 ] as const;
 
 export type LabApp = (typeof apps)[number]["slug"];

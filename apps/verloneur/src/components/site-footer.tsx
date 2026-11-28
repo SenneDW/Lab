@@ -45,13 +45,13 @@ export function SiteFooter() {
         <div className="grid h-fit gap-2">
           <div className="flex items-center gap-2 font-semibold">
             <LogoMark className="size-7" />
-            Netto
+            Verloneur
           </div>
           <p className="text-xs text-muted-foreground text-pretty">
             Een berekening, geen loonfiche of advies. Je werkgever of sociaal
             secretariaat berekent je echte loon, en je uiteindelijke belasting
-            volgt uit je aangifte. Netto rekent voor een voltijdse werknemer in
-            de privésector, met de {RATES_2026.label}. Werkgeverskost is een
+            volgt uit je aangifte. Verloneur rekent voor een voltijdse werknemer
+            in de privésector, met de {RATES_2026.label}. Werkgeverskost is een
             schatting.
           </p>
           <p className="text-xs text-muted-foreground">

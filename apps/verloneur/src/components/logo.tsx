@@ -1,11 +1,11 @@
-/** Netto logo mark: a tall gross bar next to the shorter net bar you keep. */
+/** Verloneur logo mark: a tall gross bar next to the shorter net bar you keep. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
       className={className}
       role="img"
-      aria-label="Netto"
+      aria-label="Verloneur"
     >
       <rect width="64" height="64" rx="14" fill="var(--primary)" />
       <rect

@@ -13,7 +13,7 @@ export const labSites = {
   lab: { host: "lab.sennedewever.be", port: 3002 },
   formateur: { host: "formateur.sennedewever.be", port: 3000 },
   hypotheur: { host: "hypotheur.sennedewever.be", port: 3001 },
-  netto: { host: "netto.sennedewever.be", port: 3003 },
+  verloneur: { host: "verloneur.sennedewever.be", port: 3003 },
 } as const;
 
 export type LabSite = keyof typeof labSites;

@@ -73,7 +73,7 @@ voor elk project gelden, de code die ze delen en de Lab-site.
 ```
 apps/formateur/   Formateur (formateur.sennedewever.be)
 apps/hypotheur/   Hypotheur (hypotheur.sennedewever.be)
-apps/netto/       Netto (in opbouw)
+apps/verloneur/   Verloneur (in opbouw)
 apps/site/        de Lab-site voor lab.sennedewever.be
 packages/shared/  code die elke app gebruikt (@lab/shared: thema, Lab-link)
 docs/             afspraken voor alle projecten (in het Engels)

@@ -2,7 +2,7 @@
 
 One repo for every project in the Lab, as Bun workspaces:
 
-- `apps/<name>/`: each app (formateur, hypotheur, netto) and `apps/site/`, the Lab collection site
+- `apps/<name>/`: each app (formateur, hypotheur, verloneur) and `apps/site/`, the Lab collection site
   (lab.sennedewever.be). Each app is its own Vercel project with that folder as Root Directory.
 - `packages/shared/`: code every app uses, imported as `@lab/shared/theme`,
   `@lab/shared/theme-store` and `@lab/shared/lab-link`. Edit it once there; never copy it into an

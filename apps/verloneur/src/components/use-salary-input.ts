@@ -8,7 +8,7 @@ import {
   serializeInput,
 } from "@/lib/salary/input";
 
-const STORAGE_KEY = "netto:input";
+const STORAGE_KEY = "verloneur:input";
 
 function writeUrl(input: SalaryInput) {
   const query = serializeInput(input).toString();

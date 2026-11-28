@@ -1,5 +1,5 @@
 /**
- * Every rate Netto uses for 2026, with its source. A new year (or a new legal
+ * Every rate Verloneur uses for 2026, with its source. A new year (or a new legal
  * period) is a new object like this one; the functions in this folder stay the same.
  *
  * Withholding tax: the rules in force from 1 November 2026 (KB 27 September 2026).

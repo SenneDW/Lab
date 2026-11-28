@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Compare } from "@/components/compare";
 import { socialMetadata } from "@/lib/site";
 
-const title = "Opslag of extra's? – Netto";
+const title = "Opslag of extra's? – Verloneur";
 const description =
   "Je werkgever wil € 100 per maand extra aan je uitgeven. Wat levert dat jou netto op: een opslag, maaltijdcheques of ecocheques?";
 

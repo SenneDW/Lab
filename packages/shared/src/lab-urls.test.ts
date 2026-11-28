@@ -11,11 +11,11 @@ describe("labUrl", () => {
     expect(labUrl("hypotheur", false)).toBe(
       "https://hypotheur.sennedewever.be",
     );
-    expect(liveUrl("netto")).toBe("https://netto.sennedewever.be");
+    expect(liveUrl("verloneur")).toBe("https://verloneur.sennedewever.be");
   });
 
   it("gives every site its own port", () => {
-    const ports = ["lab", "formateur", "hypotheur", "netto"].map(
+    const ports = ["lab", "formateur", "hypotheur", "verloneur"].map(
       (site) =>
         new URL(labUrl(site as Parameters<typeof labUrl>[0], true)).port,
     );

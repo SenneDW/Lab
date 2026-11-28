@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 /** Shared site identity, used for metadata and link previews (Discord, WhatsApp, LinkedIn…). */
 export const site = {
-  name: "Netto",
-  url: "https://netto.sennedewever.be",
+  name: "Verloneur",
+  url: "https://verloneur.sennedewever.be",
   locale: "nl_BE",
   brandColor: "#0B6E57",
-  title: "Netto – Wat hou ik over van mijn loon?",
+  title: "Verloneur – Wat hou ik over van mijn loon?",
   description:
-    "Bereken je nettoloon in België en zie wat je overhoudt van elke euro opslag. Netto toont je loonstrook in gewone taal, de loonval bij lage lonen en of een opslag of extralegale voordelen je meer opleveren. Gratis, zonder account.",
+    "Bereken je nettoloon in België en zie wat je overhoudt van elke euro opslag. Verloneur toont je loonstrook in gewone taal, de loonval bij lage lonen en of een opslag of extralegale voordelen je meer opleveren. Gratis, zonder account.",
 } as const;
 
 /**
