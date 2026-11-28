@@ -30,7 +30,16 @@ check in the browser: light and dark, desktop and mobile.
 
 ## Commits
 
-- English, imperative mood, say what the user notices: "Show the party chair on party cards".
+- [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, with the
+  scope optional. English, imperative mood, lowercase after the colon, no full stop, and say
+  what the user notices: `feat: show the party chair on party cards`.
+- Types: `feat` (something new for the user), `fix` (a bug), `docs`, `style` (formatting only),
+  `refactor`, `perf`, `test`, `build` (dependencies, build setup), `ci`, `chore` (anything
+  else, such as a submodule bump or synced shared files).
+- Scope when it helps: the area of the app (`feat(kaart): …`) or, in the hub, the folder
+  (`docs(rules): …`, `chore(site): …`).
+- A breaking change gets `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` line in the
+  body explaining what to do.
 - One topic per commit. Never commit secrets (`.env`).
 - `main` goes live right away through Vercel; work on anything bigger on a branch.
 
