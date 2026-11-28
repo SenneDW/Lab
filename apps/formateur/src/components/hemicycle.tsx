@@ -1,8 +1,16 @@
 import { listId } from "@/lib/coalition";
 import type { Seat } from "@/lib/elections";
 import { parties } from "@/lib/elections";
+import { cn } from "@/lib/utils";
 
-type Dot = { x: number; y: number; r: number; angle: number };
+type Dot = {
+  x: number;
+  y: number;
+  r: number;
+  angle: number;
+  /** Degrees to turn the seat so it faces the center. */
+  rotate?: number;
+};
 
 /** Seat positions for a half-circle parliament, ordered from left to right. */
 function layout(total: number): Dot[] {
@@ -36,12 +44,31 @@ function layout(total: number): Dot[] {
   const round = (n: number) => Math.round(n * 10000) / 10000;
   return dots
     .sort((a, b) => b.angle - a.angle || a.x * a.x - b.x * b.x)
-    .map((d) => ({ ...d, x: round(d.x), y: round(d.y), r: round(d.r) }));
+    .map((d) => ({
+      ...d,
+      x: round(d.x),
+      y: round(d.y),
+      r: round(d.r),
+      // Turn each seat to face the center of the hemicycle.
+      rotate: Math.round((90 - (d.angle * 180) / Math.PI) * 100) / 100,
+    }));
+}
+
+/** A parliament chair facing down (+y): backrest on top, cushion below. About 2×2 units. */
+function Chair() {
+  return (
+    <>
+      <rect x="-1" y="-1" width="2" height="0.62" rx="0.3" />
+      <rect x="-0.82" y="-0.25" width="1.64" height="0.95" rx="0.28" />
+      <rect x="-1" y="-0.5" width="0.3" height="1.1" rx="0.15" />
+      <rect x="0.7" y="-0.5" width="0.3" height="1.1" rx="0.15" />
+    </>
+  );
 }
 
 /**
  * Half-circle of seats, colored by party from left to right on the political spectrum.
- * Seats of parties outside the coalition are dimmed.
+ * Empty (grey) until parties are picked; the coalition fills it from the left.
  */
 export function Hemicycle({
   results,
@@ -57,12 +84,12 @@ export function Hemicycle({
   seats: number;
 }) {
   const dots = layout(total);
-  const ordered = [...results].sort(
-    (a, b) => parties[a.party].spectrum - parties[b.party].spectrum,
-  );
-  const owners = ordered.flatMap((s) =>
-    Array.from({ length: s.seats }, () => s),
-  );
+  // The coalition fills the seats from the left (ordered left to right on the spectrum);
+  // the remaining seats stay grey, so you see the color pass the majority line.
+  const owners: (Seat | undefined)[] = results
+    .filter((s) => selected.has(listId(s)))
+    .sort((a, b) => parties[a.party].spectrum - parties[b.party].spectrum)
+    .flatMap((s) => Array.from({ length: s.seats }, () => s));
   const ok = seats >= needed;
 
   return (
@@ -74,23 +101,41 @@ export function Hemicycle({
     >
       {dots.map((d, i) => {
         const owner = owners[i];
-        const party = parties[owner.party];
-        const on = selected.has(listId(owner));
+        const party = owner ? parties[owner.party] : undefined;
         return (
-          <circle
+          <g
             // biome-ignore lint/suspicious/noArrayIndexKey: seats are fixed positions
             key={i}
-            cx={d.x}
-            cy={-d.y}
-            r={d.r}
-            fill={party.color}
-            opacity={on || selected.size === 0 ? 1 : 0.18}
-            className="transition-opacity duration-300"
+            transform={`translate(${d.x} ${-d.y}) rotate(${d.rotate}) scale(${d.r * 1.12})`}
+            style={party ? { fill: party.color } : undefined}
+            className={cn(
+              "transition-[fill] duration-300",
+              !party && "fill-foreground/12",
+            )}
           >
-            <title>{party.name}</title>
-          </circle>
+            <title>{party ? party.name : "Niet in de coalitie"}</title>
+            <Chair />
+          </g>
         );
       })}
+      {/* Majority line: everything past the middle is more than half. */}
+      <line
+        x1="0"
+        y1="-0.38"
+        x2="0"
+        y2="-1.04"
+        strokeWidth="0.008"
+        strokeDasharray="0.025 0.02"
+        className={ok ? "stroke-primary" : "stroke-foreground/50"}
+      />
+      <text
+        x="0.02"
+        y="-1.0"
+        className={ok ? "fill-primary" : "fill-muted-foreground"}
+        fontSize="0.05"
+      >
+        {needed}
+      </text>
       <text
         x="0"
         y="-0.12"

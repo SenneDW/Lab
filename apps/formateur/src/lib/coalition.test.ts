@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluate, majorityOf, minimalCoalitions, sameSet } from "./coalition";
 import { parliamentOrder, parliaments } from "./elections";
+import { results } from "./results";
 
 describe("election data", () => {
   it.each(parliamentOrder)("%s: seats add up to the total", (id) => {
@@ -14,6 +15,19 @@ describe("election data", () => {
         expect(sum).toBe(g.total);
       }
     }
+  });
+});
+
+describe("seats match the official results (IBZ)", () => {
+  it.each(parliamentOrder)("%s", (id) => {
+    const official = Object.fromEntries(
+      results[id].lists.filter((l) => l.seats > 0).map((l) => [l.p, l.seats]),
+    );
+    const ours: Record<string, number> = {};
+    for (const r of parliaments[id].results) {
+      ours[r.party] = (ours[r.party] ?? 0) + r.seats;
+    }
+    expect(ours).toEqual(official);
   });
 });
 

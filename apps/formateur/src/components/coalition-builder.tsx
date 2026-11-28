@@ -1,8 +1,13 @@
 "use client";
 
-import { Check, Link2, RotateCcw, Sparkles, X } from "lucide-react";
+import { Check, Handshake, Info, Link2, RotateCcw, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { evaluate, listId, minimalCoalitions, sameSet } from "@/lib/coalition";
 import {
   ELECTION_DATE,
@@ -12,8 +17,11 @@ import {
   parties,
   type Seat,
 } from "@/lib/elections";
+import { profiles } from "@/lib/party-profiles";
 import { cn } from "@/lib/utils";
 import { Hemicycle } from "./hemicycle";
+import { PartyCard } from "./party-card";
+import { Term } from "./term";
 
 type Picks = Record<ParliamentId, string[]>;
 const empty: Picks = { kamer: [], vlaams: [], waals: [], brussels: [] };
@@ -118,6 +126,22 @@ export function CoalitionBuilder() {
   const coalitionLists = sortedResults.filter((s) => selected.has(listId(s)));
   const pct = (n: number) => `${(n / parliament.total) * 100}%`;
 
+  const bySpectrum = [...parliament.results].sort(
+    (a, b) =>
+      parties[a.party].spectrum - parties[b.party].spectrum ||
+      b.seats - a.seats,
+  );
+  const inCoalition = bySpectrum.filter((s) => selected.has(listId(s)));
+  const spread =
+    inCoalition.length > 0
+      ? {
+          from: profiles[inCoalition[0].party].position,
+          to: profiles[inCoalition[inCoalition.length - 1].party].position,
+          left: parties[inCoalition[0].party].name,
+          right: parties[inCoalition[inCoalition.length - 1].party].name,
+        }
+      : null;
+
   return (
     <div className="grid gap-6">
       {/* Parliament picker */}
@@ -158,7 +182,7 @@ export function CoalitionBuilder() {
             <CardTitle className="text-lg">{parliament.name}</CardTitle>
             <p className="text-sm text-muted-foreground">
               Uitslag van {ELECTION_DATE} · {parliament.total} zetels ·
-              meerderheid vanaf {result.needed}
+              <Term id="meerderheid" /> vanaf {result.needed}
             </p>
           </CardHeader>
           <CardContent className="grid gap-5">
@@ -305,14 +329,14 @@ export function CoalitionBuilder() {
                     const party = parties[s.party];
                     const on = selected.has(id);
                     return (
-                      <li key={id}>
+                      <li key={id} className="flex items-stretch gap-1.5">
                         <button
                           type="button"
                           onClick={() => toggle(id)}
                           aria-pressed={on}
                           title={party.fullName}
                           className={cn(
-                            "group flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-all",
+                            "group flex min-w-0 flex-1 items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition-all",
                             on
                               ? "border-transparent shadow-sm"
                               : "hover:bg-muted",
@@ -345,6 +369,24 @@ export function CoalitionBuilder() {
                             {s.seats}
                           </span>
                         </button>
+                        <Popover>
+                          <PopoverTrigger
+                            openOnHover
+                            delay={150}
+                            closeDelay={150}
+                            aria-label={`Over ${party.name}`}
+                            className="grid w-9 shrink-0 place-items-center rounded-lg border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[popup-open]:bg-muted data-[popup-open]:text-foreground"
+                          >
+                            <Info className="size-4" aria-hidden />
+                          </PopoverTrigger>
+                          <PopoverContent
+                            side="left"
+                            align="start"
+                            className="w-[min(92vw,340px)] bg-transparent p-0 shadow-lg ring-0"
+                          >
+                            <PartyCard id={s.party} seats={s.seats} />
+                          </PopoverContent>
+                        </Popover>
                       </li>
                     );
                   })}
@@ -428,13 +470,21 @@ export function CoalitionBuilder() {
         >
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Sparkles className="size-4 text-primary" aria-hidden />
+              <Handshake className="size-4 text-primary" aria-hidden />
               Mogelijke meerderheden
             </CardTitle>
             <p className="text-sm text-muted-foreground">
-              Kleinste coalities: haal één partij weg en de meerderheid is weg.
-              {parliament.groups &&
-                " In Brussel ook met een meerderheid in elke taalgroep."}
+              <Term id="kleinsteMeerderheid" cap>
+                Kleinste coalities
+              </Term>
+              : haal één partij weg en de meerderheid is weg.
+              {parliament.groups && (
+                <>
+                  {" "}
+                  In Brussel ook met een meerderheid in elke{" "}
+                  <Term id="taalgroep" />.
+                </>
+              )}
             </p>
           </CardHeader>
           <CardContent className="grid gap-3">
@@ -446,7 +496,10 @@ export function CoalitionBuilder() {
                   onChange={(e) => setCordon(e.target.checked)}
                   className="size-4 accent-(--primary)"
                 />
-                Cordon sanitaire respecteren (zonder Vlaams Belang)
+                <span>
+                  <Term id="cordonSanitaire" cap /> respecteren (zonder Vlaams
+                  Belang)
+                </span>
               </label>
             )}
             {suggestions.length === 0 ? (
@@ -493,6 +546,45 @@ export function CoalitionBuilder() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Party profiles, left to right */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Wie is wie?</CardTitle>
+          <p className="text-sm text-muted-foreground">
+            {spread
+              ? spread.from === spread.to
+                ? `Je coalitie zit helemaal ${spread.from.toLowerCase()}.`
+                : `Je coalitie loopt van ${spread.from.toLowerCase()} (${spread.left}) tot ${spread.to.toLowerCase()} (${spread.right}).`
+              : "De partijen in dit parlement, van links naar rechts. Tik een kaart aan om de partij mee aan tafel te nemen."}
+          </p>
+        </CardHeader>
+        <CardContent>
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {bySpectrum.map((s) => {
+              const id = listId(s);
+              const on = selected.has(id);
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(id)}
+                    aria-pressed={on}
+                    className={cn(
+                      "block w-full rounded-[15px] text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                      on
+                        ? "shadow-md ring-2 ring-primary ring-offset-2 ring-offset-background"
+                        : selected.size > 0 && "opacity-60 hover:opacity-100",
+                    )}
+                  >
+                    <PartyCard id={s.party} seats={s.seats} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   );
 }

@@ -10,17 +10,18 @@ export function SiteFooter() {
           Formateur
         </div>
         <p>
-          Zetelverdeling na de verkiezingen van {ELECTION_DATE}, volgens de
-          officiële resultaten van{" "}
+          Stemmen en zetels van de verkiezingen van {ELECTION_DATE}, volgens de
+          officiële resultaten van FOD Binnenlandse Zaken (
           <a
-            href="https://elections.fgov.be"
+            href="https://resultatselection.belgium.be"
             target="_blank"
             rel="noreferrer"
             className="text-primary underline-offset-2 hover:underline"
           >
-            elections.fgov.be
+            resultatselection.belgium.be
           </a>
-          . Een meerderheid is meer dan de helft van de zetels. In het Brussels
+          ). Kaart: Statbel, via bmesuere/belgium-topojson (CC0). Een
+          meerderheid is meer dan de helft van de zetels. In het Brussels
           Parlement moet een regering ook een meerderheid hebben in de
           Franstalige én de Nederlandstalige taalgroep. Formateur is een spel,
           geen voorspelling.

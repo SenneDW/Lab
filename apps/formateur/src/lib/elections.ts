@@ -262,9 +262,9 @@ export const parliaments: Record<ParliamentId, Parliament> = {
     results: [
       { party: "mr", seats: 26 },
       { party: "ps", seats: 19 },
-      { party: "engages", seats: 14 },
-      { party: "ptb", seats: 12 },
-      { party: "ecolo", seats: 4 },
+      { party: "engages", seats: 17 },
+      { party: "ptb", seats: 8 },
+      { party: "ecolo", seats: 5 },
     ],
     presets: [
       {
