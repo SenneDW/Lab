@@ -3,8 +3,8 @@ import { labUrl, liveUrl } from "./lab-urls";
 
 describe("labUrl", () => {
   it("points to localhost in development", () => {
-    expect(labUrl("lab", true)).toBe("http://localhost:3002");
-    expect(labUrl("formateur", true)).toBe("http://localhost:3000");
+    expect(labUrl("lab", true)).toBe("http://localhost:3000");
+    expect(labUrl("formateur", true)).toBe("http://localhost:3001");
   });
 
   it("points to the live address otherwise", () => {

@@ -222,7 +222,7 @@ git clone https://github.com/SenneDW/Lab.git
 cd Lab
 bun install      # alle apps in één keer
 cd apps/hypotheur
-bun dev          # http://localhost:3001
+bun dev          # http://localhost:3002
 ```
 
 | Commando | Wat het doet |

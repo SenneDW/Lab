@@ -10,9 +10,9 @@
 declare const process: { env: { NODE_ENV?: string } };
 
 export const labSites = {
-  lab: { host: "lab.sennedewever.be", port: 3002 },
-  formateur: { host: "formateur.sennedewever.be", port: 3000 },
-  hypotheur: { host: "hypotheur.sennedewever.be", port: 3001 },
+  lab: { host: "lab.sennedewever.be", port: 3000 },
+  formateur: { host: "formateur.sennedewever.be", port: 3001 },
+  hypotheur: { host: "hypotheur.sennedewever.be", port: 3002 },
   verloneur: { host: "verloneur.sennedewever.be", port: 3003 },
 } as const;
 

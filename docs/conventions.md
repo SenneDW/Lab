@@ -24,9 +24,9 @@ Run `bun install` once at the repo root (Bun workspaces). Inside an app folder:
 
 | App | Port |
 |---|---|
-| Formateur | 3000 |
-| Hypotheur | 3001 |
-| Lab site | 3002 |
+| Lab site | 3000 |
+| Formateur | 3001 |
+| Hypotheur | 3002 |
 | Verloneur | 3003 |
 
 A new project takes the next free port.
