@@ -13,6 +13,9 @@ export type Status = "bediende" | "arbeider";
  */
 export type Household = "alleen" | "tweeInkomens" | "eenInkomen";
 
+/** How the raise is entered: euro gross per month, or a percentage of the gross. */
+export type RaiseMode = "eur" | "pct";
+
 export interface SalaryInput {
   /** Gross monthly wage for a full month, in euro. */
   gross: number;
@@ -33,6 +36,9 @@ export interface SalaryInput {
   companyCar: number;
   /** Tax-free expense allowances per month (home office, internet, parking…). */
   allowances: number;
+  /** The raise to look at: euro gross per month, or percent (see raiseMode). */
+  raise: number;
+  raiseMode: RaiseMode;
 }
 
 export const DEFAULT_INPUT: SalaryInput = {
@@ -45,6 +51,8 @@ export const DEFAULT_INPUT: SalaryInput = {
   ecoVouchers: 0,
   companyCar: 0,
   allowances: 0,
+  raise: 100,
+  raiseMode: "eur",
 };
 
 export const LIMITS = {
@@ -55,6 +63,8 @@ export const LIMITS = {
   ecoVouchers: { min: 0, max: 250 },
   companyCar: { min: 0, max: 2000 },
   allowances: { min: 0, max: 2000 },
+  raiseEur: { min: 0, max: 5000 },
+  raisePct: { min: 0, max: 50 },
 } as const;
 
 const clamp = (n: number, min: number, max: number) =>
@@ -112,6 +122,16 @@ export function parseInput(params: URLSearchParams): SalaryInput {
       LIMITS.companyCar.min,
       LIMITS.companyCar.max,
     ),
+    raiseMode: params.get("rm") === "p" ? "pct" : "eur",
+    raise: (() => {
+      const pct = params.get("rm") === "p";
+      const limit = pct ? LIMITS.raisePct : LIMITS.raiseEur;
+      return clamp(
+        num(params.get("r"), pct ? 3 : d.raise),
+        limit.min,
+        limit.max,
+      );
+    })(),
     allowances: clamp(
       num(params.get("o"), d.allowances),
       LIMITS.allowances.min,
@@ -136,6 +156,9 @@ export function serializeInput(input: SalaryInput): URLSearchParams {
   if (input.ecoVouchers !== d.ecoVouchers)
     p.set("e", String(input.ecoVouchers));
   if (input.companyCar !== d.companyCar) p.set("v", String(input.companyCar));
+  if (input.raiseMode === "pct") p.set("rm", "p");
+  if (input.raise !== d.raise || input.raiseMode === "pct")
+    p.set("r", String(input.raise));
   if (input.allowances !== d.allowances) p.set("o", String(input.allowances));
   return p;
 }

@@ -6,9 +6,9 @@ export const site = {
   url: "https://verloneur.sennedewever.be",
   locale: "nl_BE",
   brandColor: "#0B6E57",
-  title: "Verloneur – Wat hou ik over van mijn loon?",
+  title: "Verloneur – Wat levert je opslag op?",
   description:
-    "Bereken je nettoloon in België en zie wat je overhoudt van elke euro opslag. Verloneur toont je loonstrook in gewone taal, de loonval bij lage lonen en of een opslag of extralegale voordelen je meer opleveren. Gratis, zonder account.",
+    "Bereken wat een opslag je netto oplevert, vanaf je huidige loon in België: per maand, per jaar en waar de rest naartoe gaat. Met je loonstrook in gewone taal en de loonval bij lagere lonen. Gratis, zonder account.",
 } as const;
 
 /**

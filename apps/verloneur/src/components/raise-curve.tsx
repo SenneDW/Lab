@@ -60,9 +60,12 @@ function trapZones(points: { gross: number; kept: number }[]) {
 export function RaiseCurve({
   input,
   rates,
+  showRaiseSlider = true,
 }: {
   input: SalaryInput;
   rates: Rates;
+  /** The raise page has its own raise field: hide this one there. */
+  showRaiseSlider?: boolean;
 }) {
   const [raise, setRaise] = useState(100);
   const points = useMemo(
@@ -171,35 +174,37 @@ export function RaiseCurve({
           </AreaChart>
         </ChartContainer>
 
-        <div className="grid gap-3 rounded-xl bg-muted/60 p-4">
-          <div className="flex items-center justify-between gap-4">
-            <span id="raise-label" className="text-sm font-medium">
-              Wat als je opslag krijgt?
-            </span>
-            <span className="text-sm font-semibold tabular-nums">
-              + {euro(raise)} bruto
-            </span>
+        {showRaiseSlider && (
+          <div className="grid gap-3 rounded-xl bg-muted/60 p-4">
+            <div className="flex items-center justify-between gap-4">
+              <span id="raise-label" className="text-sm font-medium">
+                Wat als je opslag krijgt?
+              </span>
+              <span className="text-sm font-semibold tabular-nums">
+                + {euro(raise)} bruto
+              </span>
+            </div>
+            <Slider
+              aria-labelledby="raise-label"
+              min={25}
+              max={1000}
+              step={25}
+              value={[raise]}
+              onValueChange={(v) =>
+                setRaise(Array.isArray(v) ? v[0] : (v as number))
+              }
+            />
+            <p className="text-pretty">
+              Van {euro(raise)} bruto extra hou je{" "}
+              <strong className="tabular-nums text-primary">
+                {euro(effect.kept)}
+              </strong>{" "}
+              netto over. Je nettoloon gaat van{" "}
+              <span className="tabular-nums">{euro(effect.before)}</span> naar{" "}
+              <span className="tabular-nums">{euro(effect.after)}</span>.
+            </p>
           </div>
-          <Slider
-            aria-labelledby="raise-label"
-            min={25}
-            max={1000}
-            step={25}
-            value={[raise]}
-            onValueChange={(v) =>
-              setRaise(Array.isArray(v) ? v[0] : (v as number))
-            }
-          />
-          <p className="text-pretty">
-            Van {euro(raise)} bruto extra hou je{" "}
-            <strong className="tabular-nums text-primary">
-              {euro(effect.kept)}
-            </strong>{" "}
-            netto over. Je nettoloon gaat van{" "}
-            <span className="tabular-nums">{euro(effect.before)}</span> naar{" "}
-            <span className="tabular-nums">{euro(effect.after)}</span>.
-          </p>
-        </div>
+        )}
       </CardContent>
     </Card>
   );
