@@ -90,6 +90,7 @@ export function Calculator() {
 
       {/* Phones: the form comes first, so keep the result in sight. */}
       <a
+        id="netto-bar"
         href="#resultaat"
         className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t bg-card/95 px-4 py-3 backdrop-blur lg:hidden"
       >
@@ -109,7 +110,6 @@ export function Calculator() {
           over
         </span>
       </a>
-      <div className="h-12 lg:hidden" aria-hidden />
     </div>
   );
 }
