@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { LabLink } from "./lab-link";
 import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -55,6 +56,7 @@ export function SiteNav() {
         </div>
 
         <div className="ml-auto flex items-center gap-1">
+          <LabLink />
           <ThemeToggle />
           {/* Phones: hamburger button. */}
           <button
