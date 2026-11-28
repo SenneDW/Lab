@@ -170,6 +170,20 @@ Ja: Vlaanderen, Wallonië en Brussel, voor de aankoop van je enige eigen woning.
 
 ---
 
+## Meer uit het Lab 🧪
+
+Hypotheur is een van de gratis webapps in het **Lab**. Allemaal zonder account en zonder
+e-mailadres, en een kleurthema dat je op de ene kiest, krijg je ook op de andere.
+
+| | |
+|---|---|
+| 🏛️ **[Formateur](https://formateur.sennedewever.be)** | Bouw je eigen meerderheid met de Belgische verkiezingsuitslag van 2024, zetel per zetel. ([code](https://github.com/SenneDW/Formateur)) |
+
+Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De gedeelde regels
+en de code van de Lab-site staan in [SenneDW/Lab](https://github.com/SenneDW/Lab).
+
+---
+
 ## Onder de motorkap 🔧
 
 <details>
