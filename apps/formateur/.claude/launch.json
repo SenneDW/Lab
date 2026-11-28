@@ -6,6 +6,18 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["dev"],
       "port": 3000
+    },
+    {
+      "name": "hypotheur",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "D:/Coding/Claude/Arr/Hypotheur/node_modules/next/dist/bin/next",
+        "dev",
+        "D:/Coding/Claude/Arr/Hypotheur",
+        "--port",
+        "3001"
+      ],
+      "port": 3001
     }
   ]
 }
