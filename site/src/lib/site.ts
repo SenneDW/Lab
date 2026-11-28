@@ -7,5 +7,5 @@ export const site = {
   title: "Lab – kleine webapps van Senne De Wever",
   description:
     "Een verzameling gratis webapps: zonder account, zonder e-mailadres. Formateur, Hypotheur en wat er nog bij komt.",
-  github: "https://github.com/SenneDW",
+  github: "https://github.com/SenneDW/Lab",
 } as const;
