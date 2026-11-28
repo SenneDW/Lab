@@ -24,6 +24,13 @@ export interface SalaryInput {
   mealVoucherDays: number;
   /** Eco vouchers per year, in euro. */
   ecoVouchers: number;
+  /**
+   * Company car: the benefit in kind (voordeel van alle aard) per month, as on the
+   * payslip. Taxed with the pay, then taken off the net again. 0 = no car.
+   */
+  companyCar: number;
+  /** Tax-free expense allowances per month (home office, internet, parking…). */
+  allowances: number;
 }
 
 export const DEFAULT_INPUT: SalaryInput = {
@@ -33,6 +40,8 @@ export const DEFAULT_INPUT: SalaryInput = {
   children: 0,
   mealVoucherDays: 0,
   ecoVouchers: 0,
+  companyCar: 0,
+  allowances: 0,
 };
 
 export const LIMITS = {
@@ -40,6 +49,8 @@ export const LIMITS = {
   children: { min: 0, max: 10 },
   mealVoucherDays: { min: 0, max: 23 },
   ecoVouchers: { min: 0, max: 250 },
+  companyCar: { min: 0, max: 2000 },
+  allowances: { min: 0, max: 2000 },
 } as const;
 
 const clamp = (n: number, min: number, max: number) =>
@@ -51,7 +62,7 @@ const num = (value: string | null, fallback: number) => {
   return Number.isFinite(n) ? n : fallback;
 };
 
-/** Short keys keep shared links readable: ?b=3500&s=a&g=1&k=2&m=20&e=250 */
+/** Short keys keep shared links readable: ?b=3500&s=a&g=1&k=2&m=20&e=250&v=139&o=250 */
 export function parseInput(params: URLSearchParams): SalaryInput {
   const d = DEFAULT_INPUT;
   const household = params.get("g");
@@ -87,6 +98,16 @@ export function parseInput(params: URLSearchParams): SalaryInput {
       LIMITS.ecoVouchers.min,
       LIMITS.ecoVouchers.max,
     ),
+    companyCar: clamp(
+      num(params.get("v"), d.companyCar),
+      LIMITS.companyCar.min,
+      LIMITS.companyCar.max,
+    ),
+    allowances: clamp(
+      num(params.get("o"), d.allowances),
+      LIMITS.allowances.min,
+      LIMITS.allowances.max,
+    ),
   };
 }
 
@@ -103,5 +124,7 @@ export function serializeInput(input: SalaryInput): URLSearchParams {
     p.set("m", String(input.mealVoucherDays));
   if (input.ecoVouchers !== d.ecoVouchers)
     p.set("e", String(input.ecoVouchers));
+  if (input.companyCar !== d.companyCar) p.set("v", String(input.companyCar));
+  if (input.allowances !== d.allowances) p.set("o", String(input.allowances));
   return p;
 }

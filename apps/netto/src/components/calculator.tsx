@@ -42,7 +42,8 @@ export function Calculator() {
   const m = useMemo(() => monthly(input, rates), [input]);
   const y = useMemo(() => yearly(input, rates), [input]);
   const raise = useMemo(() => raiseEffect(input, rates, 100), [input]);
-  const keepShare = m.gross > 0 ? m.net / m.gross : 0;
+  // Of the gross pay only: allowances aren't part of it.
+  const keepShare = m.gross > 0 ? m.salaryNet / m.gross : 0;
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
@@ -63,7 +64,10 @@ export function Calculator() {
               </span>
               <span className="text-sm opacity-85">
                 Je houdt {Math.round(keepShare * 100)} % over van{" "}
-                {formatEurRounded(m.gross)} bruto.
+                {formatEurRounded(m.gross)} bruto
+                {m.allowances > 0
+                  ? `, plus ${formatEurRounded(m.allowances)} onkostenvergoedingen.`
+                  : "."}
               </span>
             </div>
             <div className="grid gap-1 rounded-lg bg-primary-foreground/10 p-3 sm:justify-self-end">

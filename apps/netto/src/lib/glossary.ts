@@ -90,6 +90,18 @@ export const glossary = {
     short:
       "Cheques voor milieuvriendelijke producten, zoals een fiets of zuinige toestellen. Tot een vast bedrag per jaar vrij van RSZ en belastingen.",
   },
+  bedrijfswagen: {
+    term: "Voordeel van alle aard",
+    short:
+      "De waarde van iets wat je van je werkgever krijgt in plaats van geld, zoals een bedrijfswagen. Je betaalt er belasting op alsof het loon was, maar je krijgt het niet uitbetaald.",
+    more: "Op je loonstrook staat het daarom twee keer: één keer erbij (voor de bedrijfsvoorheffing) en één keer eraf (je krijgt de wagen, geen geld). Wat je netto merkt, is de extra belasting. Het bedrag hangt af van de cataloguswaarde, de leeftijd en de CO₂-uitstoot van de wagen.",
+  },
+  onkostenvergoeding: {
+    term: "Onkostenvergoeding",
+    short:
+      "Geld van je werkgever voor kosten die je maakt voor je werk, zoals thuiswerk, internet of parking. Binnen de grenzen van de fiscus is het vrij van RSZ en belastingen.",
+    more: "Het is een terugbetaling van kosten, geen loon. Daarom telt het niet mee voor je pensioen, vakantiegeld of eindejaarspremie.",
+  },
   vakantiegeld: {
     term: "Dubbel vakantiegeld",
     short:

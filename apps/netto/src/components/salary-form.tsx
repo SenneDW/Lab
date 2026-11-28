@@ -158,8 +158,8 @@ export function SalaryForm({
           unit="st."
           hint={
             <>
-              Eén per gewerkte dag; 0 als je er geen krijgt. Gerekend met{" "}
-              <Term id="maaltijdcheques" /> van € 10.
+              Eén per gewerkte dag (vakantiedagen tellen niet); 0 als je er geen
+              krijgt. Gerekend met <Term id="maaltijdcheques" /> van € 10.
             </>
           }
         />
@@ -175,6 +175,45 @@ export function SalaryForm({
           step={10}
           unit="€"
           hint={<>Maximaal € 250 per jaar vrij van belastingen.</>}
+        />
+
+        <NumberField
+          label="Bedrijfswagen"
+          value={input.companyCar}
+          onChange={(car) =>
+            onChange({ companyCar: Number.isFinite(car) ? car : 0 })
+          }
+          min={0}
+          max={400}
+          step={5}
+          unit="€"
+          hint={
+            <>
+              Het <Term id="bedrijfswagen" /> per maand, zoals op je loonstrook.
+              0 als je geen bedrijfswagen hebt.
+            </>
+          }
+        />
+
+        <NumberField
+          label="Onkostenvergoedingen per maand"
+          value={input.allowances}
+          onChange={(allowances) =>
+            onChange({
+              allowances: Number.isFinite(allowances) ? allowances : 0,
+            })
+          }
+          min={0}
+          max={500}
+          step={5}
+          unit="€"
+          hint={
+            <>
+              Belastingvrije <Term id="onkostenvergoeding">vergoedingen</Term>{" "}
+              voor thuiswerk, internet, parking… Tel de bedragen van je
+              loonstrook samen.
+            </>
+          }
         />
       </CardContent>
     </Card>

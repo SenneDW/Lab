@@ -47,21 +47,27 @@ export function Payslip({
       note: "korting op je RSZ voor lagere lonen",
       kind: "plus",
     });
-  rows.push(
-    {
-      term: "belastbaar",
-      label: "Belastbaar loon",
-      amount: m.taxable,
-      kind: "subtotal",
-    },
-    {
-      term: "bedrijfsvoorheffing",
-      label: "Bedrijfsvoorheffing",
-      amount: -m.withholdingBeforeBonus,
-      note: "voorschot op je belastingen",
-      kind: "minus",
-    },
-  );
+  rows.push({
+    term: "belastbaar",
+    label: "Belastbaar loon",
+    amount: m.taxable,
+    kind: "subtotal",
+  });
+  if (m.companyCar > 0)
+    rows.push({
+      term: "bedrijfswagen",
+      label: "Voordeel bedrijfswagen",
+      amount: m.companyCar,
+      note: "telt mee voor je belasting",
+      kind: "plus",
+    });
+  rows.push({
+    term: "bedrijfsvoorheffing",
+    label: "Bedrijfsvoorheffing",
+    amount: -m.withholdingBeforeBonus,
+    note: "voorschot op je belastingen",
+    kind: "minus",
+  });
   if (m.fiscalWorkBonus > 0)
     rows.push({
       term: "fiscaleWerkbonus",
@@ -83,16 +89,40 @@ export function Payslip({
       amount: -m.mealVoucherOwn,
       kind: "minus",
     });
+  if (m.companyCar > 0)
+    rows.push({
+      term: "bedrijfswagen",
+      label: "Voordeel bedrijfswagen",
+      amount: -m.companyCar,
+      note: "je krijgt de wagen, geen geld",
+      kind: "minus",
+    });
+  if (m.allowances > 0)
+    rows.push(
+      {
+        term: "netto",
+        label: "Nettoloon",
+        amount: m.salaryNet,
+        kind: "subtotal",
+      },
+      {
+        term: "onkostenvergoeding",
+        label: "Onkostenvergoedingen",
+        amount: m.allowances,
+        note: "belastingvrij",
+        kind: "plus",
+      },
+    );
   rows.push({
     term: "netto",
-    label: "Nettoloon",
+    label: m.allowances > 0 ? "Op je rekening" : "Nettoloon",
     amount: m.net,
     kind: "total",
   });
 
   const gross = m.gross || 1;
   const segments = [
-    { label: "Netto", value: m.net, className: "bg-primary" },
+    { label: "Netto", value: m.salaryNet, className: "bg-primary" },
     { label: "RSZ", value: m.rsz, className: "bg-chart-2" },
     {
       label: "Belastingen",
@@ -149,7 +179,8 @@ export function Payslip({
         <dl className="grid text-sm">
           {rows.map((row) => (
             <div
-              key={row.label}
+              // The car appears twice (added, then taken off): sign keeps keys unique.
+              key={`${row.label}${row.kind === "minus" ? "-" : ""}`}
               className={cn(
                 "flex items-baseline gap-3 py-2",
                 row.kind === "subtotal" &&

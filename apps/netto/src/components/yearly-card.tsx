@@ -17,7 +17,16 @@ export function YearlyCard({ y }: { y: YearlyResult }) {
     label: React.ReactNode;
     amount: number;
     note?: string;
-  }[] = [{ key: "loon", label: "12 maanden nettoloon", amount: y.salaries }];
+  }[] = [
+    {
+      key: "loon",
+      label:
+        y.allowances > 0
+          ? "12 maanden nettoloon en onkostenvergoedingen"
+          : "12 maanden nettoloon",
+      amount: y.salaries,
+    },
+  ];
   if (y.holidayPay)
     rows.push({
       key: "vakantiegeld",
@@ -87,7 +96,8 @@ export function YearlyCard({ y }: { y: YearlyResult }) {
             {formatEurRounded(y.employerCost)}
           </strong>{" "}
           per jaar (je <Term id="loonkost" />
-          ). Van elke € 100 die je werkgever aan je uitgeeft, krijg je er{" "}
+          {y.companyCar && ", zonder de bedrijfswagen zelf"}). Van elke € 100
+          die je werkgever aan je uitgeeft, krijg je er{" "}
           <strong className="tabular-nums">{Math.round(share * 100)}</strong>{" "}
           zelf.
         </p>

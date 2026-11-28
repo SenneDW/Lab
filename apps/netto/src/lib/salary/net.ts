@@ -18,6 +18,8 @@ export interface MonthlyResult {
   rsz: number;
   /** Gross minus RSZ. */
   taxable: number;
+  /** Company car benefit: added for the withholding tax, then taken off again. */
+  companyCar: number;
   /** Withholding before the fiscal work bonus. */
   withholdingBeforeBonus: number;
   fiscalWorkBonus: number;
@@ -25,19 +27,31 @@ export interface MonthlyResult {
   bbsz: number;
   /** Your own part of the meal vouchers, withheld from net pay. */
   mealVoucherOwn: number;
-  /** What lands on your account. */
+  /** Net pay from your salary ("nettoloon" before allowances). */
+  salaryNet: number;
+  /** Tax-free expense allowances, on top of the net pay. */
+  allowances: number;
+  /** What lands on your account: net pay plus allowances. */
   net: number;
   /** Employer part of the meal vouchers: spendable on food, on top of net. */
   mealVoucherValue: number;
 }
 
+/** A missing or broken amount (e.g. input saved before a field existed) counts as 0. */
+const amount = (value: number | undefined) =>
+  value !== undefined && Number.isFinite(value) ? Math.max(0, value) : 0;
+
 export function monthly(input: SalaryInput, rates: Rates): MonthlyResult {
-  const gross = Math.max(0, input.gross);
+  const gross = amount(input.gross);
   const social = personalSocial(gross, input.status, rates.social);
   const taxable = round2(gross - social.rsz);
+  const working = gross > 0;
+  const companyCar = working ? amount(input.companyCar) : 0;
+  const allowances = working ? amount(input.allowances) : 0;
   const tax = withholdingTax(
     {
-      taxable,
+      // The car's benefit in kind is taxed together with the pay (Bijlage III, nr. 14).
+      taxable: round2(taxable + companyCar),
       household: input.household,
       children: input.children,
       workBonusA: social.workBonusA,
@@ -46,21 +60,28 @@ export function monthly(input: SalaryInput, rates: Rates): MonthlyResult {
     rates.withholding,
   );
   const special = bbsz(social.base, input.household, rates.bbsz);
-  const days = gross > 0 ? input.mealVoucherDays : 0;
+  const days = working ? amount(input.mealVoucherDays) : 0;
   const mealVoucherOwn = round2(days * rates.mealVouchers.employeeMin);
-  const net = round2(taxable - tax.withholding - special - mealVoucherOwn);
+  // The car itself isn't paid out: its value is added and taken off again, so only
+  // the tax on it reaches your net pay.
+  const salaryNet = round2(
+    taxable - tax.withholding - special - mealVoucherOwn,
+  );
   return {
     gross,
     rszContribution: social.contribution,
     workBonus: social.workBonus,
     rsz: social.rsz,
     taxable,
+    companyCar,
     withholdingBeforeBonus: tax.beforeWorkBonus,
     fiscalWorkBonus: tax.fiscalWorkBonus,
     withholding: tax.withholding,
     bbsz: special,
     mealVoucherOwn,
-    net,
+    salaryNet,
+    allowances,
+    net: round2(salaryNet + allowances),
     mealVoucherValue: round2(
       days * (rates.mealVouchers.employerMax + rates.mealVouchers.employeeMin),
     ),
@@ -77,7 +98,7 @@ export interface ExtraPayment {
 }
 
 export interface YearlyResult {
-  /** 12 × net monthly pay. */
+  /** 12 × what lands on your account each month (allowances included). */
   salaries: number;
   /** Double holiday pay (bedienden; arbeiders get it from a holiday fund). */
   holidayPay: ExtraPayment | null;
@@ -85,15 +106,20 @@ export interface YearlyResult {
   yearEndBonus: ExtraPayment;
   mealVouchers: number;
   ecoVouchers: number;
+  /** Tax-free allowances over the year (already inside salaries). */
+  allowances: number;
+  /** You have a company car: its own cost isn't in employerCost. */
+  companyCar: boolean;
   /** Everything you receive in a year, vouchers included. */
   total: number;
-  /** What you cost your employer in a year (estimate). */
+  /** What you cost your employer in a year (estimate, without the car itself). */
   employerCost: number;
 }
 
 export function yearly(input: SalaryInput, rates: Rates): YearlyResult {
   const m = monthly(input, rates);
-  const annualTaxable = round2(m.taxable * 12);
+  // Normal taxable pay for the year, the car included: picks the bracket.
+  const annualTaxable = round2((m.taxable + m.companyCar) * 12);
   const rszRate = rates.social.rate;
   const arbeider = input.status === "arbeider";
 
@@ -141,7 +167,8 @@ export function yearly(input: SalaryInput, rates: Rates): YearlyResult {
         input.mealVoucherDays *
         rates.mealVouchers.employerMax *
         (m.gross > 0 ? 1 : 0) +
-      ecoVouchers,
+      ecoVouchers +
+      12 * m.allowances,
   );
 
   return {
@@ -150,6 +177,8 @@ export function yearly(input: SalaryInput, rates: Rates): YearlyResult {
     yearEndBonus,
     mealVouchers,
     ecoVouchers,
+    allowances: round2(12 * m.allowances),
+    companyCar: m.companyCar > 0,
     total: round2(
       salaries +
         (holidayPay?.net ?? 0) +
