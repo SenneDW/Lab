@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Calculator } from "@/components/calculator";
+import { Disclaimer } from "@/components/disclaimer";
 import { socialMetadata } from "@/lib/site";
 
 const title = "Je loonstrook, uitgelegd – Verloneur";
@@ -24,6 +25,7 @@ export default function LoonstrookPage() {
           rest naartoe gaat.
         </p>
       </header>
+      <Disclaimer />
       <Calculator />
     </main>
   );

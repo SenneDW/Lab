@@ -18,6 +18,7 @@ import { convertRaise, raiseReport } from "@/lib/salary/raise";
 import { RATES_2026 } from "@/lib/salary/rates-2026";
 import { cn } from "@/lib/utils";
 import { ShareButton } from "./calculator";
+import { Disclaimer } from "./disclaimer";
 import { NumberField } from "./number-field";
 import { PayslipUpload } from "./payslip-upload";
 import { RaiseCurve } from "./raise-curve";
@@ -216,6 +217,8 @@ export function RaiseCalculator() {
           </p>
           <ShareButton />
         </div>
+
+        <Disclaimer />
 
         {report.grossRaise > 0 && (
           <Card>
