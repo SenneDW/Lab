@@ -11,8 +11,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { formatEurRounded, formatPercent } from "@/lib/format";
+import { compareOptions } from "@/lib/salary/compare";
 import { serializeInput } from "@/lib/salary/input";
-import { monthly } from "@/lib/salary/net";
+import { monthly, raiseEffect } from "@/lib/salary/net";
 import { raiseReport } from "@/lib/salary/raise";
 import { RATES_2026 } from "@/lib/salary/rates-2026";
 import { cn } from "@/lib/utils";
@@ -67,6 +68,25 @@ export function RaiseCalculator() {
     },
   ].filter((p) => p.value > 0.004);
   const total = report.grossRaise || 1;
+
+  // The same money as meal vouchers, for someone who doesn't get them yet:
+  // nearly all of it reaches you (only € 1,09 per voucher is your own share).
+  const vouchers = useMemo(() => {
+    if (input.mealVoucherDays > 0 || report.grossRaise <= 0) return null;
+    const budget = report.grossRaise * (1 + rates.employer[input.status]);
+    const [, meal] = compareOptions(input, rates, budget);
+    if (!meal.vouchers) return null;
+    const rest = budget - meal.cost;
+    const restGross = rest / (1 + rates.employer[input.status]);
+    const restNet =
+      restGross > 0.5 ? raiseEffect(input, rates, restGross).kept : 0;
+    return {
+      budget,
+      count: meal.vouchers,
+      restGross,
+      net: meal.net + restNet,
+    };
+  }, [input, report.grossRaise]);
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
@@ -240,6 +260,20 @@ export function RaiseCalculator() {
                 </strong>{" "}
                 per jaar, met zijn eigen bijdragen erbij.
               </p>
+              {vouchers && vouchers.net > report.kept + 1 && (
+                <p className="rounded-lg bg-muted/60 px-3 py-2 text-sm text-pretty">
+                  <strong>Liever maaltijdcheques?</strong> Voor hetzelfde geld (
+                  {euro(vouchers.budget)} per maand voor je werkgever) kan je{" "}
+                  {vouchers.count} <Term id="maaltijdcheques" /> krijgen
+                  {vouchers.restGross > 0.5 &&
+                    ` en ${euro(vouchers.restGross)} bruto opslag`}
+                  . Dan hou je{" "}
+                  <strong className="tabular-nums">{euro(vouchers.net)}</strong>{" "}
+                  per maand over in plaats van {euro(report.kept)}. Cheques
+                  komen bovenop je loon, vragen een akkoord met je werkgever en
+                  tellen niet mee voor je pensioen.
+                </p>
+              )}
             </CardContent>
           </Card>
         )}

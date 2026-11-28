@@ -12,7 +12,6 @@ import { ThemeToggle } from "./theme-toggle";
 const links = [
   { href: "/", label: "Opslag" },
   { href: "/loonstrook", label: "Mijn loonstrook" },
-  { href: "/vergelijk", label: "Opslag of extra's?" },
   { href: "/begrippen", label: "Begrippen" },
 ] as const;
 

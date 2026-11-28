@@ -107,7 +107,7 @@ export const projects: Project[] = [
     folder: "apps/verloneur",
     tagline: "Weet wat je overhoudt",
     description:
-      "Bereken je nettoloon en zie wat je overhoudt van elke euro opslag. Verloneur legt je loonstrook uit in gewone taal, toont de loonval bij lagere lonen en vergelijkt een opslag met maaltijd- en ecocheques. Je kan ook je loonstrook inlezen: ze blijft op je toestel.",
+      "Bereken wat een opslag je netto oplevert, vanaf je huidige loon: per maand, per jaar en waar de rest naartoe gaat. Verloneur toont de loonval bij lagere lonen en legt je loonstrook uit in gewone taal. Je kan ook je loonstrook inlezen: ze blijft op je toestel.",
     url: labUrl("verloneur"),
     repo: "https://github.com/SenneDW/Lab/tree/main/apps/verloneur",
     hue: 30,
