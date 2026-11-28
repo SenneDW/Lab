@@ -219,11 +219,29 @@ export function SalaryForm({
                 showSlider={false}
                 hint={
                   <>
-                    Per gewerkte dag één{" "}
-                    <Term id="maaltijdcheques">cheque</Term> van € 10.
+                    Eén <Term id="maaltijdcheques">cheque</Term> per gewerkte
+                    dag.
                   </>
                 }
               />
+              {input.mealVoucherDays > 0 && (
+                <NumberField
+                  label="Waarde per cheque"
+                  value={input.mealVoucherValue}
+                  onChange={(value) =>
+                    onChange({
+                      mealVoucherValue: Number.isFinite(value) ? value : 10,
+                    })
+                  }
+                  min={LIMITS.mealVoucherValue.min}
+                  max={LIMITS.mealVoucherValue.max}
+                  step={0.5}
+                  decimals={2}
+                  unit="€"
+                  showSlider={false}
+                  hint="Maximaal € 10; daarvan betaal je zelf € 1,09."
+                />
+              )}
               <NumberField
                 label="Ecocheques per jaar"
                 value={input.ecoVouchers}

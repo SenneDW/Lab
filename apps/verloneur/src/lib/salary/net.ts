@@ -33,7 +33,7 @@ export interface MonthlyResult {
   allowances: number;
   /** What lands on your account: net pay plus allowances. */
   net: number;
-  /** Employer part of the meal vouchers: spendable on food, on top of net. */
+  /** Total value of the meal vouchers: spendable on food, on top of net. */
   mealVoucherValue: number;
 }
 
@@ -62,6 +62,14 @@ export function monthly(input: SalaryInput, rates: Rates): MonthlyResult {
   const special = bbsz(social.base, input.household, rates.bbsz);
   const days = working ? amount(input.mealVoucherDays) : 0;
   const mealVoucherOwn = round2(days * rates.mealVouchers.employeeMin);
+  // Face value: your own share plus the employer's part, at most € 10.
+  const voucherValue = Math.min(
+    rates.mealVouchers.employerMax + rates.mealVouchers.employeeMin,
+    Math.max(
+      rates.mealVouchers.employeeMin,
+      amount(input.mealVoucherValue) || 10,
+    ),
+  );
   // The car itself isn't paid out: its value is added and taken off again, so only
   // the tax on it reaches your net pay.
   const salaryNet = round2(
@@ -82,9 +90,7 @@ export function monthly(input: SalaryInput, rates: Rates): MonthlyResult {
     salaryNet,
     allowances,
     net: round2(salaryNet + allowances),
-    mealVoucherValue: round2(
-      days * (rates.mealVouchers.employerMax + rates.mealVouchers.employeeMin),
-    ),
+    mealVoucherValue: round2(days * voucherValue),
   };
 }
 
@@ -163,10 +169,8 @@ export function yearly(input: SalaryInput, rates: Rates): YearlyResult {
   const employerCost = round2(
     m.gross * 13 * (1 + employerRate) +
       (holidayPay?.gross ?? 0) +
-      12 *
-        input.mealVoucherDays *
-        rates.mealVouchers.employerMax *
-        (m.gross > 0 ? 1 : 0) +
+      // Employer part of the vouchers: their value minus your own share.
+      12 * (m.mealVoucherValue - m.mealVoucherOwn) +
       ecoVouchers +
       12 * m.allowances,
   );

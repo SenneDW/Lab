@@ -126,3 +126,43 @@ describe("parsePayslip (fallbacks)", () => {
     expect(p.payslipNet).toBeUndefined();
   });
 });
+
+describe("parsePayslip (payslip's own amounts)", () => {
+  it("reads each line for the comparison", () => {
+    expect(parsePayslip(DUTCH).lines).toEqual({
+      rsz: 407.78,
+      workBonus: 61.49,
+      taxable: 2773.71,
+      withholding: 530.12,
+      fiscalWorkBonus: 20.38,
+      bbsz: 20.14,
+    });
+  });
+
+  it("reads the French lines too", () => {
+    const lines = parsePayslip(FRENCH).lines;
+    expect(lines.rsz).toBe(599.95);
+    expect(lines.withholding).toBe(812.4);
+  });
+});
+
+describe("parsePayslip (meal voucher value)", () => {
+  it("reads the value when the payslip states it", () => {
+    const p = parsePayslip(
+      "werknemersbijdrage maaltijdcheques -21,80\nwaarde maaltijdcheque 8,00",
+    );
+    expect(p.values.mealVoucherDays).toBe(20);
+    expect(p.values.mealVoucherValue).toBe(8);
+  });
+
+  it("works it out from the employer's part", () => {
+    const p = parsePayslip(
+      "werknemersbijdrage maaltijdcheques -16,35\nwerkgeversbijdrage maaltijdcheques 103,65",
+    );
+    expect(p.values.mealVoucherValue).toBe(8);
+  });
+
+  it("leaves the value alone when the payslip doesn't show it", () => {
+    expect(parsePayslip(DUTCH).values.mealVoucherValue).toBeUndefined();
+  });
+});

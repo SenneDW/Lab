@@ -14,16 +14,18 @@ import {
 import {
   type Finding,
   type ParsedPayslip,
+  type PayslipLines,
   parsePayslip,
 } from "@/lib/payslip/parse";
 import type { SalaryInput } from "@/lib/salary/input";
+import type { MonthlyResult } from "@/lib/salary/net";
 import { cn } from "@/lib/utils";
 
 type State =
   | { step: "idle" }
   | { step: "busy"; stage: Stage; progress?: number }
   | { step: "review"; parsed: ParsedPayslip; picked: Set<Finding["field"]> }
-  | { step: "done"; payslipNet?: number; filled: number }
+  | { step: "done"; payslipNet?: number; lines: PayslipLines }
   | { step: "error"; message: string };
 
 const stageLabel: Record<Stage, string> = {
@@ -41,17 +43,120 @@ function display(f: Finding) {
   return formatEur(f.value as number);
 }
 
+const signed = (n: number) =>
+  `${n > 0 ? "+" : n < 0 ? "−" : ""} ${formatEur(Math.abs(n))}`.trim();
+
+/** The payslip next to Verloneur, line by line, with what explains a difference. */
+function Comparison({
+  lines,
+  payslipNet,
+  result,
+}: {
+  lines: PayslipLines;
+  payslipNet?: number;
+  result: MonthlyResult;
+}) {
+  const rows = [
+    { label: "RSZ", payslip: lines.rsz, ours: result.rszContribution },
+    { label: "Werkbonus", payslip: lines.workBonus, ours: result.workBonus },
+    {
+      label: "Bedrijfsvoorheffing",
+      payslip: lines.withholding,
+      ours: result.withholdingBeforeBonus,
+    },
+    {
+      label: "Fiscale werkbonus",
+      payslip: lines.fiscalWorkBonus,
+      ours: result.fiscalWorkBonus,
+    },
+    { label: "Bijzondere bijdrage", payslip: lines.bbsz, ours: result.bbsz },
+    { label: "Op je rekening", payslip: payslipNet, ours: result.net },
+  ].filter(
+    (r): r is { label: string; payslip: number; ours: number } =>
+      r.payslip !== undefined,
+  );
+  if (rows.length === 0) return null;
+  const off = (r: { payslip: number; ours: number }) =>
+    Math.abs(r.payslip - r.ours) >= 0.05;
+  const differs = (label: string) =>
+    rows.some((r) => r.label === label && off(r));
+
+  return (
+    <div className="grid gap-2">
+      <table className="w-full text-xs tabular-nums">
+        <thead className="text-muted-foreground">
+          <tr>
+            <th className="py-1 text-left font-medium">Per maand</th>
+            <th className="py-1 text-right font-medium">Loonstrook</th>
+            <th className="py-1 text-right font-medium">Verloneur</th>
+            <th className="py-1 text-right font-medium">Verschil</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr
+              key={r.label}
+              className={cn(
+                "border-t",
+                r.label === "Op je rekening" && "font-semibold",
+              )}
+            >
+              <td className="py-1 pr-2">{r.label}</td>
+              <td className="py-1 text-right">{formatEur(r.payslip)}</td>
+              <td className="py-1 text-right">{formatEur(r.ours)}</td>
+              <td
+                className={cn(
+                  "py-1 pl-2 text-right",
+                  off(r) ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {off(r) ? signed(r.ours - r.payslip) : "gelijk"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {(differs("Werkbonus") || differs("Bedrijfsvoorheffing")) && (
+        <ul className="grid list-disc gap-1 pl-4 text-xs text-muted-foreground text-pretty">
+          {differs("Werkbonus") && (
+            <li>
+              De werkbonus verandert een paar keer per jaar. Verloneur rekent
+              met de bedragen vanaf 1 september 2026; je loonstrook komt uit een
+              andere periode.
+            </li>
+          )}
+          {differs("Bedrijfsvoorheffing") && (
+            <>
+              <li>
+                Verloneur volgt de officiële formule van de FOD Financiën met de
+                regels vanaf 1 november 2026. Een loonstrook van vóór november
+                rekent met een kleinere belastingvrije som.
+              </li>
+              <li>
+                Is het elke maand hetzelfde verschil? Dan houdt je werkgever
+                rekening met iets wat niet op je loonstrook staat, zoals een
+                persoonlijke bijdrage aan een groepsverzekering (30 % daarvan
+                gaat van je voorheffing af) of een andere gezinssituatie.
+              </li>
+            </>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 /**
  * Read a payslip (pdf, photo or screenshot) in the browser and fill in the form,
  * after the person has checked what was found.
  */
 export function PayslipUpload({
   onApply,
-  currentNet,
+  result,
 }: {
   onApply: (values: Partial<SalaryInput>) => void;
   /** Verloneur's result, to compare with the payslip after filling in. */
-  currentNet: number;
+  result: MonthlyResult;
 }) {
   const [state, setState] = useState<State>({ step: "idle" });
   const [dragging, setDragging] = useState(false);
@@ -109,13 +214,14 @@ export function PayslipUpload({
       companyCar: 0,
       allowances: 0,
       mealVoucherDays: 0,
+      mealVoucherValue: 10,
       ...values,
     };
     onApply(fill);
     setState({
       step: "done",
       payslipNet: state.parsed.payslipNet,
-      filled: Object.keys(values).length,
+      lines: state.parsed.lines,
     });
   }
 
@@ -265,24 +371,14 @@ export function PayslipUpload({
             />
             <div className="grid min-w-0 flex-1 gap-1 text-sm text-pretty">
               <span>
-                <strong>Ingevuld vanuit je loonstrook.</strong> Kijk je gezin en
-                kinderen na.
+                <strong>Ingevuld vanuit je loonstrook.</strong> Kijk je gezin,
+                kinderen en de waarde van je maaltijdcheques na.
               </span>
-              {state.payslipNet !== undefined && (
-                <span className="text-muted-foreground">
-                  Op je loonstrook:{" "}
-                  <strong className="text-foreground tabular-nums">
-                    {formatEur(state.payslipNet)}
-                  </strong>{" "}
-                  netto · Verloneur berekent{" "}
-                  <strong className="text-foreground tabular-nums">
-                    {formatEur(currentNet)}
-                  </strong>
-                  .
-                  {Math.abs(state.payslipNet - currentNet) >= 1 &&
-                    " Een verschil kan komen door een onvolledige maand, een groepsverzekering of de regels van een andere maand."}
-                </span>
-              )}
+              <Comparison
+                lines={state.lines}
+                payslipNet={state.payslipNet}
+                result={result}
+              />
             </div>
             <button
               type="button"

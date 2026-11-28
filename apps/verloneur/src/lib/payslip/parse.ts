@@ -13,6 +13,7 @@ export interface Finding {
     | "status"
     | "companyCar"
     | "mealVoucherDays"
+    | "mealVoucherValue"
     | "ecoVouchers"
     | "allowances"
     | "children";
@@ -23,7 +24,22 @@ export interface Finding {
   source: string[];
 }
 
+/** The payslip's own amounts, to compare line by line with the calculation. */
+export interface PayslipLines {
+  /** Personal RSZ before the work bonus. */
+  rsz?: number;
+  workBonus?: number;
+  /** Taxable pay ("belastbaar"). */
+  taxable?: number;
+  /** Withholding tax before the fiscal work bonus. */
+  withholding?: number;
+  fiscalWorkBonus?: number;
+  bbsz?: number;
+}
+
 export interface ParsedPayslip {
+  /** The payslip's own amounts per line. */
+  lines: PayslipLines;
   findings: Finding[];
   /** The values to fill in, from the findings. */
   values: Partial<SalaryInput>;
@@ -76,6 +92,15 @@ const ALLOWANCE =
 /** Things that look like an allowance but are pay, a deduction or a premium. */
 const NOT_ALLOWANCE =
   /vakantie|eindejaar|ziekte|opzeg|ontslag|werkloos|premie|overuren|ploeg|voorheffing|bijdrage|rsz|sociale|woon\s*-?\s*werk|verplaatsing|kilometer|cong[ée]|maladie|pr[ée]avis|pr[ée]compte|cotisation|prime|d[ée]placement|domicile/i;
+const RSZ_LINE =
+  /bijdrage\s+(voor\s+)?(de\s+)?sociale\s+zekerheid|\brsz\b|\bonss\b|cotisation\s+(personnelle|sociale|travailleur)/i;
+const SPECIAL = /bijzondere|sp[ée]ciale|\bbbsz\b|\bcss\b/i;
+const WORK_BONUS = /werkbonus|bonus\s+[àa]\s+l.emploi|bonus\s+emploi/i;
+const REDUCTION = /vermindering|r[ée]duction|verminderd/i;
+const WITHHOLDING = /voorheffing|pr[ée]compte\s+professionnel/i;
+const TAXABLE = /^\s*(\d+\s+)?belastbaar|imposable/i;
+const VOUCHER_VALUE = /waarde|nominaal|nominale|valeur|zichtwaarde/i;
+const EMPLOYER_SHARE = /werkgever|patronal|employeur/i;
 const ARBEIDER = /\barbeider|\bouvrier/i;
 const BEDIENDE = /\bbediende|\bemploy[ée]/i;
 const CHILDREN =
@@ -144,7 +169,8 @@ export function parsePayslip(text: string): ParsedPayslip {
 
   // Meal vouchers: the own share withheld, divided by € 1,09 per voucher.
   const mealLine = lines.find(
-    (l) => has(l, MEAL, OWN_SHARE) && amounts(l).length,
+    (l) =>
+      has(l, MEAL, OWN_SHARE) && !EMPLOYER_SHARE.test(l) && amounts(l).length,
   );
   if (mealLine) {
     const count = Math.round(
@@ -158,6 +184,33 @@ export function parsePayslip(text: string): ParsedPayslip {
         source: [mealLine],
       });
   }
+
+  // The value per voucher, when the payslip states it or the employer's part.
+  const mealCount = findings.find((f) => f.field === "mealVoucherDays")
+    ?.value as number | undefined;
+  const valueLine = lines.find(
+    (l) => MEAL.test(l) && VOUCHER_VALUE.test(l) && amounts(l).length,
+  );
+  const employerLine = lines.find(
+    (l) => MEAL.test(l) && EMPLOYER_SHARE.test(l) && amounts(l).length,
+  );
+  let voucherValue: number | undefined;
+  let voucherSource: string | undefined;
+  if (valueLine) {
+    voucherValue = amounts(valueLine).find((a) => a > 1.09 && a <= 10);
+    voucherSource = valueLine;
+  } else if (employerLine && mealCount) {
+    const part = Math.abs(lastAmount(employerLine) ?? 0) / mealCount;
+    voucherValue = Math.round((part + MEAL_OWN_SHARE) * 100) / 100;
+    voucherSource = employerLine;
+  }
+  if (voucherValue && voucherValue > MEAL_OWN_SHARE && voucherValue <= 10)
+    findings.push({
+      field: "mealVoucherValue",
+      value: voucherValue,
+      label: "Waarde per maaltijdcheque",
+      source: [voucherSource as string],
+    });
 
   const ecoLine = lines.find((l) => ECO.test(l) && amounts(l).length);
   if (ecoLine) {
@@ -211,10 +264,39 @@ export function parsePayslip(text: string): ParsedPayslip {
   const netLine = lines.filter((l) => NET.test(l) && amounts(l).length).at(-1);
   const payslipNet = netLine ? lastAmount(netLine) : undefined;
 
+  // The payslip's own amounts, for the line-by-line comparison.
+  const abs = (line?: string) => {
+    const a = line ? lastAmount(line) : undefined;
+    return a === undefined ? undefined : Math.abs(a);
+  };
+  const payslipLines: PayslipLines = {
+    rsz: abs(
+      lines.find(
+        (l) => RSZ_LINE.test(l) && !SPECIAL.test(l) && !WORK_BONUS.test(l),
+      ),
+    ),
+    workBonus: abs(
+      lines.find(
+        (l) => WORK_BONUS.test(l) && !REDUCTION.test(l) && !WITHHOLDING.test(l),
+      ),
+    ),
+    taxable: abs(lines.find((l) => TAXABLE.test(l))),
+    withholding: abs(
+      lines.find((l) => WITHHOLDING.test(l) && !REDUCTION.test(l)),
+    ),
+    fiscalWorkBonus: abs(
+      lines.find(
+        (l) => REDUCTION.test(l) && (WORK_BONUS.test(l) || WITHHOLDING.test(l)),
+      ),
+    ),
+    bbsz: abs(lines.find((l) => SPECIAL.test(l) && amounts(l).length)),
+  };
+
   const values: Partial<SalaryInput> = {};
   for (const f of findings) Object.assign(values, { [f.field]: f.value });
 
   return {
+    lines: payslipLines,
     findings,
     values,
     payslipNet: payslipNet && payslipNet > 0 ? payslipNet : undefined,

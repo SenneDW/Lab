@@ -22,6 +22,8 @@ export interface SalaryInput {
   children: number;
   /** Meal vouchers received per month (roughly the days worked). 0 = none. */
   mealVoucherDays: number;
+  /** Face value of one meal voucher (at most € 10); your own share is € 1,09 of it. */
+  mealVoucherValue: number;
   /** Eco vouchers per year, in euro. */
   ecoVouchers: number;
   /**
@@ -39,6 +41,7 @@ export const DEFAULT_INPUT: SalaryInput = {
   household: "alleen",
   children: 0,
   mealVoucherDays: 0,
+  mealVoucherValue: 10,
   ecoVouchers: 0,
   companyCar: 0,
   allowances: 0,
@@ -48,6 +51,7 @@ export const LIMITS = {
   gross: { min: 0, max: 20000 },
   children: { min: 0, max: 10 },
   mealVoucherDays: { min: 0, max: 23 },
+  mealVoucherValue: { min: 2, max: 10 },
   ecoVouchers: { min: 0, max: 250 },
   companyCar: { min: 0, max: 2000 },
   allowances: { min: 0, max: 2000 },
@@ -93,6 +97,11 @@ export function parseInput(params: URLSearchParams): SalaryInput {
         LIMITS.mealVoucherDays.max,
       ),
     ),
+    mealVoucherValue: clamp(
+      num(params.get("w"), d.mealVoucherValue),
+      LIMITS.mealVoucherValue.min,
+      LIMITS.mealVoucherValue.max,
+    ),
     ecoVouchers: clamp(
       num(params.get("e"), d.ecoVouchers),
       LIMITS.ecoVouchers.min,
@@ -122,6 +131,8 @@ export function serializeInput(input: SalaryInput): URLSearchParams {
   if (input.children !== d.children) p.set("k", String(input.children));
   if (input.mealVoucherDays !== d.mealVoucherDays)
     p.set("m", String(input.mealVoucherDays));
+  if (input.mealVoucherValue !== d.mealVoucherValue)
+    p.set("w", String(input.mealVoucherValue));
   if (input.ecoVouchers !== d.ecoVouchers)
     p.set("e", String(input.ecoVouchers));
   if (input.companyCar !== d.companyCar) p.set("v", String(input.companyCar));
