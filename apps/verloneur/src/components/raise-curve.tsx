@@ -113,6 +113,15 @@ export function RaiseCurve({
                 fill="var(--chart-4)"
                 fillOpacity={0.3}
                 ifOverflow="hidden"
+                label={{
+                  value: "Loonval",
+                  // Top left, so it never sits on the "Jij" line.
+                  position: "insideTopLeft",
+                  offset: 8,
+                  fill: "var(--foreground)",
+                  fontSize: 12,
+                  fontWeight: 600,
+                }}
               />
             ))}
             <XAxis
@@ -154,11 +163,25 @@ export function RaiseCurve({
                   labelFormatter={(_, payload) =>
                     `Bij ${euro(Number(payload?.[0]?.payload?.gross ?? 0))} bruto`
                   }
-                  formatter={(value) => (
-                    <span className="tabular-nums">
-                      Je houdt <strong>€ {String(value)}</strong> over van € 100
-                    </span>
-                  )}
+                  formatter={(value, _name, item) => {
+                    const gross = Number(item?.payload?.gross ?? 0);
+                    const trapped = zones.some(
+                      (z) => gross >= z.from && gross < z.to,
+                    );
+                    return (
+                      <span className="grid gap-0.5 tabular-nums">
+                        <span>
+                          Je houdt <strong>€ {String(value)}</strong> over van €
+                          100
+                        </span>
+                        {trapped && (
+                          <span className="text-muted-foreground">
+                            In de loonval: de werkbonus bouwt hier af
+                          </span>
+                        )}
+                      </span>
+                    );
+                  }}
                 />
               }
             />
@@ -173,6 +196,27 @@ export function RaiseCurve({
             />
           </AreaChart>
         </ChartContainer>
+
+        {zones.length > 0 && (
+          <div className="-mt-3 flex items-start gap-2 text-sm text-pretty">
+            <span
+              className="mt-1 size-3 shrink-0 rounded-[3px] bg-chart-4/40 ring-1 ring-chart-4"
+              aria-hidden
+            />
+            <p className="text-muted-foreground">
+              <strong className="text-foreground">Loonval</strong>
+              {zones.map((z, i) => (
+                <span key={z.from}>
+                  {i === 0 ? ": tussen " : " en tussen "}
+                  {euro(z.from)} en {euro(z.to)} bruto
+                </span>
+              ))}
+              . Daar bouwt de <Term id="werkbonus" /> af: van elke € 100 opslag
+              gaat een deel naar je RSZ en belastingen, én je verliest een stuk
+              werkbonus.
+            </p>
+          </div>
+        )}
 
         {showRaiseSlider && (
           <div className="grid gap-3 rounded-xl bg-muted/60 p-4">
