@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "formateur",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/formateur/node_modules/next/dist/bin/next", "dev", "apps/formateur", "--port", "3000"],
+      "port": 3000
+    },
+    {
+      "name": "hypotheur",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/hypotheur/node_modules/next/dist/bin/next", "dev", "apps/hypotheur", "--port", "3001"],
+      "port": 3001
+    },
+    {
+      "name": "lab",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/site/node_modules/next/dist/bin/next", "dev", "apps/site", "--port", "3002"],
+      "port": 3002
+    },
+    {
+      "name": "netto",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["apps/netto/node_modules/next/dist/bin/next", "dev", "apps/netto", "--port", "3003"],
+      "port": 3003
+    }
+  ]
+}

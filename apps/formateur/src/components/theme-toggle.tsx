@@ -1,12 +1,5 @@
 "use client";
 
-import { Check, Monitor, Moon, Palette, Sun } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   applyTheme,
   type ColorMode,
@@ -16,14 +9,21 @@ import {
   swatch,
   type Tone,
   tones,
-} from "@/lib/theme";
+} from "@lab/shared/theme";
 import {
   DEFAULT_PREFS,
   loadTheme,
   saveTheme,
   serializeTheme,
   type ThemePrefs,
-} from "@/lib/theme-store";
+} from "@lab/shared/theme-store";
+import { Check, Monitor, Moon, Palette, Sun } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
 const modes: ReadonlyArray<{

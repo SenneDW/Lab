@@ -1,0 +1,192 @@
+/**
+ * Gross to net: puts RSZ, the work bonus, the withholding tax and the special
+ * contribution together, per month and per year.
+ */
+import { bbsz } from "./bbsz";
+import { exceptionalRate, exceptionalTax } from "./exceptional";
+import type { SalaryInput } from "./input";
+import type { Rates } from "./rates-2026";
+import { personalSocial, round2 } from "./social";
+import { withholdingTax } from "./withholding";
+
+export interface MonthlyResult {
+  gross: number;
+  /** 13,07 % before the work bonus. */
+  rszContribution: number;
+  /** Social work bonus (reduces RSZ). */
+  workBonus: number;
+  rsz: number;
+  /** Gross minus RSZ. */
+  taxable: number;
+  /** Withholding before the fiscal work bonus. */
+  withholdingBeforeBonus: number;
+  fiscalWorkBonus: number;
+  withholding: number;
+  bbsz: number;
+  /** Your own part of the meal vouchers, withheld from net pay. */
+  mealVoucherOwn: number;
+  /** What lands on your account. */
+  net: number;
+  /** Employer part of the meal vouchers: spendable on food, on top of net. */
+  mealVoucherValue: number;
+}
+
+export function monthly(input: SalaryInput, rates: Rates): MonthlyResult {
+  const gross = Math.max(0, input.gross);
+  const social = personalSocial(gross, input.status, rates.social);
+  const taxable = round2(gross - social.rsz);
+  const tax = withholdingTax(
+    {
+      taxable,
+      household: input.household,
+      children: input.children,
+      workBonusA: social.workBonusA,
+      workBonusB: social.workBonusB,
+    },
+    rates.withholding,
+  );
+  const special = bbsz(social.base, input.household, rates.bbsz);
+  const days = gross > 0 ? input.mealVoucherDays : 0;
+  const mealVoucherOwn = round2(days * rates.mealVouchers.employeeMin);
+  const net = round2(taxable - tax.withholding - special - mealVoucherOwn);
+  return {
+    gross,
+    rszContribution: social.contribution,
+    workBonus: social.workBonus,
+    rsz: social.rsz,
+    taxable,
+    withholdingBeforeBonus: tax.beforeWorkBonus,
+    fiscalWorkBonus: tax.fiscalWorkBonus,
+    withholding: tax.withholding,
+    bbsz: special,
+    mealVoucherOwn,
+    net,
+    mealVoucherValue: round2(
+      days * (rates.mealVouchers.employerMax + rates.mealVouchers.employeeMin),
+    ),
+  };
+}
+
+export interface ExtraPayment {
+  gross: number;
+  rsz: number;
+  withholding: number;
+  net: number;
+  /** Withholding percentage applied. */
+  rate: number;
+}
+
+export interface YearlyResult {
+  /** 12 × net monthly pay. */
+  salaries: number;
+  /** Double holiday pay (bedienden; arbeiders get it from a holiday fund). */
+  holidayPay: ExtraPayment | null;
+  /** 13th month, if your sector or contract grants one. */
+  yearEndBonus: ExtraPayment;
+  mealVouchers: number;
+  ecoVouchers: number;
+  /** Everything you receive in a year, vouchers included. */
+  total: number;
+  /** What you cost your employer in a year (estimate). */
+  employerCost: number;
+}
+
+export function yearly(input: SalaryInput, rates: Rates): YearlyResult {
+  const m = monthly(input, rates);
+  const annualTaxable = round2(m.taxable * 12);
+  const rszRate = rates.social.rate;
+  const arbeider = input.status === "arbeider";
+
+  const pay = (
+    gross: number,
+    rszBase: number,
+    kind: "holidayPay" | "bonus",
+  ): ExtraPayment => {
+    const rsz = round2(rszBase * rszRate);
+    const rate = exceptionalRate(
+      kind,
+      annualTaxable,
+      input.children,
+      rates.exceptional,
+    );
+    const withholding = exceptionalTax(gross - rsz, rate);
+    return {
+      gross,
+      rsz,
+      withholding,
+      net: round2(gross - rsz - withholding),
+      rate,
+    };
+  };
+
+  const holidayGross = round2(m.gross * rates.holidayPay.share);
+  const holidayPay = arbeider
+    ? null
+    : pay(holidayGross, m.gross * rates.holidayPay.rszShare, "holidayPay");
+  const yearEndBonus = pay(
+    m.gross,
+    arbeider ? m.gross * rates.social.arbeiderBase : m.gross,
+    "bonus",
+  );
+  const mealVouchers = round2(m.mealVoucherValue * 12);
+  const ecoVouchers = m.gross > 0 ? input.ecoVouchers : 0;
+  const salaries = round2(m.net * 12);
+
+  const employerRate = rates.employer[input.status];
+  // Holiday pay carries no employer RSZ; for arbeiders it is inside the 30,57 %.
+  const employerCost = round2(
+    m.gross * 13 * (1 + employerRate) +
+      (holidayPay?.gross ?? 0) +
+      12 *
+        input.mealVoucherDays *
+        rates.mealVouchers.employerMax *
+        (m.gross > 0 ? 1 : 0) +
+      ecoVouchers,
+  );
+
+  return {
+    salaries,
+    holidayPay,
+    yearEndBonus,
+    mealVouchers,
+    ecoVouchers,
+    total: round2(
+      salaries +
+        (holidayPay?.net ?? 0) +
+        yearEndBonus.net +
+        mealVouchers +
+        ecoVouchers,
+    ),
+    employerCost,
+  };
+}
+
+export interface CurvePoint {
+  gross: number;
+  net: number;
+  /** Share of the next € 100 gross you keep (0–1). */
+  kept: number;
+}
+
+/** Net pay and what you keep of € 100 extra, over a range of gross wages. */
+export function curve(
+  input: SalaryInput,
+  rates: Rates,
+  { from = 1000, to = 8000, step = 50, delta = 100 } = {},
+): CurvePoint[] {
+  const points: CurvePoint[] = [];
+  for (let gross = from; gross <= to; gross += step) {
+    const net = monthly({ ...input, gross }, rates).net;
+    const next = monthly({ ...input, gross: gross + delta }, rates).net;
+    points.push({ gross, net, kept: round2(next - net) / delta });
+  }
+  return points;
+}
+
+/** What you keep of a raise of `raise` gross per month. */
+export function raiseEffect(input: SalaryInput, rates: Rates, raise: number) {
+  const before = monthly(input, rates).net;
+  const after = monthly({ ...input, gross: input.gross + raise }, rates).net;
+  const kept = round2(after - before);
+  return { before, after, kept, share: raise > 0 ? kept / raise : 0 };
+}

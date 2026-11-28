@@ -1,0 +1,5 @@
+# Keep LF in the working tree on Windows too (Biome checks line endings)
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.ico binary

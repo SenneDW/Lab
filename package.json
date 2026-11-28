@@ -1,0 +1,13 @@
+{
+  "name": "lab",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "lint": "bun run --filter '*' lint",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun run --filter '*' test",
+    "sync": "bun scripts/sync.ts"
+  },
+  "packageManager": "bun@1.3.12",
+  "trustedDependencies": ["sharp", "unrs-resolver"]
+}

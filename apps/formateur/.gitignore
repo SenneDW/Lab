@@ -51,8 +51,6 @@ next-env.d.ts
 Thumbs.db
 *.log
 
-# shared rules from the Lab hub (a local link, see CLAUDE.md)
-/lab-docs
 
 # local Claude Code settings (can hold paths or permissions)
 .claude/settings.local.json

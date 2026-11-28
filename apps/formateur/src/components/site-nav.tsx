@@ -1,11 +1,11 @@
 "use client";
 
+import { LabLink } from "@lab/shared/lab-link";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { LabLink } from "./lab-link";
 import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 

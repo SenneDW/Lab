@@ -4,3 +4,8 @@ Thumbs.db
 
 # local Claude Code settings (can hold paths or permissions)
 .claude/settings.local.json
+
+# dependencies and builds (each app has its own .gitignore too)
+node_modules/
+.next/
+*.tsbuildinfo

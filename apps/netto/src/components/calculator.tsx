@@ -1,0 +1,115 @@
+"use client";
+
+import { Check, Link2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { formatEurRounded } from "@/lib/format";
+import { monthly, raiseEffect, yearly } from "@/lib/salary/net";
+import { RATES_2026 } from "@/lib/salary/rates-2026";
+import { Payslip } from "./payslip";
+import { RaiseCurve } from "./raise-curve";
+import { SalaryForm } from "./salary-form";
+import { Term } from "./term";
+import { useSalaryInput } from "./use-salary-input";
+import { YearlyCard } from "./yearly-card";
+
+const rates = RATES_2026;
+
+export function ShareButton() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Button
+      variant="outline"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        } catch {
+          window.prompt("Kopieer deze link:", window.location.href);
+        }
+      }}
+    >
+      {copied ? <Check aria-hidden /> : <Link2 aria-hidden />}
+      {copied ? "Link gekopieerd" : "Deel je berekening"}
+    </Button>
+  );
+}
+
+export function Calculator() {
+  const [input, update] = useSalaryInput();
+  const m = useMemo(() => monthly(input, rates), [input]);
+  const y = useMemo(() => yearly(input, rates), [input]);
+  const raise = useMemo(() => raiseEffect(input, rates, 100), [input]);
+  const keepShare = m.gross > 0 ? m.net / m.gross : 0;
+
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="grid gap-6 lg:sticky lg:top-6">
+        <SalaryForm input={input} onChange={update} />
+      </div>
+
+      <div className="grid min-w-0 gap-6">
+        <Card
+          id="resultaat"
+          className="scroll-mt-6 bg-primary text-primary-foreground ring-0"
+        >
+          <CardContent className="grid gap-4 sm:grid-cols-2 sm:items-end">
+            <div className="grid gap-1">
+              <span className="text-sm opacity-85">Netto per maand</span>
+              <span className="text-5xl font-semibold tracking-tight tabular-nums">
+                {formatEurRounded(m.net)}
+              </span>
+              <span className="text-sm opacity-85">
+                Je houdt {Math.round(keepShare * 100)} % over van{" "}
+                {formatEurRounded(m.gross)} bruto.
+              </span>
+            </div>
+            <div className="grid gap-1 rounded-lg bg-primary-foreground/10 p-3 sm:justify-self-end">
+              <span className="text-sm opacity-85">Van € 100 opslag</span>
+              <span className="text-2xl font-semibold tabular-nums">
+                hou je {formatEurRounded(raise.kept)} over
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-2xl text-sm text-muted-foreground text-pretty">
+            De <Term id="bedrijfsvoorheffing" /> is een voorschot. Je echte
+            belasting volgt uit je aangifte, een jaar later.
+          </p>
+          <ShareButton />
+        </div>
+
+        <Payslip m={m} arbeider={input.status === "arbeider"} />
+        <RaiseCurve input={input} rates={rates} />
+        <YearlyCard y={y} />
+      </div>
+
+      {/* Phones: the form comes first, so keep the result in sight. */}
+      <a
+        href="#resultaat"
+        className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t bg-card/95 px-4 py-3 backdrop-blur lg:hidden"
+      >
+        <span className="grid">
+          <span className="text-xs text-muted-foreground">Netto per maand</span>
+          <span className="text-xl font-semibold tabular-nums">
+            {formatEurRounded(m.net)}
+          </span>
+        </span>
+        <span className="text-right text-sm text-muted-foreground">
+          Van € 100 opslag
+          <br />
+          hou je{" "}
+          <strong className="text-foreground tabular-nums">
+            {formatEurRounded(raise.kept)}
+          </strong>{" "}
+          over
+        </span>
+      </a>
+      <div className="h-12 lg:hidden" aria-hidden />
+    </div>
+  );
+}

@@ -1,0 +1,107 @@
+/**
+ * What someone fills in, and how it travels in the URL so a shared link shows
+ * exactly the same calculation.
+ */
+
+export type Status = "bediende" | "arbeider";
+
+/**
+ * Household for the withholding tax and the special social security contribution:
+ * - alleen: single (or the partner's income doesn't matter for the scale)
+ * - tweeInkomens: married or legally cohabiting, the partner also earns
+ * - eenInkomen: married or legally cohabiting, the partner has (almost) no income
+ */
+export type Household = "alleen" | "tweeInkomens" | "eenInkomen";
+
+export interface SalaryInput {
+  /** Gross monthly wage for a full month, in euro. */
+  gross: number;
+  status: Status;
+  household: Household;
+  /** Dependent children (a child with a disability counts as two). */
+  children: number;
+  /** Meal vouchers received per month (roughly the days worked). 0 = none. */
+  mealVoucherDays: number;
+  /** Eco vouchers per year, in euro. */
+  ecoVouchers: number;
+}
+
+export const DEFAULT_INPUT: SalaryInput = {
+  gross: 3500,
+  status: "bediende",
+  household: "alleen",
+  children: 0,
+  mealVoucherDays: 0,
+  ecoVouchers: 0,
+};
+
+export const LIMITS = {
+  gross: { min: 0, max: 20000 },
+  children: { min: 0, max: 10 },
+  mealVoucherDays: { min: 0, max: 23 },
+  ecoVouchers: { min: 0, max: 250 },
+} as const;
+
+const clamp = (n: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, n));
+
+const num = (value: string | null, fallback: number) => {
+  if (value === null || value.trim() === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+};
+
+/** Short keys keep shared links readable: ?b=3500&s=a&g=1&k=2&m=20&e=250 */
+export function parseInput(params: URLSearchParams): SalaryInput {
+  const d = DEFAULT_INPUT;
+  const household = params.get("g");
+  return {
+    gross: clamp(
+      num(params.get("b"), d.gross),
+      LIMITS.gross.min,
+      LIMITS.gross.max,
+    ),
+    status: params.get("s") === "a" ? "arbeider" : "bediende",
+    household:
+      household === "2"
+        ? "tweeInkomens"
+        : household === "1"
+          ? "eenInkomen"
+          : "alleen",
+    children: Math.round(
+      clamp(
+        num(params.get("k"), d.children),
+        LIMITS.children.min,
+        LIMITS.children.max,
+      ),
+    ),
+    mealVoucherDays: Math.round(
+      clamp(
+        num(params.get("m"), d.mealVoucherDays),
+        LIMITS.mealVoucherDays.min,
+        LIMITS.mealVoucherDays.max,
+      ),
+    ),
+    ecoVouchers: clamp(
+      num(params.get("e"), d.ecoVouchers),
+      LIMITS.ecoVouchers.min,
+      LIMITS.ecoVouchers.max,
+    ),
+  };
+}
+
+/** Only what differs from the default, so the plain URL stays plain. */
+export function serializeInput(input: SalaryInput): URLSearchParams {
+  const d = DEFAULT_INPUT;
+  const p = new URLSearchParams();
+  if (input.gross !== d.gross) p.set("b", String(Math.round(input.gross)));
+  if (input.status !== d.status) p.set("s", "a");
+  if (input.household !== d.household)
+    p.set("g", input.household === "tweeInkomens" ? "2" : "1");
+  if (input.children !== d.children) p.set("k", String(input.children));
+  if (input.mealVoucherDays !== d.mealVoucherDays)
+    p.set("m", String(input.mealVoucherDays));
+  if (input.ecoVouchers !== d.ecoVouchers)
+    p.set("e", String(input.ecoVouchers));
+  return p;
+}
