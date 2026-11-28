@@ -125,28 +125,37 @@ export function RaiseCalculator() {
                   netto over.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="grid rounded-lg bg-primary-foreground/10 p-3">
+                  <div className="grid content-start gap-0.5 rounded-lg bg-primary-foreground/10 p-3">
+                    <span className="text-sm opacity-85">Bruto per maand</span>
+                    <span className="text-lg font-semibold tabular-nums">
+                      {euro(report.grossBefore)} → {euro(report.grossAfter)}
+                    </span>
+                    <span className="text-sm tabular-nums opacity-85">
+                      + {euro(report.grossRaise)}
+                    </span>
+                  </div>
+                  <div className="grid content-start gap-0.5 rounded-lg bg-primary-foreground/10 p-3">
                     <span className="text-sm opacity-85">Netto per maand</span>
                     <span className="text-lg font-semibold tabular-nums">
                       {euro(report.netBefore)} → {euro(report.netAfter)}
                     </span>
+                    <span className="text-sm tabular-nums opacity-85">
+                      + {euro(report.kept)} · {formatPercent(report.share, 0)}{" "}
+                      van je opslag
+                    </span>
                   </div>
-                  <div className="grid rounded-lg bg-primary-foreground/10 p-3">
+                  <div className="grid content-start gap-0.5 rounded-lg bg-primary-foreground/10 p-3">
                     <span className="text-sm opacity-85">Extra per jaar</span>
                     <span className="text-lg font-semibold tabular-nums">
-                      + {euro(report.keptPerYear)}
+                      + {euro(report.grossPerYear)} bruto
                     </span>
-                    <span className="text-xs opacity-85">
-                      met vakantiegeld en eindejaarspremie
-                    </span>
-                  </div>
-                  <div className="grid rounded-lg bg-primary-foreground/10 p-3">
-                    <span className="text-sm opacity-85">Je houdt over</span>
                     <span className="text-lg font-semibold tabular-nums">
-                      {formatPercent(report.share, 0)}
+                      + {euro(report.keptPerYear)} netto
                     </span>
                     <span className="text-xs opacity-85">
-                      van elke euro bruto
+                      {input.status === "arbeider"
+                        ? "met eindejaarspremie (vakantiegeld via het vakantiefonds niet meegeteld)"
+                        : "met vakantiegeld en eindejaarspremie"}
                     </span>
                   </div>
                 </div>

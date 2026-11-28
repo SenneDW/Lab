@@ -32,6 +32,12 @@ describe("raiseReport", () => {
   it("counts holiday pay and the year-end bonus in the yearly gain", () => {
     const rep = raiseReport({ ...DEFAULT_INPUT, raise: 100 }, r);
     expect(rep.keptPerYear).toBeGreaterThan(rep.kept * 12);
+    // 12 months + 13th month + 92 % double holiday pay
+    expect(rep.grossPerYear).toBe(1392);
+    expect(
+      raiseReport({ ...DEFAULT_INPUT, raise: 100, status: "arbeider" }, r)
+        .grossPerYear,
+    ).toBe(1300);
     expect(rep.employerCostPerYear).toBeGreaterThan(100 * 13);
   });
 

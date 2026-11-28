@@ -26,6 +26,8 @@ export interface RaiseReport {
   workBonusLost: number;
   withholding: number;
   bbsz: number;
+  /** Extra gross per year: 12 months, the year-end bonus and (bedienden) holiday pay. */
+  grossPerYear: number;
   /** Extra net per year, holiday pay and year-end bonus included. */
   keptPerYear: number;
   /** What the raise costs your employer per year (estimate). */
@@ -59,6 +61,11 @@ export function raiseReport(input: SalaryInput, rates: Rates): RaiseReport {
     workBonusLost: round2(m0.workBonus - m1.workBonus),
     withholding: round2(m1.withholding - m0.withholding),
     bbsz: round2(m1.bbsz - m0.bbsz),
+    // Holiday pay of arbeiders comes from a holiday fund and isn't counted.
+    grossPerYear: round2(
+      grossRaise *
+        (13 + (input.status === "arbeider" ? 0 : rates.holidayPay.share)),
+    ),
     keptPerYear: round2(y1.total - y0.total),
     employerCostPerYear: round2(y1.employerCost - y0.employerCost),
   };
