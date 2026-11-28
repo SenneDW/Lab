@@ -10,8 +10,61 @@ export type Position =
   | "Rechts"
   | "Extreemrechts";
 
+/** Economic position in plain words, derived from `PartyProfile.economic`. */
+export type EconomicPosition =
+  | "Sterk links"
+  | "Links"
+  | "Centrumlinks"
+  | "Centrum"
+  | "Centrumrechts"
+  | "Rechts"
+  | "Sterk rechts";
+
+export function economicLabel(score: number): EconomicPosition {
+  if (score < 12) return "Sterk links";
+  if (score < 30) return "Links";
+  if (score < 43) return "Centrumlinks";
+  if (score < 57) return "Centrum";
+  if (score < 70) return "Centrumrechts";
+  if (score < 88) return "Rechts";
+  return "Sterk rechts";
+}
+
+/** Progressive–conservative position in plain words, derived from `PartyProfile.social`. */
+export type SocialPosition =
+  | "Zeer progressief"
+  | "Progressief"
+  | "Eerder progressief"
+  | "Gematigd"
+  | "Eerder conservatief"
+  | "Conservatief"
+  | "Zeer conservatief";
+
+export function socialLabel(score: number): SocialPosition {
+  if (score < 12) return "Zeer progressief";
+  if (score < 30) return "Progressief";
+  if (score < 43) return "Eerder progressief";
+  if (score < 57) return "Gematigd";
+  if (score < 70) return "Eerder conservatief";
+  if (score < 88) return "Conservatief";
+  return "Zeer conservatief";
+}
+
 export type PartyProfile = {
+  /** Overall place on the left–right axis, in words. */
   position: Position;
+  /**
+   * Economic left (0: more government, taxes and redistribution) to right (100: free
+   * market, lower taxes). A rough estimate that can differ from the overall position:
+   * Vlaams Belang is far right overall but closer to the center economically.
+   */
+  economic: number;
+  /**
+   * Progressive (0: individual freedom, diversity, ethical issues such as euthanasia and
+   * same-sex marriage) to conservative (100: tradition, national identity, law and
+   * order). A rough estimate, like `economic`.
+   */
+  social: number;
   /** Political family / ideology. */
   family: string;
   /** Where the party runs candidates. */
@@ -27,6 +80,8 @@ export type PartyProfile = {
 
 const pvdaPtb: PartyProfile = {
   position: "Radicaal links",
+  economic: 5,
+  social: 22,
   family: "Marxisme, socialisme",
   region: "Heel België",
   founded: "1979",
@@ -42,6 +97,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   ptb: pvdaPtb,
   ecolo: {
     position: "Links",
+    economic: 25,
+    social: 8,
     family: "Groene politiek",
     region: "Wallonië en Brussel",
     founded: "1980",
@@ -52,6 +109,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   groen: {
     position: "Links",
+    economic: 27,
+    social: 6,
     family: "Groene politiek",
     region: "Vlaanderen en Brussel",
     founded: "1979 (als Agalev)",
@@ -62,6 +121,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   ps: {
     position: "Centrumlinks",
+    economic: 18,
+    social: 25,
     family: "Sociaaldemocratie",
     region: "Wallonië en Brussel",
     founded: "1978",
@@ -72,6 +133,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   vooruit: {
     position: "Centrumlinks",
+    economic: 33,
+    social: 30,
     family: "Sociaaldemocratie",
     region: "Vlaanderen en Brussel",
     founded: "1978 (als SP)",
@@ -82,6 +145,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   tfa: {
     position: "Centrumlinks",
+    economic: 35,
+    social: 65,
     family: "Gemeenschapspartij",
     region: "Brussel",
     founded: "2024",
@@ -92,6 +157,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   defi: {
     position: "Centrum",
+    economic: 52,
+    social: 20,
     family: "Sociaal-liberalisme, francofonie",
     region: "Brussel en Wallonië",
     founded: "1964 (als FDF)",
@@ -102,6 +169,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   engages: {
     position: "Centrum",
+    economic: 46,
+    social: 50,
     family: "Centrisme, christendemocratie",
     region: "Wallonië en Brussel",
     founded: "1945 (als PSC)",
@@ -112,6 +181,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   cdv: {
     position: "Centrum",
+    economic: 52,
+    social: 58,
     family: "Christendemocratie",
     region: "Vlaanderen en Brussel",
     founded: "1945 (als CVP)",
@@ -122,6 +193,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   openvld: {
     position: "Centrumrechts",
+    economic: 78,
+    social: 15,
     family: "Liberalisme",
     region: "Vlaanderen en Brussel",
     founded: "1961 (als PVV)",
@@ -132,6 +205,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   mr: {
     position: "Centrumrechts",
+    economic: 82,
+    social: 52,
     family: "Liberalisme",
     region: "Wallonië en Brussel",
     founded: "2002",
@@ -142,6 +217,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   nva: {
     position: "Rechts",
+    economic: 75,
+    social: 72,
     family: "Vlaams-nationalisme, conservatisme",
     region: "Vlaanderen en Brussel",
     founded: "2001",
@@ -152,6 +229,8 @@ export const profiles: Record<PartyId, PartyProfile> = {
   },
   vb: {
     position: "Extreemrechts",
+    economic: 58,
+    social: 92,
     family: "Vlaams-nationalisme, rechts-populisme",
     region: "Vlaanderen en Brussel",
     founded: "1978 (als Vlaams Blok)",

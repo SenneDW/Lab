@@ -196,6 +196,185 @@ export const glossary = {
       "Op 1 januari 2025 smolten in Vlaanderen meerdere gemeenten samen. België telt sindsdien 565 gemeenten in plaats van 581.",
     more: "De gemeenteraadsverkiezingen van oktober 2024 gebeurden al in de nieuwe, gefuseerde gemeenten. De verkiezingen van juni 2024 nog in de 581 oude gemeenten.",
   },
+  oppositie: {
+    term: "Oppositie",
+    short:
+      "De partijen in het parlement die niet in de regering zitten. Ze controleren de regering en stellen er vragen aan.",
+  },
+
+  // Political positions, as on the party cards.
+  linksRechts: {
+    term: "Links en rechts",
+    short:
+      "De bekendste manier om partijen te ordenen. Links legt de nadruk op gelijkheid en een sterke overheid, rechts op vrijheid, eigen verantwoordelijkheid en een kleinere overheid.",
+    more: "De woorden komen uit de Franse Revolutie: wie de koning wilde inperken zat links in de vergaderzaal, wie hem steunde rechts. Op de partijkaarten in Formateur is ‘algemeen’ een ruwe samenvatting van alle thema's samen.",
+  },
+  economischLinksRechts: {
+    term: "Economisch links en rechts",
+    short:
+      "Hoeveel de overheid in de economie moet doen. Economisch links: meer belastingen, meer herverdeling en openbare diensten. Economisch rechts: lagere belastingen, minder regels, meer vrije markt.",
+    more: "Een partij kan economisch en maatschappelijk ergens anders staan. Vlaams Belang is in het algemeen extreemrechts, maar economisch dichter bij het centrum.",
+  },
+  progressiefConservatief: {
+    term: "Progressief en conservatief",
+    short:
+      "Hoe een partij naar verandering in de samenleving kijkt. Progressief: individuele vrijheid, diversiteit, ruimte voor euthanasie of het homohuwelijk. Conservatief: traditie, gemeenschap, nationale identiteit, orde en gezag.",
+    more: "Dat staat los van economie: Open VLD is economisch rechts maar maatschappelijk progressief.",
+  },
+  centrum: {
+    term: "Centrum",
+    short:
+      "Partijen tussen links en rechts, die compromissen zoeken tussen beide. In België vaak de partijen die in veel coalities passen.",
+  },
+  radicaal: {
+    term: "Radicaal en extreem",
+    short:
+      "Partijen aan de uiteinden van links en rechts, die het bestel grondig willen veranderen. ‘Extreem’ gebruikt men meestal voor partijen die ingaan tegen gelijke rechten of de rechtsstaat.",
+    more: "Welke partij radicaal of extreem heet, is soms omstreden. Formateur volgt de gangbare indeling in politicologisch onderzoek.",
+  },
+  populisme: {
+    term: "Populisme",
+    short:
+      "Politiek die ‘het gewone volk’ tegenover ‘de elite’ zet en zegt de echte wil van het volk te vertegenwoordigen. Bestaat links en rechts.",
+  },
+
+  // Political families.
+  marxisme: {
+    term: "Marxisme en socialisme",
+    short:
+      "Stromingen die de tegenstelling tussen arbeid en kapitaal centraal zetten en streven naar gelijkheid, met een grote rol voor de overheid en de vakbonden.",
+  },
+  sociaaldemocratie: {
+    term: "Sociaaldemocratie",
+    short:
+      "Gematigd links: de markteconomie behouden, maar met een sterke sociale zekerheid, goede openbare diensten en herverdeling via belastingen.",
+  },
+  groenePolitiek: {
+    term: "Groene politiek",
+    short:
+      "Politiek rond klimaat, natuur en milieu, meestal samen met sociale gelijkheid en een open samenleving.",
+  },
+  christendemocratie: {
+    term: "Christendemocratie",
+    short:
+      "Een stroming die vertrekt van christelijke waarden: de familie, het middenveld (zoals ziekenfondsen en vakbonden) en een sociale markteconomie.",
+  },
+  centrisme: {
+    term: "Centrisme",
+    short:
+      "Bewust in het midden staan en het beste van links en rechts willen combineren. Les Engagés noemt zich zo sinds het afscheid van de christelijke naam cdH.",
+  },
+  liberalisme: {
+    term: "Liberalisme",
+    short:
+      "Een stroming die vrijheid van het individu centraal zet: vrije markt, lagere belastingen, ondernemerschap en persoonlijke keuzes.",
+  },
+  sociaalLiberalisme: {
+    term: "Sociaal-liberalisme",
+    short:
+      "Liberalisme met meer aandacht voor sociale bescherming en gelijke kansen.",
+  },
+  conservatisme: {
+    term: "Conservatisme",
+    short:
+      "Een stroming die traditie, orde en geleidelijke verandering belangrijk vindt, en wantrouwig staat tegenover snelle hervormingen.",
+  },
+  vlaamsNationalisme: {
+    term: "Vlaams-nationalisme",
+    short:
+      "De overtuiging dat Vlaanderen meer zelf moet beslissen, tot een onafhankelijke staat toe. N-VA wil confederalisme, Vlaams Belang onafhankelijkheid.",
+  },
+  rechtsPopulisme: {
+    term: "Rechts-populisme",
+    short:
+      "Populisme dat zich richt tegen migratie, de Europese Unie en de gevestigde partijen, en de nadruk legt op nationale identiteit en veiligheid.",
+  },
+  francofonie: {
+    term: "Francofonie",
+    short:
+      "Opkomen voor de Franstaligen en hun taal en cultuur. DéFI doet dat vooral in Brussel en in de Vlaamse Rand.",
+  },
+  gemeenschapspartij: {
+    term: "Gemeenschapspartij",
+    short:
+      "Een partij die zich vooral richt tot één groep in de samenleving, zoals Team Fouad Ahidar tot veel Brusselaars met een migratieachtergrond.",
+  },
+
+  // Themes and other words on the party cards.
+  confederalisme: {
+    term: "Confederalisme",
+    short:
+      "Een staat waarin de deelstaten (Vlaanderen, Wallonië) bijna alles zelf beslissen en alleen afspreken wat ze nog samen doen. Het grote doel van N-VA.",
+  },
+  nationalePartij: {
+    term: "Nationale partij",
+    short:
+      "Een partij die in heel België opkomt, aan beide kanten van de taalgrens. Sinds de splitsing van de grote partijen in de jaren 1970 is PVDA-PTB daar het bekendste voorbeeld van.",
+  },
+  miljonairstaks: {
+    term: "Miljonairstaks",
+    short:
+      "Een belasting op grote vermogens, bijvoorbeeld boven een miljoen euro. Een kernvoorstel van PVDA-PTB.",
+  },
+  laiciteit: {
+    term: "Laïciteit",
+    short:
+      "Een strikte scheiding tussen kerk en staat: de overheid is neutraal en religie hoort bij het privéleven.",
+  },
+  vlaamseRand: {
+    keepCase: true,
+    term: "Vlaamse Rand",
+    short:
+      "De Vlaamse gemeenten rond Brussel. In sommige wonen veel Franstaligen, en in zes ervan zijn er taalfaciliteiten.",
+  },
+
+  // Groups in the European Parliament.
+  europeseFractie: {
+    term: "Europese fractie",
+    short:
+      "In het Europees Parlement werken partijen uit verschillende landen samen in fracties. Zo zie je welke politieke familie een Belgische partij in Europa kiest.",
+  },
+  theLeft: {
+    keepCase: true,
+    term: "The Left",
+    short:
+      "De radicaal-linkse fractie in het Europees Parlement. PVDA-PTB zit erin.",
+  },
+  sd: {
+    keepCase: true,
+    term: "S&D",
+    short:
+      "Socialisten en Democraten: de sociaaldemocratische fractie in het Europees Parlement, met PS en Vooruit.",
+  },
+  groenenEva: {
+    keepCase: true,
+    term: "Groenen/EVA",
+    short:
+      "De groene fractie in het Europees Parlement, samen met de Europese Vrije Alliantie van regionalisten. Groen en Ecolo zitten erin.",
+  },
+  renew: {
+    keepCase: true,
+    term: "Renew Europe",
+    short: "De liberale fractie in het Europees Parlement, met MR en Open VLD.",
+  },
+  evp: {
+    keepCase: true,
+    term: "EVP",
+    short:
+      "De Europese Volkspartij: de grootste fractie in het Europees Parlement, van christendemocraten en centrumrechts. CD&V en Les Engagés zitten erin.",
+  },
+  ecr: {
+    keepCase: true,
+    term: "ECR",
+    short:
+      "Europese Conservatieven en Hervormers: een rechtse, eurokritische fractie in het Europees Parlement, met N-VA.",
+  },
+  patriotten: {
+    keepCase: true,
+    term: "Patriotten voor Europa",
+    short:
+      "Een radicaal-rechtse fractie in het Europees Parlement, opgericht in 2024, met Vlaams Belang en onder meer het Franse Rassemblement National.",
+  },
 } satisfies Record<string, GlossaryEntry>;
 
 export type GlossaryKey = keyof typeof glossary;

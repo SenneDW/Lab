@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { type PartyId, parties } from "@/lib/elections";
-import { profiles } from "@/lib/party-profiles";
+import { economicLabel, profiles, socialLabel } from "@/lib/party-profiles";
 import { cn } from "@/lib/utils";
 
 const W = 340;
@@ -78,9 +78,115 @@ function Fact({
   );
 }
 
+const AXIS_H = 64;
+const AXIS_X0 = PAD + 6;
+const AXIS_X1 = W - PAD - 6;
+
+/** One left–right scale: a title and label on top, the bar with a marker, end words below. */
+function Axis({
+  y,
+  title,
+  label,
+  value,
+  ends,
+  color,
+}: {
+  /** Top of this block. */
+  y: number;
+  title: string;
+  label: string;
+  /** 0 (left) to 100 (right). */
+  value: number;
+  ends: [string, string];
+  color: string;
+}) {
+  const barY = y + 40;
+  const markerX = AXIS_X0 + ((AXIS_X1 - AXIS_X0) * value) / 100;
+  return (
+    <>
+      <text
+        x={PAD}
+        y={y + 22}
+        fontSize="9.5"
+        letterSpacing="0.06em"
+        className="fill-muted-foreground uppercase"
+      >
+        {title}
+      </text>
+      <text
+        x={W - PAD}
+        y={y + 22}
+        fontSize="13"
+        textAnchor="end"
+        className="fill-foreground font-semibold"
+      >
+        {label}
+      </text>
+      <line
+        x1={AXIS_X0}
+        x2={AXIS_X1}
+        y1={barY}
+        y2={barY}
+        strokeWidth="4"
+        strokeLinecap="round"
+        className="stroke-foreground/12"
+      />
+      {[0, 25, 50, 75, 100].map((t) => {
+        const x = AXIS_X0 + ((AXIS_X1 - AXIS_X0) * t) / 100;
+        return (
+          <line
+            key={t}
+            x1={x}
+            x2={x}
+            y1={barY - 5}
+            y2={barY + 5}
+            strokeWidth="1"
+            className="stroke-foreground/25"
+          />
+        );
+      })}
+      {(
+        [
+          [AXIS_X0, "start", ends[0]],
+          [(AXIS_X0 + AXIS_X1) / 2, "middle", "centrum"],
+          [AXIS_X1, "end", ends[1]],
+        ] as const
+      ).map(([x, anchor, word]) => (
+        <text
+          key={word}
+          x={x}
+          y={barY + 20}
+          fontSize="9.5"
+          textAnchor={anchor}
+          className="fill-muted-foreground"
+        >
+          {word}
+        </text>
+      ))}
+      {/* Outline, so dark party colors stay visible on a dark card. */}
+      <circle
+        cx={markerX}
+        cy={barY}
+        r="10"
+        fill="none"
+        strokeWidth="1.25"
+        className="stroke-foreground/40"
+      />
+      <circle
+        cx={markerX}
+        cy={barY}
+        r="7.5"
+        strokeWidth="2.5"
+        className="stroke-card"
+        style={{ fill: color }}
+      />
+    </>
+  );
+}
+
 /**
  * A party's info card, drawn as one SVG: name and seats on the party color, its place on
- * the left–right axis, a few facts, what it is known for and a line of context.
+ * the overall and economic left–right axes and progressive–conservative, a few facts, what it is known for and a line of context.
  */
 export function PartyCard({
   id,
@@ -97,8 +203,7 @@ export function PartyCard({
   const p = profiles[id];
 
   const header = 66;
-  const axisY = header + 46;
-  const factsY = axisY + 40;
+  const factsY = header + AXIS_H * 3 + 20;
   const themesY = factsY + 116;
   const { pills, rows } = pillRows(p.themes, 11, 9, 6);
   const pillH = 22;
@@ -106,9 +211,6 @@ export function PartyCard({
   const blurb = wrap(p.blurb, 12, INNER);
   const H = blurbY + blurb.length * 17 + 6;
 
-  const axisX0 = PAD + 6;
-  const axisX1 = W - PAD - 6;
-  const markerX = axisX0 + ((axisX1 - axisX0) * party.spectrum) / 100;
   const showFull = party.fullName !== party.name;
 
   return (
@@ -116,7 +218,7 @@ export function PartyCard({
       viewBox={`0 0 ${W} ${H}`}
       className={cn("w-full", className)}
       role="img"
-      aria-label={`${party.name}: ${p.position.toLowerCase()}, ${p.family}. ${p.blurb}`}
+      aria-label={`${party.name}: ${p.position.toLowerCase()}, economisch ${economicLabel(p.economic).toLowerCase()}, maatschappelijk ${socialLabel(p.social).toLowerCase()}, ${p.family}. ${p.blurb}`}
     >
       <defs>
         <clipPath id={clip}>
@@ -168,82 +270,30 @@ export function PartyCard({
           )}
         </g>
 
-        {/* Left–right axis */}
-        <text
-          x={PAD}
-          y={header + 22}
-          fontSize="9.5"
-          letterSpacing="0.06em"
-          className="fill-muted-foreground uppercase"
-        >
-          Links–rechts
-        </text>
-        <text
-          x={W - PAD}
-          y={header + 22}
-          fontSize="13"
-          textAnchor="end"
-          className="fill-foreground font-semibold"
-        >
-          {p.position}
-        </text>
-        <line
-          x1={axisX0}
-          x2={axisX1}
-          y1={axisY}
-          y2={axisY}
-          strokeWidth="4"
-          strokeLinecap="round"
-          className="stroke-foreground/12"
+        {/* Overall and economic left–right, progressive–conservative */}
+        <Axis
+          y={header}
+          title="Algemeen"
+          label={p.position}
+          value={party.spectrum}
+          ends={["links", "rechts"]}
+          color={party.color}
         />
-        {[0, 25, 50, 75, 100].map((t) => {
-          const x = axisX0 + ((axisX1 - axisX0) * t) / 100;
-          return (
-            <line
-              key={t}
-              x1={x}
-              x2={x}
-              y1={axisY - 5}
-              y2={axisY + 5}
-              strokeWidth="1"
-              className="stroke-foreground/25"
-            />
-          );
-        })}
-        {(
-          [
-            [axisX0, "start", "links"],
-            [(axisX0 + axisX1) / 2, "middle", "centrum"],
-            [axisX1, "end", "rechts"],
-          ] as const
-        ).map(([x, anchor, word]) => (
-          <text
-            key={word}
-            x={x}
-            y={axisY + 20}
-            fontSize="9.5"
-            textAnchor={anchor}
-            className="fill-muted-foreground"
-          >
-            {word}
-          </text>
-        ))}
-        {/* Outline, so dark party colors stay visible on a dark card. */}
-        <circle
-          cx={markerX}
-          cy={axisY}
-          r="10"
-          fill="none"
-          strokeWidth="1.25"
-          className="stroke-foreground/40"
+        <Axis
+          y={header + AXIS_H}
+          title="Economisch"
+          label={economicLabel(p.economic)}
+          value={p.economic}
+          ends={["meer overheid", "vrije markt"]}
+          color={party.color}
         />
-        <circle
-          cx={markerX}
-          cy={axisY}
-          r="7.5"
-          strokeWidth="2.5"
-          className="stroke-card"
-          style={{ fill: party.color }}
+        <Axis
+          y={header + AXIS_H * 2}
+          title="Maatschappelijk"
+          label={socialLabel(p.social)}
+          value={p.social}
+          ends={["progressief", "conservatief"]}
+          color={party.color}
         />
 
         {/* Facts */}
