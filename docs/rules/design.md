@@ -28,6 +28,8 @@ keeps their colour choice.
 
 - Navigation at the top: `border-b bg-card`, logo (`size-7`) with the name on the left, links
   next to it, theme button on the right. A menu button on mobile.
+- **The navigation never moves.** The active link changes colour and background only, never
+  font weight or size. `html` has `scrollbar-gutter: stable`, so short and long pages line up.
 - Content in `mx-auto max-w-7xl px-4 sm:px-6`. Footer with `border-t bg-card`, sources in it.
 - Mobile first: nothing may scroll horizontally at 375 px wide.
 

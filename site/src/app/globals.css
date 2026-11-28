@@ -224,6 +224,8 @@
   }
   html {
     @apply font-sans;
+    /* Always reserve the scrollbar, so the nav does not shift between short and long pages. */
+    scrollbar-gutter: stable;
   }
 }
 
