@@ -42,7 +42,27 @@ check in the browser: light and dark, desktop and mobile.
 - A breaking change gets `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` line in the
   body explaining what to do.
 - One topic per commit. Never commit secrets (`.env`).
-- Work on anything bigger on a branch.
+
+## Branches
+
+- **`develop`** is where work happens: commit and push there. Pushes to `develop` only make
+  Vercel preview builds; the live sites don't change.
+- **`main`** is what is live. Nothing is committed on `main` directly; it only gets `develop`
+  merged into it, and only when the user asks for a release.
+- Anything bigger gets its own branch off `develop` (`feat/<topic>`), merged back into
+  `develop` when it's done.
+- Release: merge `develop` into `main` with a merge commit, add `[deploy]` to its message when
+  the apps should rebuild, push, and switch back to `develop`:
+
+  ```
+  git switch main
+  git merge --no-ff develop -m "chore: release [deploy]"
+  git push
+  git switch develop
+  ```
+
+  Pushing `main` always deploys the Lab site when it changed (see below), with or without
+  `[deploy]`.
 
 ## Deploys
 
