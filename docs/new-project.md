@@ -20,6 +20,7 @@
    bun scripts/sync.ts
    ```
 
-5. **Deploy** the project as its own Vercel project on `<name>.sennedewever.be`, add it to the
+5. **Deploy** the project as its own Vercel project on `<name>.sennedewever.be` (copy
+   `vercel.json` from an existing project so it only builds on `[deploy]`), add it to the
    *Meer uit het Lab* section of every README, and commit the hub (submodule, `projects.ts`, the
    new screenshots).

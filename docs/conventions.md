@@ -30,8 +30,9 @@ A new project takes the next free port.
 
 ## Deploys and domains
 
-Each project is its own Vercel project. A push to `main` goes live on
-`<project>.sennedewever.be`; other branches get a preview URL.
+Each project is its own Vercel project. A push to `main` with `[deploy]` in the commit message
+goes live on `<project>.sennedewever.be`; other pushes are skipped (see
+[rules/code.md](rules/code.md#deploys)). The same goes for preview URLs on other branches.
 
 The Lab site is the Vercel project `lab` with **Root Directory** `site`. It has two domains:
 `lab.sennedewever.be` (the main address; canonical links point there) and `sennedewever.be`.

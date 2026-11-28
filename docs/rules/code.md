@@ -41,7 +41,20 @@ check in the browser: light and dark, desktop and mobile.
 - A breaking change gets `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` line in the
   body explaining what to do.
 - One topic per commit. Never commit secrets (`.env`).
-- `main` goes live right away through Vercel; work on anything bigger on a branch.
+- Work on anything bigger on a branch.
+
+## Deploys
+
+Every push reaches Vercel, but it doesn't always build (a `vercel.json` decides):
+
+- **Projects (Formateur, Hypotheur, …):** only builds when the commit message contains
+  `[deploy]`, lowercase, for example `feat: show the party chair on party cards [deploy]`.
+  Without it, the push is skipped and the live site stays as it was. The next `[deploy]` push
+  builds everything since. Only add it when the user asks for a deploy.
+  To deploy without a code change: `git commit --allow-empty -m "chore: deploy [deploy]"`.
+- **Lab site (hub):** builds whenever a push changes something in `site/`; pushes that only
+  touch `docs/`, `shared/`, `scripts/` or a submodule are skipped.
+- New project: copy `vercel.json` from an existing project.
 
 ## Public repos
 
