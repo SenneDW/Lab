@@ -17,7 +17,6 @@ import {
   parties,
   type Seat,
 } from "@/lib/elections";
-import { profiles } from "@/lib/party-profiles";
 import { cn } from "@/lib/utils";
 import { Hemicycle } from "./hemicycle";
 import { PartyCard } from "./party-card";
@@ -125,22 +124,6 @@ export function CoalitionBuilder() {
   );
   const coalitionLists = sortedResults.filter((s) => selected.has(listId(s)));
   const pct = (n: number) => `${(n / parliament.total) * 100}%`;
-
-  const bySpectrum = [...parliament.results].sort(
-    (a, b) =>
-      parties[a.party].spectrum - parties[b.party].spectrum ||
-      b.seats - a.seats,
-  );
-  const inCoalition = bySpectrum.filter((s) => selected.has(listId(s)));
-  const spread =
-    inCoalition.length > 0
-      ? {
-          from: profiles[inCoalition[0].party].position,
-          to: profiles[inCoalition[inCoalition.length - 1].party].position,
-          left: parties[inCoalition[0].party].name,
-          right: parties[inCoalition[inCoalition.length - 1].party].name,
-        }
-      : null;
 
   return (
     <div className="grid gap-6">
@@ -382,7 +365,7 @@ export function CoalitionBuilder() {
                           <PopoverContent
                             side="left"
                             align="start"
-                            className="w-[min(92vw,340px)] bg-transparent p-0 shadow-lg ring-0"
+                            className="w-[min(92vw,380px)] bg-transparent p-0 shadow-lg ring-0"
                           >
                             <PartyCard id={s.party} seats={s.seats} />
                           </PopoverContent>
@@ -546,45 +529,6 @@ export function CoalitionBuilder() {
           </CardContent>
         </Card>
       </div>
-
-      {/* Party profiles, left to right */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-lg">Wie is wie?</CardTitle>
-          <p className="text-sm text-muted-foreground">
-            {spread
-              ? spread.from === spread.to
-                ? `Je coalitie zit helemaal ${spread.from.toLowerCase()}.`
-                : `Je coalitie loopt van ${spread.from.toLowerCase()} (${spread.left}) tot ${spread.to.toLowerCase()} (${spread.right}).`
-              : "De partijen in dit parlement, van links naar rechts. Tik een kaart aan om de partij mee aan tafel te nemen."}
-          </p>
-        </CardHeader>
-        <CardContent>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {bySpectrum.map((s) => {
-              const id = listId(s);
-              const on = selected.has(id);
-              return (
-                <li key={id}>
-                  <button
-                    type="button"
-                    onClick={() => toggle(id)}
-                    aria-pressed={on}
-                    className={cn(
-                      "block w-full rounded-[15px] text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                      on
-                        ? "shadow-md ring-2 ring-primary ring-offset-2 ring-offset-background"
-                        : selected.size > 0 && "opacity-60 hover:opacity-100",
-                    )}
-                  >
-                    <PartyCard id={s.party} seats={s.seats} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </CardContent>
-      </Card>
     </div>
   );
 }
