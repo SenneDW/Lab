@@ -148,6 +148,20 @@ Wallonië en Brussel.
 
 ---
 
+## Meer uit het Lab 🧪
+
+Formateur is een van de gratis webapps in het **Lab**. Allemaal zonder account en zonder
+e-mailadres, en een kleurthema dat je op de ene kiest, krijg je ook op de andere.
+
+| | |
+|---|---|
+| 🏡 **[Hypotheur](https://hypotheur.sennedewever.be)** | Je eerste woning in België: weet wat je kan kopen, tot op de cent berekend. ([code](https://github.com/SenneDW/Hypotheur)) |
+
+Alle projecten staan op **[lab.sennedewever.be](https://lab.sennedewever.be)**. De gedeelde regels
+en de code van de Lab-site staan in [SenneDW/Lab](https://github.com/SenneDW/Lab).
+
+---
+
 ## Onder de motorkap 🔧
 
 <details>
