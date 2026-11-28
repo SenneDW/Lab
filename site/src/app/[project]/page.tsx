@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ScreenshotGallery } from "@/components/screenshot-gallery";
 import { getProject, heroSrc, projects, screenshotSrc } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -95,28 +96,12 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold tracking-tight">Rondleiding</h2>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {project.screenshots.map((shot) => (
-            <figure key={shot.file} className="flex flex-col gap-2">
-              <a
-                href={screenshotSrc(project, shot)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {/* biome-ignore lint/performance/noImgElement: static screenshots served as-is */}
-                <img
-                  src={screenshotSrc(project, shot)}
-                  alt={shot.caption}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full rounded-lg border bg-muted object-cover object-top transition-shadow hover:shadow-md"
-                />
-              </a>
-              <figcaption className="text-sm text-muted-foreground">
-                {shot.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <ScreenshotGallery
+          shots={project.screenshots.map((shot) => ({
+            src: screenshotSrc(project, shot),
+            caption: shot.caption,
+          }))}
+        />
       </section>
 
       {projects.length > 1 && (
