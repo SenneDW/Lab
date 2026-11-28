@@ -45,14 +45,13 @@ check in the browser: light and dark, desktop and mobile.
 
 ## Branches
 
-- **`develop`** is where work happens: commit and push there. Pushes to `develop` only make
-  Vercel preview builds; the live sites don't change.
-- **`main`** is what is live. Nothing is committed on `main` directly; it only gets `develop`
-  merged into it, and only when the user asks for a release.
+- **`main`** is the default branch on GitHub and is what is live.
+- **`develop`** is the branch for coding: commit and push there. Pushes to `develop` don't
+  change the live sites (at most a Vercel preview build).
 - Anything bigger gets its own branch off `develop` (`feat/<topic>`), merged back into
   `develop` when it's done.
-- Release: merge `develop` into `main` with a merge commit, add `[deploy]` to its message when
-  the apps should rebuild, push, and switch back to `develop`:
+- **Release:** when the user is happy with `develop`, merge it into `main` and deploy. Nothing
+  is committed on `main` directly, and nothing is merged into it unless the user asks:
 
   ```
   git switch main
@@ -61,8 +60,8 @@ check in the browser: light and dark, desktop and mobile.
   git switch develop
   ```
 
-  Pushing `main` always deploys the Lab site when it changed (see below), with or without
-  `[deploy]`.
+  The `[deploy]` in the merge commit builds every app that changed since its last deploy; the
+  Lab site builds on any push to `main` that changes it (see below).
 
 ## Deploys
 

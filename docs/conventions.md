@@ -40,8 +40,9 @@ Each app is its own Vercel project, connected to this repo with **Root Directory
 `<project>.sennedewever.be`, but only for the apps whose folder (or `packages/`, or the root
 `package.json`/`bun.lock`) changed since their last deploy; other pushes are skipped (see
 [rules/code.md](rules/code.md#deploys)). The same goes for preview URLs on other branches.
-Day-to-day work goes on `develop`; `main` only gets `develop` merged into it for a release
-(see [rules/code.md](rules/code.md#branches)).
+`main` is the default branch and what is live; coding happens on `develop`, which is merged
+into `main` and deployed when the user is happy with it (see
+[rules/code.md](rules/code.md#branches)).
 
 The Lab site is the Vercel project `lab` with **Root Directory** `apps/site`. It has two domains:
 `lab.sennedewever.be` (the main address; canonical links point there) and `sennedewever.be`.
