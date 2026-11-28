@@ -203,13 +203,18 @@ export function PartyCard({
   const p = profiles[id];
 
   const header = 66;
-  const factsY = header + AXIS_H * 3 + 20;
+  const about = wrap(p.about, 12.5, INNER);
+  const aboutY = header + 40;
+  const axesY = aboutY + about.length * 18;
+  const factsY = axesY + AXIS_H * 3 + 20;
   const themesY = factsY + 152;
   const { pills, rows } = pillRows(p.themes, 11, 9, 6);
   const pillH = 22;
   const blurbY = themesY + 14 + rows * (pillH + 6) + 14;
   const blurb = wrap(p.blurb, 12, INNER);
-  const H = blurbY + blurb.length * 17 + 6;
+  const linkY = blurbY + blurb.length * 17 + 18;
+  const H = linkY + 22;
+  const host = new URL(p.website).hostname.replace(/^www\./, "");
 
   const showFull = party.fullName !== party.name;
 
@@ -270,9 +275,27 @@ export function PartyCard({
           )}
         </g>
 
+        {/* What the party is */}
+        <text
+          x={PAD}
+          y={header + 22}
+          fontSize="9.5"
+          letterSpacing="0.06em"
+          className="fill-muted-foreground uppercase"
+        >
+          Over de partij
+        </text>
+        <text fontSize="12.5" className="fill-foreground">
+          {about.map((line, i) => (
+            <tspan key={line} x={PAD} y={aboutY + i * 18}>
+              {line}
+            </tspan>
+          ))}
+        </text>
+
         {/* Overall and economic left–right, progressive–conservative */}
         <Axis
-          y={header}
+          y={axesY}
           title="Algemeen"
           label={p.position}
           value={party.spectrum}
@@ -280,7 +303,7 @@ export function PartyCard({
           color={party.color}
         />
         <Axis
-          y={header + AXIS_H}
+          y={axesY + AXIS_H}
           title="Economisch"
           label={economicLabel(p.economic)}
           value={p.economic}
@@ -288,7 +311,7 @@ export function PartyCard({
           color={party.color}
         />
         <Axis
-          y={header + AXIS_H * 2}
+          y={axesY + AXIS_H * 2}
           title="Maatschappelijk"
           label={socialLabel(p.social)}
           value={p.social}
@@ -368,6 +391,34 @@ export function PartyCard({
         fill="none"
         className="stroke-border"
       />
+
+      {/* Website, with a tall transparent hit area for touch */}
+      <a
+        href={p.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Website van ${party.name} (opent in een nieuw tabblad)`}
+        className="group outline-none"
+      >
+        <rect
+          x={PAD - 6}
+          y={linkY - 23}
+          width={textWidth(`${host} ↗`, 12.5) + 12}
+          height={36}
+          rx="6"
+          fill="transparent"
+          className="group-focus-visible:stroke-ring"
+          strokeWidth="2"
+        />
+        <text
+          x={PAD}
+          y={linkY}
+          fontSize="12.5"
+          className="fill-primary font-medium group-hover:underline"
+        >
+          {host} ↗
+        </text>
+      </a>
     </svg>
   );
 }

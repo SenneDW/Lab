@@ -13,6 +13,7 @@ const links = [
   { href: "/", label: "Coalitiebouwer" },
   { href: "/kaart", label: "Kaart" },
   { href: "/uitslag", label: "Uitslag" },
+  { href: "/partijen", label: "Partijen" },
   { href: "/lokaal", label: "Lokaal" },
   { href: "/begrippen", label: "Begrippen" },
 ] as const;

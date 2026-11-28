@@ -16,9 +16,7 @@ export default function ResultsPage() {
   return (
     <div className="grid gap-8">
       <div className="grid max-w-2xl gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          De uitslag
-        </h1>
+        <h1 className="text-3xl font-semibold tracking-tight">De uitslag</h1>
         <p className="text-muted-foreground">
           Stemmen, percentages en zetels van {ELECTION_DATE}, volgens de
           officiële cijfers van FOD Binnenlandse Zaken.

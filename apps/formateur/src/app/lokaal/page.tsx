@@ -16,9 +16,7 @@ export default function LocalPage() {
   return (
     <div className="grid gap-8">
       <div className="grid max-w-2xl gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Jouw gemeente
-        </h1>
+        <h1 className="text-3xl font-semibold tracking-tight">Jouw gemeente</h1>
         <p className="text-muted-foreground">
           Wie werd burgemeester na de gemeenteraadsverkiezingen van{" "}
           {LOCAL_ELECTION_DATE}, en welke lijsten vormen de meerderheid? Klik op

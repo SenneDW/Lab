@@ -74,6 +74,10 @@ export type PartyProfile = {
   founded: string;
   /** Group in the European Parliament. */
   euGroup: string;
+  /** The party's own website. */
+  website: string;
+  /** What the party is and stands for, in two short sentences. */
+  about: string;
   /** Three themes the party is known for. Keep each short: they render as pills. */
   themes: [string, string, string];
   /** One sentence of context, about 100 characters. */
@@ -89,6 +93,9 @@ const pvdaPtb: PartyProfile = {
   region: "Heel België",
   founded: "1979",
   euGroup: "The Left",
+  website: "https://www.pvda.be",
+  about:
+    "Marxistische partij die opkomt voor arbeiders en mensen met een laag inkomen. Wil de grootste vermogens zwaarder belasten en de openbare diensten uitbreiden.",
   themes: ["Koopkracht", "Miljonairstaks", "Pensioen op 65"],
   blurb:
     "Een van de laatste nationale partijen: dezelfde partij aan beide kanten van de taalgrens.",
@@ -97,7 +104,7 @@ const pvdaPtb: PartyProfile = {
 export const profiles: Record<PartyId, PartyProfile> = {
   "pvda-ptb": pvdaPtb,
   pvda: pvdaPtb,
-  ptb: pvdaPtb,
+  ptb: { ...pvdaPtb, website: "https://www.ptb.be" },
   ecolo: {
     position: "Links",
     economic: 25,
@@ -107,6 +114,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Wallonië en Brussel",
     founded: "1980",
     euGroup: "Groenen/EVA",
+    website: "https://ecolo.be",
+    about:
+      "Franstalige groene partij. Wil de klimaatopwarming afremmen met meer openbaar vervoer en hernieuwbare energie, en zet in op gezondheid en een gezonde leefomgeving.",
     themes: ["Klimaat", "Openbaar vervoer", "Gezondheid"],
     blurb:
       "Franstalige zusterpartij van Groen. Verloor zwaar in 2024 en ging overal in de oppositie.",
@@ -120,6 +130,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "1979 (als Agalev)",
     euGroup: "Groenen/EVA",
+    website: "https://www.groen.be",
+    about:
+      "Vlaamse groene partij. Wil meer natuur en minder uitstoot, en vraagt aandacht voor gelijke kansen, armoedebestrijding en de zorg.",
     themes: ["Klimaat en natuur", "Gelijke kansen", "Zorg"],
     blurb:
       "Vlaamse groenen. Vormt in de Kamer één fractie met Ecolo, de Franstalige zusterpartij.",
@@ -133,6 +146,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Wallonië en Brussel",
     founded: "1978",
     euGroup: "S&D",
+    website: "https://www.ps.be",
+    about:
+      "Franstalige socialistische partij. Verdedigt de sociale zekerheid, de pensioenen en sterke openbare diensten, met een grote achterban bij vakbonden en ziekenfondsen.",
     themes: ["Pensioenen", "Sociale zekerheid", "Openbare diensten"],
     blurb:
       "Decennialang de grootste partij van Wallonië, in 2024 voorbijgestoken door de MR.",
@@ -146,6 +162,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "1978 (als SP)",
     euGroup: "S&D",
+    website: "https://www.vooruit.org",
+    about:
+      "Vlaamse sociaaldemocraten. Willen dat werken loont, investeren in gezondheidszorg en koopkracht, en zoeken een middenweg tussen links en het centrum.",
     themes: ["Werk", "Gezondheidszorg", "Koopkracht"],
     blurb:
       "Vlaamse socialisten, tot 2021 sp.a. Zit in de federale en in de Vlaamse regering.",
@@ -159,6 +178,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Brussel",
     founded: "2024",
     euGroup: "Geen",
+    website: "https://fouadahidar.com",
+    about:
+      "Lijst rond de Brusselse politicus Fouad Ahidar. Richt zich vooral op Brusselaars met een migratieachtergrond en strijdt tegen discriminatie en racisme.",
     themes: ["Antidiscriminatie", "Palestina", "Brusselse wijken"],
     blurb:
       "Nieuwe lijst van Fouad Ahidar, ex-parlementslid van Vooruit. Haalde in 2024 meteen zetels.",
@@ -172,6 +194,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Brussel en Wallonië",
     founded: "1964 (als FDF)",
     euGroup: "Geen",
+    website: "https://www.defi.be",
+    about:
+      "Franstalige partij die opkomt voor Brussel en voor de Franstaligen in de Vlaamse Rand. Sociaal-liberaal en sterk voor de scheiding van kerk en staat.",
     themes: ["Franstaligen in de Rand", "Laïciteit", "Brussel"],
     blurb:
       "Komt op voor de Franstaligen in en rond Brussel. Hield in 2024 één Kamerzetel over.",
@@ -185,6 +210,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Wallonië en Brussel",
     founded: "1945 (als PSC)",
     euGroup: "EVP",
+    website: "https://www.lesengages.be",
+    about:
+      "Centrumpartij die het christendemocratische cdH opvolgde. Wil de politiek vernieuwen en zet in op gezondheidszorg, onderwijs en klimaat.",
     themes: ["Gezondheidszorg", "Onderwijs", "Nieuwe politiek"],
     blurb:
       "Het vroegere cdH, sinds 2022 met een nieuwe naam. Grote winnaar van de verkiezingen van 2024.",
@@ -198,6 +226,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "1945 (als CVP)",
     euGroup: "EVP",
+    website: "https://www.cdenv.be",
+    about:
+      "Vlaamse christendemocraten, lang de grootste partij van Vlaanderen. Willen een sterk middenveld en zetten in op gezinnen, zorg en landbouw.",
     themes: ["Gezin", "Zorg", "Landbouw"],
     blurb:
       "Leverde decennialang de premier. Zit in de federale en in de Vlaamse regering.",
@@ -211,6 +242,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "1961 (als PVV)",
     euGroup: "Renew Europe",
+    website: "https://www.anders.be",
+    about:
+      "Vlaamse liberalen. Willen minder belastingen en regels, meer ruimte voor ondernemers en veel persoonlijke vrijheid. Heetten tot januari 2026 Open VLD.",
     themes: ["Lagere belastingen", "Ondernemen", "Vrijheid"],
     blurb:
       "Partij van ex-premier Alexander De Croo. Verloor zwaar in 2024 en ging in de oppositie.",
@@ -224,6 +258,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Wallonië en Brussel",
     founded: "2002",
     euGroup: "Renew Europe",
+    website: "https://www.mr.be",
+    about:
+      "Franstalige liberalen. Willen dat werken meer opbrengt dan een uitkering, minder lasten op arbeid, meer veiligheid en het behoud van kernenergie.",
     themes: ["Lasten op werk omlaag", "Veiligheid", "Kernenergie"],
     blurb:
       "Grootste Franstalige partij sinds 2024. Zit in de federale en in de Waalse regering.",
@@ -237,6 +274,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "2001",
     euGroup: "ECR",
+    website: "https://www.n-va.be",
+    about:
+      "Vlaams-nationalistische partij die meer zelfbestuur voor Vlaanderen wil, via confederalisme. Economisch rechts en strenger op migratie.",
     themes: ["Confederalisme", "Begroting", "Migratie"],
     blurb:
       "Grootste partij van het land. Partijleider Bart De Wever werd in 2025 premier.",
@@ -250,6 +290,9 @@ export const profiles: Record<PartyId, PartyProfile> = {
     region: "Vlaanderen en Brussel",
     founded: "1978 (als Vlaams Blok)",
     euGroup: "Patriotten voor Europa",
+    website: "https://www.vlaamsbelang.org",
+    about:
+      "Vlaams-nationalistische partij die een onafhankelijk Vlaanderen wil. Wil de migratie stoppen en harder optreden tegen criminaliteit.",
     themes: ["Vlaamse onafhankelijkheid", "Migratiestop", "Veiligheid"],
     blurb:
       "Tweede partij van Vlaanderen. De andere partijen sluiten samenwerken uit: het cordon sanitaire.",
