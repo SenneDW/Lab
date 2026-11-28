@@ -1,0 +1,71 @@
+/**
+ * Keeps the hub and its projects in step. Run from the hub root:
+ *
+ *   bun scripts/sync.ts          copy shared files and project images
+ *   bun scripts/sync.ts --check  only report what is out of date (exit 1 if anything is)
+ *
+ * 1. shared/ → every project (and the Lab site). Each project deploys on its own on
+ *    Vercel, so these are real copies, not symlinks: a symlink pointing outside a repo
+ *    breaks its build. Edit the file in shared/, run this, commit in each project.
+ * 2. <project>/docs → site/public/projecten/<slug>/ (hero + screenshots), so the Lab
+ *    site builds without the submodules being checked out.
+ */
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { projects } from "../site/src/lib/projects";
+
+const root = join(import.meta.dir, "..");
+const check = process.argv.includes("--check");
+
+/** Files in shared/ and where they go inside each app. */
+const SHARED = [
+  { file: "theme-store.ts", to: "src/lib/theme-store.ts" },
+  { file: "theme-store.test.ts", to: "src/lib/theme-store.test.ts" },
+];
+
+const apps = [...projects.map((p) => p.folder), "site"];
+
+const pairs: { from: string; to: string }[] = [];
+for (const app of apps) {
+  for (const s of SHARED) {
+    pairs.push({ from: join(root, "shared", s.file), to: join(root, app, s.to) });
+  }
+}
+for (const p of projects) {
+  const docs = join(root, p.folder, "docs");
+  const out = join(root, "site", "public", "projecten", p.slug);
+  for (const file of ["hero.svg", ...p.screenshots.map((s) => join("screenshots", s.file))]) {
+    pairs.push({ from: join(docs, file), to: join(out, file.replace(/^screenshots[\\/]/, "")) });
+  }
+}
+
+const same = (a: string, b: string) =>
+  existsSync(b) && readFileSync(a).equals(readFileSync(b));
+
+let stale = 0;
+let missing = 0;
+for (const { from, to } of pairs) {
+  if (!existsSync(from)) {
+    console.warn(`ontbreekt: ${relative(root, from)} (submodule niet uitgecheckt?)`);
+    missing++;
+    continue;
+  }
+  if (same(from, to)) continue;
+  stale++;
+  if (check) {
+    console.log(`verouderd: ${relative(root, to)}`);
+  } else {
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
+    console.log(`bijgewerkt: ${relative(root, to)}`);
+  }
+}
+
+console.log(
+  stale === 0
+    ? "Alles is up-to-date."
+    : check
+      ? `${stale} bestand(en) verouderd. Draai: bun scripts/sync.ts`
+      : `${stale} bestand(en) bijgewerkt. Vergeet niet te committen in de projecten die veranderd zijn.`,
+);
+if (missing > 0 || (check && stale > 0)) process.exit(1);
