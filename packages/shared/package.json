@@ -7,6 +7,7 @@
     "./theme": "./src/theme.ts",
     "./theme-store": "./src/theme-store.ts",
     "./lab-link": "./src/lab-link.tsx",
+    "./lab-urls": "./src/lab-urls.ts",
     "./not-found": "./src/not-found.tsx"
   },
   "scripts": {

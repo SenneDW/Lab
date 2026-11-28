@@ -1,3 +1,5 @@
+import { labUrl } from "@lab/shared/lab-urls";
+
 /**
  * Every project in the Lab. This list is the single source of truth:
  * the site renders it, and `bun scripts/sync.ts` (in the repo root) uses `folder` and
@@ -34,7 +36,7 @@ export const projects: Project[] = [
     tagline: "Bouw je eigen meerderheid",
     description:
       "Word zelf formateur met de Belgische verkiezingsuitslag van 9 juni 2024. Kies partijen in de Kamer, het Vlaams, Waals of Brussels Parlement en zie meteen of je coalitie een meerderheid haalt.",
-    url: "https://formateur.sennedewever.be",
+    url: labUrl("formateur"),
     repo: "https://github.com/SenneDW/Lab/tree/main/apps/formateur",
     hue: 166,
     tags: ["Politiek", "Verkiezingen 2024", "Kaarten"],
@@ -73,7 +75,7 @@ export const projects: Project[] = [
     tagline: "Weet wat je kan kopen",
     description:
       "Ontdek hoeveel je eerste woning in België mag kosten. Vul je inkomen en spaargeld in en Hypotheur berekent je maximale aankoopprijs, maandlast en totale kostprijs, mét registratierechten, notariskosten en de actuele rente.",
-    url: "https://hypotheur.sennedewever.be",
+    url: labUrl("hypotheur"),
     repo: "https://github.com/SenneDW/Lab/tree/main/apps/hypotheur",
     hue: 245,
     tags: ["Wonen", "Lenen", "Rekenhulp"],

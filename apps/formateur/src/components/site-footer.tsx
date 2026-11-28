@@ -1,3 +1,4 @@
+import { labUrl } from "@lab/shared/lab-urls";
 import { ELECTION_DATE } from "@/lib/elections";
 import { LogoMark } from "./logo";
 
@@ -13,14 +14,14 @@ export function SiteFooter() {
           <p>
             Deel van het{" "}
             <a
-              href="https://lab.sennedewever.be"
+              href={labUrl("lab")}
               className="text-primary underline-offset-2 hover:underline"
             >
               Lab
             </a>
             , gratis webapps zonder account. Ontdek ook{" "}
             <a
-              href="https://hypotheur.sennedewever.be"
+              href={labUrl("hypotheur")}
               className="text-primary underline-offset-2 hover:underline"
             >
               Hypotheur
