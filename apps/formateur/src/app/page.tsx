@@ -6,7 +6,7 @@ export default function Home() {
     <div className="grid gap-8">
       <div className="grid max-w-2xl gap-2">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Speel zelf formateur
+          Word zelf formateur
         </h1>
         <p className="text-muted-foreground">
           Op {ELECTION_DATE} koos België een nieuwe Kamer en nieuwe parlementen.

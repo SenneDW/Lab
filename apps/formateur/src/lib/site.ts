@@ -8,7 +8,7 @@ export const site = {
   brandColor: "#0B6E57",
   title: "Formateur – Bouw je eigen meerderheid",
   description:
-    "Speel zelf formateur met de verkiezingsuitslag van 9 juni 2024. Kies partijen in de Kamer, het Vlaams, Waals of Brussels Parlement en zie meteen of je coalitie een meerderheid haalt. Gratis, zonder account.",
+    "Word zelf formateur met de verkiezingsuitslag van 9 juni 2024. Kies partijen in de Kamer, het Vlaams, Waals of Brussels Parlement en zie meteen of je coalitie een meerderheid haalt. Gratis, zonder account.",
 } as const;
 
 /**

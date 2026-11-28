@@ -23,7 +23,7 @@ export function SiteFooter() {
           ). Kaart: Statbel, via bmesuere/belgium-topojson (CC0). Een
           meerderheid is meer dan de helft van de zetels. In het Brussels
           Parlement moet een regering ook een meerderheid hebben in de
-          Franstalige én de Nederlandstalige taalgroep. Formateur is een spel,
+          Franstalige én de Nederlandstalige taalgroep. Formateur is een rekenhulp,
           geen voorspelling.
         </p>
       </div>

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/hero.svg" alt="Formateur: bouw je eigen meerderheid. Speel zelf formateur met de Belgische verkiezingsuitslag van 2024." width="100%">
+  <img src="docs/hero.svg" alt="Formateur: bouw je eigen meerderheid. Word zelf formateur met de Belgische verkiezingsuitslag van 2024." width="100%">
 </p>
 
-<h3 align="center">Denk jij dat je het beter kan dan de formateur? Bewijs het. 🏛️</h3>
+<h3 align="center">Welke regering is er mogelijk? Reken het zelf uit, zetel per zetel. 🏛️</h3>
 
 <p align="center">
-  <a href="https://formateur.sennedewever.be"><b>👉 Speel gratis op formateur.sennedewever.be</b></a>
+  <a href="https://formateur.sennedewever.be"><b>👉 Probeer Formateur gratis op formateur.sennedewever.be</b></a>
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ Geen bierviltjes meer. Wel het antwoord, zetel per zetel. 💪
 | **2. Neem partijen mee aan tafel** | Tik een partij aan en haar zetels kleuren in. Tik nog eens en ze stapt weer op. |
 | **3. Haal je de meerderheid?** | De helft plus één. Formateur zegt het je meteen, en hoeveel zetels je nog tekort komt. |
 
-Daarna deel je je coalitie met één link, en mag je vrienden het beter proberen te doen.
+Daarna deel je je coalitie met één link, zodat anderen precies jouw keuze zien.
 
 ---
 
@@ -143,7 +143,7 @@ Wallonië en Brussel.
   <a href="https://formateur.sennedewever.be"><b>🏛️ Klaar om je eigen regering te vormen? Start op formateur.sennedewever.be</b></a>
 </p>
 
-> **Disclaimer.** Formateur is een rekenspel. Een meerderheid op papier is nog geen regering: daar
+> **Disclaimer.** Formateur is een rekenhulp, geen voorspelling. Een meerderheid op papier is nog geen regering: daar
 > horen ook een regeerakkoord en heel wat nachtelijke onderhandelingen bij.
 
 ---
