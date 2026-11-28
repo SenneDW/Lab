@@ -6,8 +6,8 @@ This project is part of the Lab hub (github.com/SenneDW/Lab). The rules below ap
 project in it. `lab-docs/` is a local link to the hub's `docs/` folder: change the rules there,
 not here. If `lab-docs/` is missing, run `bun scripts/sync.ts` in the hub.
 
-@lab-docs/regels/README.md
-@lab-docs/regels/product.md
-@lab-docs/regels/design.md
-@lab-docs/regels/teksten.md
-@lab-docs/regels/code.md
+@lab-docs/rules/README.md
+@lab-docs/rules/product.md
+@lab-docs/rules/design.md
+@lab-docs/rules/copy.md
+@lab-docs/rules/code.md
