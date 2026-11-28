@@ -328,6 +328,108 @@ export const glossary = {
       "De Vlaamse gemeenten rond Brussel. In sommige wonen veel Franstaligen, en in zes ervan zijn er taalfaciliteiten.",
   },
 
+  // Government roles and portfolios.
+  eersteMinister: {
+    term: "Eerste minister",
+    short:
+      "De premier: leidt de federale regering, zit de ministerraad voor en vertegenwoordigt België, bijvoorbeeld op Europese toppen.",
+  },
+  viceEersteminister: {
+    term: "Vice-eersteminister",
+    short:
+      "Meestal levert elke coalitiepartij één vicepremier. Samen met de premier vormen zij het ‘kern’-overleg waar de grote knopen worden doorgehakt.",
+    more: "Een vicepremier is ook gewoon minister van een eigen beleidsdomein, maar spreekt daarnaast in naam van zijn of haar partij in de regering.",
+  },
+  ministerPresident: {
+    term: "Minister-president",
+    short:
+      "De ‘premier’ van een gewest of gemeenschap: leidt de Vlaamse, Waalse of Brusselse regering.",
+  },
+  viceministerPresident: {
+    term: "Viceminister-president",
+    short:
+      "Het regionale equivalent van een vicepremier: de topminister van een coalitiepartij in een deelstaatregering.",
+  },
+  staatssecretaris: {
+    term: "Staatssecretaris",
+    short:
+      "Een regeringslid onder een minister, met een kleiner eigen bevoegdheidspakket. Staatssecretarissen zitten niet altijd mee aan tafel in de ministerraad.",
+    more: "De federale regering-De Wever heeft geen staatssecretarissen. De Brusselse regering telt er volgens de wet drie, van wie minstens één Nederlandstalige.",
+  },
+  bevoegdheid: {
+    term: "Bevoegdheid",
+    short:
+      "Een beleidsdomein waarvoor een minister verantwoordelijk is, zoals onderwijs of justitie. Welke overheid waarvoor bevoegd is, legt de grondwet vast.",
+    more: "In België zijn bevoegdheden verdeeld tussen het federale niveau en de gemeenschappen en gewesten. Onderwijs en welzijn zijn bijvoorbeeld Vlaams, justitie en defensie federaal.",
+  },
+  beliris: {
+    keepCase: true,
+    term: "Beliris",
+    short:
+      "Een samenwerking tussen de federale overheid en het Brussels Gewest: met federaal geld worden grote werken in Brussel betaald, zoals tunnels, metro en parken.",
+  },
+  regieDerGebouwen: {
+    keepCase: true,
+    term: "Regie der Gebouwen",
+    short:
+      "Beheert de gebouwen van de federale overheid: ministeries, rechtbanken, gevangenissen en ambassades.",
+  },
+  maatschappelijkeIntegratie: {
+    term: "Maatschappelijke integratie",
+    short:
+      "Beleid voor mensen die uit de boot dreigen te vallen, met onder meer het leefloon via de OCMW's.",
+  },
+  grootstedenbeleid: {
+    term: "Grootstedenbeleid",
+    short:
+      "Federale steun aan de grote steden voor problemen die daar sterker spelen, zoals armoede en verloedering van wijken.",
+  },
+  onroerendErfgoed: {
+    term: "Onroerend erfgoed",
+    short:
+      "Monumenten, historische gebouwen, landschappen en archeologie: wat beschermd wordt en hoe het wordt onderhouden.",
+  },
+  facilitairManagement: {
+    term: "Facilitair management",
+    short:
+      "De ondersteunende diensten van de Vlaamse overheid zelf: gebouwen, schoonmaak, catering en aankopen.",
+  },
+  handhaving: {
+    term: "Handhaving",
+    short:
+      "Zorgen dat regels ook echt worden nageleefd: controles, boetes en sancties, bijvoorbeeld bij milieu- of bouwovertredingen.",
+  },
+  omgeving: {
+    term: "Omgeving",
+    short:
+      "In Vlaanderen het samengevoegde domein van ruimtelijke ordening, milieu en natuur: waar mag gebouwd worden en onder welke voorwaarden.",
+  },
+  binnenland: {
+    term: "Binnenland",
+    short:
+      "In Vlaanderen het toezicht op en de regels voor de lokale besturen: gemeenten, OCMW's en provincies.",
+  },
+  inburgering: {
+    term: "Inburgering",
+    short:
+      "Het traject voor nieuwkomers in Vlaanderen: Nederlandse les, maatschappelijke oriëntatie en begeleiding naar werk.",
+  },
+  socialeEconomie: {
+    term: "Sociale economie",
+    short:
+      "Bedrijven en organisaties die werk bieden aan mensen die moeilijk een gewone job vinden, zoals maatwerkbedrijven.",
+  },
+  lokaleBesturen: {
+    term: "Lokale besturen",
+    short:
+      "De gemeenten, OCMW's en provincies. Het gewest legt hun regels vast, houdt toezicht en geeft hen geld.",
+  },
+  overheidsbedrijven: {
+    term: "Overheidsbedrijven",
+    short:
+      "Bedrijven waarvan de overheid (mede-)eigenaar is, zoals de NMBS, bpost en Proximus.",
+  },
+
   // Groups in the European Parliament.
   europeseFractie: {
     term: "Europese fractie",

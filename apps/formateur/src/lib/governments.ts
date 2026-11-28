@@ -1,4 +1,6 @@
 import type { ParliamentId, PartyId } from "./elections";
+import type { GlossaryKey } from "./glossary";
+import ministers from "./ministers.json";
 
 /**
  * The governments in office now, with every member and their portfolios.
@@ -25,6 +27,52 @@ export type Government = {
   name: string;
   since: string;
   members: Member[];
+};
+
+/** Photo and bio from Dutch Wikipedia, built by scripts/build-ministers.ts. */
+export type MinisterInfo = {
+  /** Short description from Wikidata, e.g. "Belgisch politicus". */
+  description?: string;
+  /** First sentences of the article. */
+  bio: string;
+  /** Thumbnail on Wikimedia Commons. */
+  photo?: string;
+  /**
+   * Zoom on the face for distant shots: x and y in percent of the image, zoom factor.
+   * Used as both object-position and transform-origin, so the face stays in place.
+   */
+  focus?: { x: number; y: number; zoom: number };
+  /** The Wikipedia article, also the attribution for bio and photo. */
+  url: string;
+};
+
+export const ministerInfo = ministers as Record<string, MinisterInfo>;
+
+/** Roles explained in the glossary. */
+export const roleTerm: Partial<Record<Role, GlossaryKey>> = {
+  "Eerste minister": "eersteMinister",
+  "Vice-eersteminister": "viceEersteminister",
+  "Minister-president": "ministerPresident",
+  "Viceminister-president": "viceministerPresident",
+  Staatssecretaris: "staatssecretaris",
+};
+
+/** Portfolios with a less obvious name, explained in the glossary. */
+export const portfolioTerm: Record<string, GlossaryKey> = {
+  Beliris: "beliris",
+  "Regie der Gebouwen": "regieDerGebouwen",
+  "Maatschappelijke Integratie": "maatschappelijkeIntegratie",
+  Grootstedenbeleid: "grootstedenbeleid",
+  "Onroerend Erfgoed": "onroerendErfgoed",
+  "Facilitair Management": "facilitairManagement",
+  "Justitie en Handhaving": "handhaving",
+  Omgeving: "omgeving",
+  Binnenland: "binnenland",
+  "Integratie en Inburgering": "inburgering",
+  "Sociale Economie": "socialeEconomie",
+  "Lokale Besturen": "lokaleBesturen",
+  Overheidsbedrijven: "overheidsbedrijven",
+  "Vlaamse Rand": "vlaamseRand",
 };
 
 export const governments: Partial<Record<ParliamentId, Government>> = {

@@ -28,6 +28,7 @@ import {
 import { governments } from "@/lib/governments";
 import { cn } from "@/lib/utils";
 import { Hemicycle } from "./hemicycle";
+import { MinisterCard, MinisterPhoto, Portfolio } from "./minister-card";
 import { PartyCard } from "./party-card";
 import { Term } from "./term";
 
@@ -549,7 +550,8 @@ export function CoalitionBuilder() {
             </CardTitle>
             <p className="text-sm text-muted-foreground">
               Sinds {government.since} · {government.members.length} leden. Wie
-              is bevoegd voor wat?
+              heeft welke <Term id="bevoegdheid" />? Tik op een minister voor
+              meer info.
             </p>
           </CardHeader>
           <CardContent>
@@ -559,15 +561,38 @@ export function CoalitionBuilder() {
                 return (
                   <li
                     key={m.name}
-                    className="grid content-start gap-2 rounded-lg border p-3"
+                    className="grid content-start gap-2.5 rounded-lg border p-3"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="grid min-w-0">
-                        <span className="font-medium">{m.name}</span>
-                        <span className="text-xs text-muted-foreground">
-                          {m.role}
-                        </span>
-                      </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <Popover>
+                        <PopoverTrigger
+                          openOnHover
+                          delay={150}
+                          closeDelay={150}
+                          aria-label={`Over ${m.name}`}
+                          className="group flex min-w-0 items-center gap-3 rounded-lg text-left"
+                        >
+                          <MinisterPhoto member={m} className="size-11" />
+                          <span className="grid min-w-0">
+                            <span className="font-medium underline-offset-2 group-hover:underline group-data-[popup-open]:underline">
+                              {m.name}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {m.role}
+                            </span>
+                          </span>
+                        </PopoverTrigger>
+                        <PopoverContent
+                          side="top"
+                          align="start"
+                          className="w-[min(92vw,360px)] bg-transparent p-0 shadow-lg ring-0"
+                        >
+                          <MinisterCard
+                            member={m}
+                            government={government.name}
+                          />
+                        </PopoverContent>
+                      </Popover>
                       <span
                         className="shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold"
                         style={{ background: party.color, color: party.ink }}
@@ -578,12 +603,7 @@ export function CoalitionBuilder() {
                     {m.portfolios.length > 0 && (
                       <ul className="flex flex-wrap gap-1">
                         {m.portfolios.map((p) => (
-                          <li
-                            key={p}
-                            className="rounded bg-muted px-1.5 py-0.5 text-xs"
-                          >
-                            {p}
-                          </li>
+                          <Portfolio key={p} name={p} />
                         ))}
                       </ul>
                     )}
