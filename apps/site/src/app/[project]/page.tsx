@@ -94,15 +94,18 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
         />
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold tracking-tight">Rondleiding</h2>
-        <ScreenshotGallery
-          shots={project.screenshots.map((shot) => ({
-            src: screenshotSrc(project, shot),
-            caption: shot.caption,
-          }))}
-        />
-      </section>
+      {/* A new project can go up before its screenshots exist. */}
+      {project.screenshots.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">Rondleiding</h2>
+          <ScreenshotGallery
+            shots={project.screenshots.map((shot) => ({
+              src: screenshotSrc(project, shot),
+              caption: shot.caption,
+            }))}
+          />
+        </section>
+      )}
 
       {projects.length > 1 && (
         <nav

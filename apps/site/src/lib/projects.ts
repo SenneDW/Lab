@@ -101,6 +101,21 @@ export const projects: Project[] = [
       { file: "11-mobiel.jpg", caption: "Op mobiel" },
     ],
   },
+  {
+    slug: "verloneur",
+    name: "Verloneur",
+    folder: "apps/verloneur",
+    tagline: "Weet wat je overhoudt",
+    description:
+      "Bereken je nettoloon en zie wat je overhoudt van elke euro opslag. Verloneur legt je loonstrook uit in gewone taal, toont de loonval bij lagere lonen en vergelijkt een opslag met maaltijd- en ecocheques. Je kan ook je loonstrook inlezen: ze blijft op je toestel.",
+    url: labUrl("verloneur"),
+    repo: "https://github.com/SenneDW/Lab/tree/main/apps/verloneur",
+    hue: 30,
+    tags: ["Werk", "Loon", "Rekenhulp"],
+    status: "in opbouw",
+    started: "2026-11",
+    screenshots: [],
+  },
 ];
 
 export const getProject = (slug: string) =>
