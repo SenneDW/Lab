@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LabAnalytics } from "@lab/shared/analytics";
 import { themeInitScript } from "@lab/shared/theme-store";
 import { SiteNav } from "@/components/site-nav";
 import { site } from "@/lib/site";
@@ -57,6 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
           {children}
         </main>
+        <LabAnalytics
+          site="lab"
+          umamiWebsiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+        />
       </body>
     </html>
   );

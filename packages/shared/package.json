@@ -8,7 +8,10 @@
     "./theme-store": "./src/theme-store.ts",
     "./lab-link": "./src/lab-link.tsx",
     "./lab-urls": "./src/lab-urls.ts",
-    "./not-found": "./src/not-found.tsx"
+    "./not-found": "./src/not-found.tsx",
+    "./analytics": "./src/analytics.tsx",
+    "./presence": "./src/presence.ts",
+    "./live-count": "./src/live-count.tsx"
   },
   "scripts": {
     "lint": "biome check",

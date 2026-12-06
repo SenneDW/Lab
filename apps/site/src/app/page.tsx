@@ -1,3 +1,4 @@
+import { LiveCount } from "@/components/live-count";
 import { ProjectCard } from "@/components/project-card";
 import { apps, games, others, type Project } from "@/lib/projects";
 
@@ -47,6 +48,7 @@ export default function Home() {
           Een verzameling webapps, een kaartspel en websites. Gratis en zonder
           account.
         </p>
+        <LiveCount />
       </section>
       {sections
         .filter((section) => section.projects.length > 0)

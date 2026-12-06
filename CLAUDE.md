@@ -9,7 +9,9 @@ One repo for every project in the Lab, as Bun workspaces:
   to Verloneur) lives only on the `feat/verloneur` branch; never merge that into `develop` or
   `main` unless the user asks.
 - `packages/shared/`: code every app uses, imported as `@lab/shared/theme`,
-  `@lab/shared/theme-store` and `@lab/shared/lab-link`. Edit it once there; never copy it into an
+  `@lab/shared/theme-store`, `@lab/shared/lab-link`, `@lab/shared/lab-urls` and
+  `@lab/shared/analytics` (visitor counting; the live counter's API is
+  `apps/site/src/app/api/presence`, backed by Upstash Redis). Edit it once there; never copy it into an
   app. Apps list it in `transpilePackages` and in an `@source` line in `globals.css`.
 - Shared rules for every project: `docs/conventions.md` and `docs/rules/` (imported below; Claude
   Code also loads this file when working inside an app folder).

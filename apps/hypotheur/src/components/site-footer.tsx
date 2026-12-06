@@ -94,6 +94,9 @@ export async function SiteFooter() {
             meegerekend.
           </p>
           <p className="text-xs text-muted-foreground">
+            Bezoeken worden anoniem geteld, zonder cookies (Umami).
+          </p>
+          <p className="text-xs text-muted-foreground">
             Deel van het{" "}
             <a
               href={labUrl("lab")}
