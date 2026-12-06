@@ -1,6 +1,7 @@
 "use client";
 
 import { LabLink } from "@lab/shared/lab-link";
+import { LiveHere } from "@lab/shared/live-count";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -56,6 +57,7 @@ export function SiteNav() {
         </div>
 
         <div className="ml-auto flex items-center gap-1">
+          <LiveHere site="hypotheur" name="Hypotheur" />
           <LabLink />
           <ThemeToggle />
           {/* Phones: hamburger button. */}

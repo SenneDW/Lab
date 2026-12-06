@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { LabAnalytics } from "@lab/shared/analytics";
 import { themeInitScript } from "@lab/shared/theme-store";
 import { MarketShell } from "@/components/market-shell";
 import { SiteFooter } from "@/components/site-footer";
@@ -61,6 +62,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteNav />
         <MarketShell>{children}</MarketShell>
         <SiteFooter />
+        <LabAnalytics
+          site="hypotheur"
+          umamiWebsiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+        />
       </body>
     </html>
   );
