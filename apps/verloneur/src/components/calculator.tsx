@@ -64,8 +64,8 @@ export function Calculator() {
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-      {/* Large screens: the form stays put and scrolls on its own if it is taller than the screen (room left for the net bar). */}
-      <div className="grid gap-6 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl">
+      {/* The form scrolls with the page: one scrollbar only. The net bar keeps the result in view. */}
+      <div className="grid gap-4">
         <PayslipUpload onApply={update} result={m} />
         <SalaryForm input={input} onChange={update} />
       </div>
