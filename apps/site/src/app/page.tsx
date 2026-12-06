@@ -1,13 +1,20 @@
 import { ProjectCard } from "@/components/project-card";
 import { apps, games, others, type Project } from "@/lib/projects";
 
-/** The sections under the apps, each with a heading of its own. Empty ones are left out. */
+/** The sections of the home page, each with a heading of its own. Empty ones are left out. */
 const sections: {
   id: string;
   title: string;
   intro: string;
   projects: Project[];
 }[] = [
+  {
+    id: "webapps",
+    title: "Kleine webapps die één vraag goed beantwoorden",
+    intro:
+      "Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten? Gratis, zonder account, en je gegevens blijven in je browser.",
+    projects: apps,
+  },
   {
     id: "om-te-spelen",
     title: "Om te spelen",
@@ -27,36 +34,34 @@ const sections: {
 export default function Home() {
   // Cards fade in one after another down the whole page, so each section starts where the
   // previous one stopped.
-  let offset = apps.length;
+  let offset = 0;
 
   return (
     <div className="flex flex-col gap-10">
       <section className="flex max-w-2xl flex-col gap-3">
         <p className="text-sm font-medium text-primary">Lab</p>
         <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Kleine webapps die één vraag goed beantwoorden.
+          Projecten van Senne De Wever
         </h1>
         <p className="text-muted-foreground text-pretty">
-          Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten?
-          Elke app hier is gratis, werkt zonder account en houdt je gegevens in
-          je browser. Je kleurkeuze reist mee van de ene app naar de andere.
+          Een verzameling webapps, een kaartspel en websites. Gratis en zonder
+          account.
         </p>
-      </section>
-      <section aria-label="Apps" className="grid gap-6 md:grid-cols-2">
-        {apps.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
-        ))}
       </section>
       {sections
         .filter((section) => section.projects.length > 0)
-        .map((section) => {
+        .map((section, i) => {
           const start = offset;
           offset += section.projects.length;
           return (
             <section
               key={section.id}
               aria-labelledby={section.id}
-              className="flex flex-col gap-6 border-t pt-10"
+              className={
+                i === 0
+                  ? "flex flex-col gap-6"
+                  : "flex flex-col gap-6 border-t pt-10"
+              }
             >
               <div className="flex max-w-2xl flex-col gap-2">
                 <h2
