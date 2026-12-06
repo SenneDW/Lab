@@ -2,7 +2,14 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { actionLabel, apps, games, getProject, projects } from "./projects";
+import {
+  actionLabel,
+  apps,
+  games,
+  getProject,
+  others,
+  projects,
+} from "./projects";
 
 const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 
@@ -12,10 +19,11 @@ describe("projects", () => {
     expect(new Set(projects.map((p) => p.hue)).size).toBe(projects.length);
   });
 
-  it("splits the projects into apps and games", () => {
-    expect([...apps, ...games]).toHaveLength(projects.length);
+  it("splits the projects into apps, games and other work", () => {
+    expect([...apps, ...games, ...others]).toHaveLength(projects.length);
     expect(apps.every((p) => p.kind === "app")).toBe(true);
     expect(games.every((p) => p.kind === "game")).toBe(true);
+    expect(others.every((p) => p.kind === "other")).toBe(true);
   });
 
   it("has a hero for every project in the site", () => {
@@ -33,8 +41,16 @@ describe("projects", () => {
     expect(lutgarden?.folder).toBeUndefined();
   });
 
-  it("opens an app and plays a game", () => {
+  it("has no source link for Strafwerk, whose repo is private", () => {
+    const strafwerk = getProject("strafwerk");
+    expect(strafwerk?.kind).toBe("other");
+    expect(strafwerk?.repo).toBeUndefined();
+    expect(strafwerk?.folder).toBeUndefined();
+  });
+
+  it("opens an app, plays a game and visits other work", () => {
     expect(actionLabel(apps[0])).toBe("Open");
     expect(actionLabel(games[0])).toBe("Speel");
+    expect(actionLabel(others[0])).toBe("Bekijk");
   });
 });
