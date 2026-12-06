@@ -2,8 +2,14 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProjectHero } from "@/components/project-hero";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
-import { getProject, heroSrc, projects, screenshotSrc } from "@/lib/projects";
+import {
+  actionLabel,
+  getProject,
+  projects,
+  screenshotSrc,
+} from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ project: project.slug }));
@@ -67,31 +73,27 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
               rel="noreferrer"
               className="inline-flex items-center gap-1 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Open {project.name}
+              {actionLabel(project)} {project.name}
               <ArrowUpRight className="size-4" />
             </a>
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              <Code className="size-4" />
-              Broncode
-            </a>
+            {/* A project in a private repo has no source to show. */}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+              >
+                <Code className="size-4" />
+                Broncode
+              </a>
+            )}
           </div>
           <p className="text-xs text-muted-foreground">
             {new URL(project.url).host}
           </p>
         </div>
-        {/* biome-ignore lint/performance/noImgElement: animated SVG banner, next/image would freeze it */}
-        <img
-          src={heroSrc(project)}
-          alt=""
-          width={1200}
-          height={420}
-          className="w-full rounded-xl border bg-muted"
-        />
+        <ProjectHero project={project} className="rounded-xl border" />
       </section>
 
       {/* A new project can go up before its screenshots exist. */}

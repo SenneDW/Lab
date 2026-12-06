@@ -1,14 +1,20 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { heroSrc, type Project } from "@/lib/projects";
+import { actionLabel, type Project } from "@/lib/projects";
+import { ProjectHero } from "./project-hero";
 
 export function ProjectCard({
   project,
   index,
+  headingLevel = 2,
 }: {
   project: Project;
   index: number;
+  /** 3 when the card sits under a section heading of its own, such as "Om te spelen". */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
+
   return (
     <article
       className="anim-fade-up group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-shadow hover:shadow-md"
@@ -16,18 +22,11 @@ export function ProjectCard({
     >
       <Link
         href={`/${project.slug}`}
-        className="block border-b bg-muted"
+        className="block border-b"
         tabIndex={-1}
         aria-hidden
       >
-        {/* biome-ignore lint/performance/noImgElement: animated SVG banner, next/image would freeze it */}
-        <img
-          src={heroSrc(project)}
-          alt=""
-          width={1200}
-          height={420}
-          className="aspect-[1200/420] w-full object-cover"
-        />
+        <ProjectHero project={project} />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-2">
@@ -36,14 +35,14 @@ export function ProjectCard({
             style={{ background: `oklch(0.55 0.12 ${project.hue})` }}
             aria-hidden
           />
-          <h2 className="text-lg font-semibold tracking-tight">
+          <Heading className="text-lg font-semibold tracking-tight">
             <Link
               href={`/${project.slug}`}
               className="after:absolute after:inset-0"
             >
               {project.name}
             </Link>
-          </h2>
+          </Heading>
           <span className="ml-auto rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
             {project.status}
           </span>
@@ -68,7 +67,7 @@ export function ProjectCard({
             rel="noreferrer"
             className="relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:ml-auto"
           >
-            Open
+            {actionLabel(project)}
             <ArrowUpRight className="size-4" />
           </a>
         </div>

@@ -12,19 +12,29 @@ export type Screenshot = { file: string; caption: string };
 export type Project = {
   slug: string;
   name: string;
-  /** Folder of the app, relative to the repo root (e.g. "apps/formateur"). */
-  folder: string;
+  /**
+   * An app answers one question and follows every rule in docs/rules; a game is for playing
+   * and has its own style. The home page shows them in separate sections.
+   */
+  kind: "app" | "game";
+  /**
+   * Folder of the app, relative to the repo root (e.g. "apps/formateur"). Leave it out for a
+   * project in its own repo: `bun scripts/sync.ts` skips it, and its images go straight into
+   * apps/site/public/projecten/<slug>/.
+   */
+  folder?: string;
   tagline: string;
   description: string;
   url: string;
-  repo: string;
+  /** Public source code. Leave it out for a private repo: then there is no "Broncode" link. */
+  repo?: string;
   /** Brand hue (oklch), used for the card accent. */
   hue: number;
   tags: string[];
   status: "live" | "in opbouw";
   /** Year and month of the first commit, e.g. "2026-11". */
   started: string;
-  /** Files in <folder>/docs/screenshots. */
+  /** Files in <folder>/docs/screenshots (or in public/projecten/<slug>/ without a folder). */
   screenshots: Screenshot[];
 };
 
@@ -32,6 +42,7 @@ export const projects: Project[] = [
   {
     slug: "formateur",
     name: "Formateur",
+    kind: "app",
     folder: "apps/formateur",
     tagline: "Bouw je eigen meerderheid",
     description:
@@ -71,6 +82,7 @@ export const projects: Project[] = [
   {
     slug: "hypotheur",
     name: "Hypotheur",
+    kind: "app",
     folder: "apps/hypotheur",
     tagline: "Weet wat je kan kopen",
     description:
@@ -104,6 +116,7 @@ export const projects: Project[] = [
   {
     slug: "verloneur",
     name: "Verloneur",
+    kind: "app",
     folder: "apps/verloneur",
     tagline: "Weet wat je overhoudt",
     description:
@@ -116,10 +129,44 @@ export const projects: Project[] = [
     started: "2026-11",
     screenshots: [],
   },
+  {
+    // In its own, private repo: no folder here and no source link.
+    slug: "lutgarden",
+    name: "Lutgarden",
+    kind: "game",
+    tagline: "Kaarten tegen de oma's van het café",
+    description:
+      "Een kaartspel van vroeger, in 3D. Je speelt tegen Lutgarde, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Met stille jazz op de achtergrond. Speel standaard, of moeilijk zoals aan een echte tafel.",
+    url: "https://lutgarden.sennedewever.be",
+    hue: 350,
+    tags: ["Kaartspel", "3D", "Tegen de computer"],
+    status: "live",
+    started: "2026-12",
+    screenshots: [
+      {
+        file: "01-menu.jpg",
+        caption: "Het menu, met de oma's die je nog moet verslaan",
+      },
+      {
+        file: "02-tafel.jpg",
+        caption:
+          "Aan tafel met drie oma's: de kaarten die passen, komen omhoog",
+      },
+    ],
+  },
 ];
+
+/** The apps, in the main section of the home page. */
+export const apps = projects.filter((project) => project.kind === "app");
+/** The games, in their own section below the apps ("Om te spelen"). */
+export const games = projects.filter((project) => project.kind === "game");
 
 export const getProject = (slug: string) =>
   projects.find((project) => project.slug === slug);
+
+/** The verb on a project's main button: you open an app and play a game. */
+export const actionLabel = (project: Project) =>
+  project.kind === "game" ? "Speel" : "Open";
 
 /** Public paths of a project's images, after `bun run sync`. */
 export const heroSrc = (project: Project) =>
