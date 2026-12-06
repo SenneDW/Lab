@@ -2,8 +2,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Code } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProjectHero } from "@/components/project-hero";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
-import { getProject, heroSrc, projects, screenshotSrc } from "@/lib/projects";
+import { getProject, projects, screenshotSrc } from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ project: project.slug }));
@@ -84,14 +85,7 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
             {new URL(project.url).host}
           </p>
         </div>
-        {/* biome-ignore lint/performance/noImgElement: animated SVG banner, next/image would freeze it */}
-        <img
-          src={heroSrc(project)}
-          alt=""
-          width={1200}
-          height={420}
-          className="w-full rounded-xl border bg-muted"
-        />
+        <ProjectHero project={project} className="rounded-xl border" />
       </section>
 
       <section className="flex flex-col gap-4">

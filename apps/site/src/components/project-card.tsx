@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { heroSrc, type Project } from "@/lib/projects";
+import type { Project } from "@/lib/projects";
+import { ProjectHero } from "./project-hero";
 
 export function ProjectCard({
   project,
@@ -16,18 +17,11 @@ export function ProjectCard({
     >
       <Link
         href={`/${project.slug}`}
-        className="block border-b bg-muted"
+        className="block border-b"
         tabIndex={-1}
         aria-hidden
       >
-        {/* biome-ignore lint/performance/noImgElement: animated SVG banner, next/image would freeze it */}
-        <img
-          src={heroSrc(project)}
-          alt=""
-          width={1200}
-          height={420}
-          className="aspect-[1200/420] w-full object-cover"
-        />
+        <ProjectHero project={project} />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center gap-2">
