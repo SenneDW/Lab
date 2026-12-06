@@ -4,7 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectHero } from "@/components/project-hero";
 import { ScreenshotGallery } from "@/components/screenshot-gallery";
-import { getProject, projects, screenshotSrc } from "@/lib/projects";
+import {
+  actionLabel,
+  getProject,
+  projects,
+  screenshotSrc,
+} from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ project: project.slug }));
@@ -68,18 +73,21 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
               rel="noreferrer"
               className="inline-flex items-center gap-1 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Open {project.name}
+              {actionLabel(project)} {project.name}
               <ArrowUpRight className="size-4" />
             </a>
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
-            >
-              <Code className="size-4" />
-              Broncode
-            </a>
+            {/* A project in a private repo has no source to show. */}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+              >
+                <Code className="size-4" />
+                Broncode
+              </a>
+            )}
           </div>
           <p className="text-xs text-muted-foreground">
             {new URL(project.url).host}
@@ -88,15 +96,18 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
         <ProjectHero project={project} className="rounded-xl border" />
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold tracking-tight">Rondleiding</h2>
-        <ScreenshotGallery
-          shots={project.screenshots.map((shot) => ({
-            src: screenshotSrc(project, shot),
-            caption: shot.caption,
-          }))}
-        />
-      </section>
+      {/* A new project can go up before its screenshots exist. */}
+      {project.screenshots.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xl font-semibold tracking-tight">Rondleiding</h2>
+          <ScreenshotGallery
+            shots={project.screenshots.map((shot) => ({
+              src: screenshotSrc(project, shot),
+              caption: shot.caption,
+            }))}
+          />
+        </section>
+      )}
 
       {projects.length > 1 && (
         <nav
