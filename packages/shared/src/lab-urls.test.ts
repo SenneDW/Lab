@@ -12,7 +12,6 @@ describe("labUrl", () => {
     expect(labUrl("hypotheur", false)).toBe(
       "https://hypotheur.sennedewever.be",
     );
-    expect(liveUrl("verloneur")).toBe("https://verloneur.sennedewever.be");
     expect(labUrl("lutgarden", false)).toBe(
       "https://lutgarden.sennedewever.be",
     );

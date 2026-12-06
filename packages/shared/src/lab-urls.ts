@@ -13,7 +13,6 @@ export const labSites = {
   lab: { host: "lab.sennedewever.be", port: 3000 },
   formateur: { host: "formateur.sennedewever.be", port: 3001 },
   hypotheur: { host: "hypotheur.sennedewever.be", port: 3002 },
-  verloneur: { host: "verloneur.sennedewever.be", port: 3003 },
   // The card game lives in its own repo; 5180 is its Vite dev server.
   lutgarden: { host: "lutgarden.sennedewever.be", port: 5180 },
 } as const;

@@ -115,22 +115,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "verloneur",
-    name: "Verloneur",
-    kind: "app",
-    folder: "apps/verloneur",
-    tagline: "Weet wat je overhoudt",
-    description:
-      "Bereken wat een opslag je netto oplevert, vanaf je huidige loon: per maand, per jaar en waar de rest naartoe gaat. Verloneur toont de loonval bij lagere lonen en legt je loonstrook uit in gewone taal. Je kan ook je loonstrook inlezen: ze blijft op je toestel.",
-    url: labUrl("verloneur"),
-    repo: "https://github.com/SenneDW/Lab/tree/main/apps/verloneur",
-    hue: 30,
-    tags: ["Werk", "Loon", "Rekenhulp"],
-    status: "in opbouw",
-    started: "2026-11",
-    screenshots: [],
-  },
-  {
     // In its own, private repo: no folder here and no source link.
     slug: "lutgarden",
     name: "Lutgarden",
