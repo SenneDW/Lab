@@ -4,6 +4,10 @@ One repo for every project in the Lab, as Bun workspaces:
 
 - `apps/<name>/`: each app (formateur, hypotheur, netto) and `apps/site/`, the Lab collection site
   (lab.sennedewever.be). Each app is its own Vercel project with that folder as Root Directory.
+- **Netto / Verloneur is parked** and may be deprecated: never release or deploy it. `apps/netto`
+  stays as it is on `main`, and its `vercel.json` always skips the build. The newer work (renamed
+  to Verloneur) lives only on the `feat/verloneur` branch; never merge that into `develop` or
+  `main` unless the user asks.
 - `packages/shared/`: code every app uses, imported as `@lab/shared/theme`,
   `@lab/shared/theme-store` and `@lab/shared/lab-link`. Edit it once there; never copy it into an
   app. Apps list it in `transpilePackages` and in an `@source` line in `globals.css`.

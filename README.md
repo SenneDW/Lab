@@ -50,6 +50,22 @@ kleurkeuze van de ene app naar de andere.
   </tr>
 </table>
 
+## En een spel
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://lutgarden.sennedewever.be"><img src="apps/site/public/projecten/lutgarden/hero.svg" alt="Lutgarden" width="100%"></a>
+      <h3>🃏 <a href="https://lutgarden.sennedewever.be">Lutgarden</a></h3>
+      <p><b>Kaarten tegen de oma's van het café.</b> Een kaartspel van vroeger, in 3D, tegen
+      Lutgarde, Annie, Lilianne en Janine. Speel op Standaard, zoals aan een echte tafel, of op
+      Makkelijk, met wat hulp.</p>
+      <p><a href="https://lutgarden.sennedewever.be">Speel in je browser</a></p>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
 ## Wat elke app belooft ❤️
 
 | | |
@@ -73,8 +89,8 @@ voor elk project gelden, de code die ze delen en de Lab-site.
 ```
 apps/formateur/   Formateur (formateur.sennedewever.be)
 apps/hypotheur/   Hypotheur (hypotheur.sennedewever.be)
-apps/netto/       Netto (in opbouw)
-apps/site/        de Lab-site voor lab.sennedewever.be
+apps/netto/       Netto (geparkeerd; Verloneur staat op de branch feat/verloneur)
+apps/site/        de Lab-site voor lab.sennedewever.be (ook met Lutgarden, dat in een eigen repo zit)
 packages/shared/  code die elke app gebruikt (@lab/shared: thema, Lab-link)
 docs/             afspraken voor alle projecten (in het Engels)
   rules/          product, design, copy en code: de regels voor elke app

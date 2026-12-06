@@ -1,3 +1,5 @@
+import { labUrl } from "@lab/shared/lab-urls";
+
 /**
  * Every project in the Lab. This list is the single source of truth:
  * the site renders it, and `bun scripts/sync.ts` (in the repo root) uses `folder` and
@@ -46,7 +48,7 @@ export const projects: Project[] = [
     tagline: "Bouw je eigen meerderheid",
     description:
       "Word zelf formateur met de Belgische verkiezingsuitslag van 9 juni 2024. Kies partijen in de Kamer, het Vlaams, Waals of Brussels Parlement en zie meteen of je coalitie een meerderheid haalt.",
-    url: "https://formateur.sennedewever.be",
+    url: labUrl("formateur"),
     repo: "https://github.com/SenneDW/Lab/tree/main/apps/formateur",
     hue: 166,
     tags: ["Politiek", "Verkiezingen 2024", "Kaarten"],
@@ -86,7 +88,7 @@ export const projects: Project[] = [
     tagline: "Weet wat je kan kopen",
     description:
       "Ontdek hoeveel je eerste woning in België mag kosten. Vul je inkomen en spaargeld in en Hypotheur berekent je maximale aankoopprijs, maandlast en totale kostprijs, mét registratierechten, notariskosten en de actuele rente.",
-    url: "https://hypotheur.sennedewever.be",
+    url: labUrl("hypotheur"),
     repo: "https://github.com/SenneDW/Lab/tree/main/apps/hypotheur",
     hue: 245,
     tags: ["Wonen", "Lenen", "Rekenhulp"],
@@ -119,8 +121,8 @@ export const projects: Project[] = [
     kind: "game",
     tagline: "Kaarten tegen de oma's van het café",
     description:
-      "Een kaartspel van vroeger, in 3D. Je speelt tegen Lutgarde, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Met stille jazz op de achtergrond. Speel standaard, of moeilijk zoals aan een echte tafel.",
-    url: "https://lutgarden.sennedewever.be",
+      "Een kaartspel van vroeger, in 3D. Je speelt tegen Lutgarde, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Met stille jazz op de achtergrond. Speel zoals aan een echte tafel, of makkelijk met wat hulp.",
+    url: labUrl("lutgarden"),
     hue: 350,
     tags: ["Kaartspel", "3D", "Tegen de computer"],
     status: "live",

@@ -42,14 +42,33 @@ check in the browser: light and dark, desktop and mobile.
 - A breaking change gets `!` after the type (`feat!: …`) and a `BREAKING CHANGE:` line in the
   body explaining what to do.
 - One topic per commit. Never commit secrets (`.env`).
-- Work on anything bigger on a branch.
+
+## Branches
+
+- **`main`** is the default branch on GitHub and is what is live.
+- **`develop`** is the branch for coding: commit and push there. Pushes to `develop` don't
+  change the live sites (at most a Vercel preview build).
+- Anything bigger gets its own branch off `develop` (`feat/<topic>`), merged back into
+  `develop` when it's done.
+- **Release:** when the user is happy with `develop`, merge it into `main` and deploy. Nothing
+  is committed on `main` directly, and nothing is merged into it unless the user asks:
+
+  ```
+  git switch main
+  git merge --no-ff develop -m "chore: release [deploy]"
+  git push
+  git switch develop
+  ```
+
+  The `[deploy]` in the merge commit builds every app that changed since its last deploy; the
+  Lab site builds on any push to `main` that changes it (see below).
 
 ## Deploys
 
 Every app is its own Vercel project on this one repo (Root Directory `apps/<name>`). Every push
 reaches all of them, but each one's `vercel.json` decides whether it builds:
 
-- **Projects (Formateur, Hypotheur, Netto, …):** build only when the commit message contains
+- **Projects (Formateur, Hypotheur, …):** build only when the commit message contains
   `[deploy]`, lowercase, **and** something changed since that app's last deploy in its own
   folder, `packages/`, or the root `package.json`/`bun.lock`. Example:
   `feat(formateur): show the party chair on party cards [deploy]`. Without `[deploy]`, the push

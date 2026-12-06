@@ -1,3 +1,5 @@
+import { labUrl } from "./lab-urls";
+
 /**
  * Link back to the Lab, for the nav bar of every project (`@lab/shared/lab-link`).
  *
@@ -7,7 +9,7 @@
 export function LabLink() {
   return (
     <a
-      href="https://lab.sennedewever.be"
+      href={labUrl("lab")}
       title="Meer gratis webapps in het Lab"
       className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
     >

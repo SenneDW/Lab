@@ -1,3 +1,4 @@
+import { labUrl } from "@lab/shared/lab-urls";
 import { monthLabel } from "@/lib/format";
 import { ECB_SOURCE_URL } from "@/lib/market/ecb";
 import { getBankTariffs } from "@/lib/market/get-bank-tariffs";
@@ -95,14 +96,14 @@ export async function SiteFooter() {
           <p className="text-xs text-muted-foreground">
             Deel van het{" "}
             <a
-              href="https://lab.sennedewever.be"
+              href={labUrl("lab")}
               className="text-primary underline-offset-2 hover:underline"
             >
               Lab
             </a>
             , gratis webapps zonder account. Ontdek ook{" "}
             <a
-              href="https://formateur.sennedewever.be"
+              href={labUrl("formateur")}
               className="text-primary underline-offset-2 hover:underline"
             >
               Formateur

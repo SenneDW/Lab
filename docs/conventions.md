@@ -24,12 +24,14 @@ Run `bun install` once at the repo root (Bun workspaces). Inside an app folder:
 
 | App | Port |
 |---|---|
-| Formateur | 3000 |
-| Hypotheur | 3001 |
-| Lab site | 3002 |
-| Netto | 3003 |
+| Lab site | 3000 |
+| Formateur | 3001 |
+| Hypotheur | 3002 |
+| Netto (parked, never released; Verloneur on `feat/verloneur`) | 3003 |
+| Lutgarden (card game, own repo, Vite) | 5180 |
 
-A new project takes the next free port.
+A new project takes the next free port. The ports are in `packages/shared/src/lab-urls.ts` too,
+so links between the sites point to localhost in development.
 
 `bun run lint`, `bun run typecheck` and `bun run test` at the root run them in every workspace.
 
@@ -40,6 +42,9 @@ Each app is its own Vercel project, connected to this repo with **Root Directory
 `<project>.sennedewever.be`, but only for the apps whose folder (or `packages/`, or the root
 `package.json`/`bun.lock`) changed since their last deploy; other pushes are skipped (see
 [rules/code.md](rules/code.md#deploys)). The same goes for preview URLs on other branches.
+`main` is the default branch and what is live; coding happens on `develop`, which is merged
+into `main` and deployed when the user is happy with it (see
+[rules/code.md](rules/code.md#branches)).
 
 The Lab site is the Vercel project `lab` with **Root Directory** `apps/site`. It has two domains:
 `lab.sennedewever.be` (the main address; canonical links point there) and `sennedewever.be`.

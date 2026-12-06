@@ -213,7 +213,7 @@ git clone https://github.com/SenneDW/Lab.git
 cd Lab
 bun install      # alle apps in één keer
 cd apps/formateur
-bun dev          # http://localhost:3000
+bun dev          # http://localhost:3001
 ```
 
 | Commando | Wat het doet |

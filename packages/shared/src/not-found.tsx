@@ -1,27 +1,22 @@
+import { labUrl } from "./lab-urls";
+
 /**
  * The 404 page every app shows (`@lab/shared/not-found`), rendered from each app's
  * `src/app/not-found.tsx` inside its own layout, so the nav and footer stay.
  *
  * `current` hides the app's own link: on its own 404, "Naar de startpagina" already goes there.
+ * The links cover every project in the Lab, the card game in its own repo included.
  */
-const apps = [
-  {
-    slug: "formateur",
-    name: "Formateur",
-    url: "https://formateur.sennedewever.be",
-  },
-  {
-    slug: "hypotheur",
-    name: "Hypotheur",
-    url: "https://hypotheur.sennedewever.be",
-  },
-  { slug: "netto", name: "Netto", url: "https://netto.sennedewever.be" },
+const projects = [
+  { slug: "formateur", name: "Formateur" },
+  { slug: "hypotheur", name: "Hypotheur" },
+  { slug: "lutgarden", name: "Lutgarden" },
 ] as const;
 
-export type LabApp = (typeof apps)[number]["slug"];
+export type LabApp = (typeof projects)[number]["slug"];
 
 export function NotFound({ current }: { current?: LabApp }) {
-  const others = apps.filter((app) => app.slug !== current);
+  const others = projects.filter((app) => app.slug !== current);
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-4 px-4 py-20 text-center sm:px-6">
@@ -48,7 +43,7 @@ export function NotFound({ current }: { current?: LabApp }) {
         {others.map((app) => (
           <a
             key={app.slug}
-            href={app.url}
+            href={labUrl(app.slug)}
             className="inline-flex h-9 items-center rounded-md px-3 text-sm text-muted-foreground underline-offset-4 transition-colors hover:bg-accent hover:text-accent-foreground hover:underline"
           >
             {app.name}

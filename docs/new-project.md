@@ -8,7 +8,9 @@
 2. **Add it to the site** in [`apps/site/src/lib/projects.ts`](../apps/site/src/lib/projects.ts):
    name, `kind: "app"`, `folder: "apps/<name>"`, tagline, description, URL, repo link
    (`https://github.com/SenneDW/Lab/tree/main/apps/<name>`), hue and the screenshots in
-   `apps/<name>/docs/screenshots/`.
+   `apps/<name>/docs/screenshots/`. Add its address and port to
+   [`packages/shared/src/lab-urls.ts`](../packages/shared/src/lab-urls.ts) and its link to the
+   404 page in [`packages/shared/src/not-found.tsx`](../packages/shared/src/not-found.tsx).
 3. **Sync** the images into the site; the script reads `projects.ts`, so there is nothing else to
    configure:
 
