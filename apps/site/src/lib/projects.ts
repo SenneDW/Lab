@@ -14,9 +14,10 @@ export type Project = {
   name: string;
   /**
    * An app answers one question and follows every rule in docs/rules; a game is for playing
-   * and has its own style. The home page shows them in separate sections.
+   * and has its own style; "other" is work outside the Lab, such as a website made for an
+   * event. The home page shows each kind in its own section.
    */
-  kind: "app" | "game";
+  kind: "app" | "game" | "other";
   /**
    * Folder of the app, relative to the repo root (e.g. "apps/formateur"). Leave it out for a
    * project in its own repo: `bun scripts/sync.ts` skips it, and its images go straight into
@@ -154,19 +155,36 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    // A website outside the Lab, in its own private repo: no folder and no source link.
+    slug: "strafwerk",
+    name: "Strafwerk",
+    kind: "other",
+    tagline: "De website van Strafwerk Affligem",
+    description:
+      "Een afterwork op vrijdag en een muziekfestival op zaterdag aan Jeugdhuis Avilo. Met de line-up, de praktische vragen, de partners en een archief van de vorige edities, elk jaar in een nieuwe stijl.",
+    url: "https://www.strafwerk-affligem.be",
+    hue: 290,
+    tags: ["Festival", "Website", "Affligem"],
+    status: "live",
+    started: "2025-02",
+    screenshots: [],
+  },
 ];
 
 /** The apps, in the main section of the home page. */
 export const apps = projects.filter((project) => project.kind === "app");
 /** The games, in their own section below the apps ("Om te spelen"). */
 export const games = projects.filter((project) => project.kind === "game");
+/** Work outside the Lab, in the last section of the home page ("Ander werk"). */
+export const others = projects.filter((project) => project.kind === "other");
 
 export const getProject = (slug: string) =>
   projects.find((project) => project.slug === slug);
 
-/** The verb on a project's main button: you open an app and play a game. */
+/** The verb on a project's main button: you open an app, play a game and visit a website. */
 export const actionLabel = (project: Project) =>
-  project.kind === "game" ? "Speel" : "Open";
+  ({ app: "Open", game: "Speel", other: "Bekijk" })[project.kind];
 
 /** Public paths of a project's images, after `bun run sync`. */
 export const heroSrc = (project: Project) =>
