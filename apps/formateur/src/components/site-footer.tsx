@@ -44,7 +44,8 @@ export function SiteFooter() {
           meerderheid is meer dan de helft van de zetels. In het Brussels
           Parlement moet een regering ook een meerderheid hebben in de
           Franstalige én de Nederlandstalige taalgroep. Formateur is een
-          rekenhulp, geen voorspelling.
+          rekenhulp, geen voorspelling. Bezoeken worden anoniem geteld, zonder
+          cookies (Umami).
         </p>
       </div>
     </footer>
