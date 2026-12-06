@@ -5,17 +5,19 @@ import { labUrl } from "./lab-urls";
  * `src/app/not-found.tsx` inside its own layout, so the nav and footer stay.
  *
  * `current` hides the app's own link: on its own 404, "Naar de startpagina" already goes there.
+ * The links cover every project in the Lab, the card game in its own repo included.
  */
-const apps = [
+const projects = [
   { slug: "formateur", name: "Formateur" },
   { slug: "hypotheur", name: "Hypotheur" },
   { slug: "verloneur", name: "Verloneur" },
+  { slug: "lutgarden", name: "Lutgarden" },
 ] as const;
 
-export type LabApp = (typeof apps)[number]["slug"];
+export type LabApp = (typeof projects)[number]["slug"];
 
 export function NotFound({ current }: { current?: LabApp }) {
-  const others = apps.filter((app) => app.slug !== current);
+  const others = projects.filter((app) => app.slug !== current);
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center gap-4 px-4 py-20 text-center sm:px-6">

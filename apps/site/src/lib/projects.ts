@@ -137,7 +137,7 @@ export const projects: Project[] = [
     tagline: "Kaarten tegen de oma's van het café",
     description:
       "Een kaartspel van vroeger, in 3D. Je speelt tegen Lutgarde, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Met stille jazz op de achtergrond. Speel standaard, of moeilijk zoals aan een echte tafel.",
-    url: "https://lutgarden.sennedewever.be",
+    url: labUrl("lutgarden"),
     hue: 350,
     tags: ["Kaartspel", "3D", "Tegen de computer"],
     status: "live",

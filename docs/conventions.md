@@ -28,8 +28,10 @@ Run `bun install` once at the repo root (Bun workspaces). Inside an app folder:
 | Formateur | 3001 |
 | Hypotheur | 3002 |
 | Verloneur | 3003 |
+| Lutgarden (card game, own repo, Vite) | 5180 |
 
-A new project takes the next free port.
+A new project takes the next free port. The ports are in `packages/shared/src/lab-urls.ts` too,
+so links between the sites point to localhost in development.
 
 `bun run lint`, `bun run typecheck` and `bun run test` at the root run them in every workspace.
 
