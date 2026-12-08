@@ -121,10 +121,10 @@ export const projects: Project[] = [
     kind: "game",
     tagline: "Kaarten tegen de oma's van het café",
     description:
-      "Een kaartspel van vroeger, in 3D. Je speelt tegen Lutgarde, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Met stille jazz op de achtergrond. Speel zoals aan een echte tafel, of makkelijk met wat hulp.",
+      "Een kaartspel in 3D tegen Lut, Annie, Lilianne en Janine, de oma's van het bruin café. Leg dubbels en straten, spring als er niets past en raak als eerste je kaarten kwijt. Elke oma speelt op haar eigen niveau, van Janine tot Lut, de grootmeester. Of speel samen aan één tafel, elk op je eigen toestel, met een code of een link. Met stille jazz op de achtergrond.",
     url: labUrl("lutgarden"),
     hue: 350,
-    tags: ["Kaartspel", "3D", "Tegen de computer"],
+    tags: ["Kaartspel", "3D", "Tegen de computer", "Samen spelen"],
     status: "live",
     started: "2026-12",
     screenshots: [
