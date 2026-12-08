@@ -96,6 +96,25 @@ export default async function ProjectPage({ params }: PageProps<"/[project]">) {
         <ProjectHero project={project} className="rounded-xl border" />
       </section>
 
+      {project.highlights && (
+        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="sr-only">Wat je krijgt</h2>
+          {project.highlights.map((h) => (
+            <div
+              key={h.title}
+              className="flex flex-col gap-1.5 rounded-xl border bg-card p-5"
+            >
+              <h3 className="font-semibold tracking-tight text-balance">
+                {h.title}
+              </h3>
+              <p className="text-sm text-muted-foreground text-pretty">
+                {h.text}
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
+
       {/* A new project can go up before its screenshots exist. */}
       {project.screenshots.length > 0 && (
         <section className="flex flex-col gap-4">

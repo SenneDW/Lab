@@ -37,7 +37,11 @@ export type Project = {
   started: string;
   /** Files in <folder>/docs/screenshots (or in public/projecten/<slug>/ without a folder). */
   screenshots: Screenshot[];
+  /** Optional: a few short blocks on the project page, under the intro, for more than the description says. */
+  highlights?: Highlight[];
 };
+
+export type Highlight = { title: string; text: string };
 
 export const projects: Project[] = [
   {
@@ -130,12 +134,47 @@ export const projects: Project[] = [
     screenshots: [
       {
         file: "01-menu.jpg",
-        caption: "Het menu, met de oma's die je nog moet verslaan",
+        caption: "Het menu, met de oma's die je al versloeg",
       },
       {
-        file: "02-tafel.jpg",
-        caption:
-          "Aan tafel met drie oma's: de kaarten die passen, komen omhoog",
+        file: "02-tegenstanders.jpg",
+        caption: "Kies één oma, of speel tegen twee of drie tegelijk",
+      },
+      {
+        file: "03-tafel.jpg",
+        caption: "Aan tafel met Annie, Lilianne en Lut",
+      },
+      {
+        file: "04-ronde.jpg",
+        caption: "Als eerste je kaarten kwijt: de anderen tellen strafpunten",
+      },
+      {
+        file: "05-spelregels.jpg",
+        caption: "De spelregels, met voorbeelden",
+      },
+      {
+        file: "06-samen.jpg",
+        caption: "Samen spelen: Mila schuift aan met de code",
+      },
+      { file: "07-mobiel-menu.jpg", caption: "Het menu op je gsm" },
+      { file: "08-mobiel-tafel.jpg", caption: "Aan tafel op je gsm" },
+    ],
+    highlights: [
+      {
+        title: "Vier oma's, vier niveaus",
+        text: "Janine speelt makkelijk, Lilianne gemiddeld, Annie moeilijk en Lut is de grootmeester. Versla ze alle vier. Geen enkele oma speelt vals: ze ziet alleen haar eigen kaarten.",
+      },
+      {
+        title: "Samen aan één tafel",
+        text: "Open een tafel en stuur de code of de link. Tot vier mensen spelen mee, elk op hun eigen toestel, en de lege stoelen vul je met oma's.",
+      },
+      {
+        title: "Zoals aan een echte tafel",
+        text: "Op Standaard krijg je geen hulp en kost een fout je punten. Op Makkelijk komen de kaarten die passen omhoog en zie je wanneer je moet springen.",
+      },
+      {
+        title: "Het bruin café",
+        text: "Oude kaarten op een groene mat, een bierviltje voor de strafpunten en stille jazz van een pianotrio. Gratis in je browser, zonder account.",
       },
     ],
   },
