@@ -57,9 +57,9 @@ kleurkeuze van de ene app naar de andere.
     <td width="50%" valign="top">
       <a href="https://lutgarden.sennedewever.be"><img src="apps/site/public/projecten/lutgarden/hero.svg" alt="Lutgarden" width="100%"></a>
       <h3>🃏 <a href="https://lutgarden.sennedewever.be">Lutgarden</a></h3>
-      <p><b>Kaarten tegen de oma's van het café.</b> Een kaartspel van vroeger, in 3D, tegen
-      Lutgarde, Annie, Lilianne en Janine. Speel op Standaard, zoals aan een echte tafel, of op
-      Makkelijk, met wat hulp.</p>
+      <p><b>Kaarten tegen de oma's van het café.</b> Een kaartspel in 3D tegen Lut, Annie,
+      Lilianne en Janine, elk op haar eigen niveau. Of speel samen aan één tafel, elk op je eigen
+      toestel, met een code of een link.</p>
       <p><a href="https://lutgarden.sennedewever.be">Speel in je browser</a></p>
     </td>
     <td width="50%"></td>
