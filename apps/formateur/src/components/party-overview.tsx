@@ -29,7 +29,10 @@ function CardGrid({
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {seats.map((s) => (
-        <li key={`${s.party}-${s.group ?? ""}`} className="grid gap-1.5">
+        <li
+          key={`${s.party}-${s.group ?? ""}`}
+          className="grid content-start gap-1.5"
+        >
           {groups && s.group && (
             <span className="text-xs text-muted-foreground">
               {groups[s.group].name}
