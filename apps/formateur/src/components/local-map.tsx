@@ -1,7 +1,7 @@
 "use client";
 
 import { Crown, Search, X } from "lucide-react";
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { PartyId } from "@/lib/elections";
 import {
@@ -15,6 +15,7 @@ import {
 import shapes from "@/lib/map/shapes-2025.json";
 import { formatNumber, formatPct, pct } from "@/lib/results";
 import { cn } from "@/lib/utils";
+import { revealBelowMap } from "./reveal";
 import { Term } from "./term";
 
 type View = "mayor" | "largest" | `in:${PartyId}`;
@@ -262,6 +263,7 @@ function Summary() {
 export function LocalMap() {
   const [view, setView] = useState<View>("mayor");
   const [hover, setHover] = useState<string | null>(null);
+  const details = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
@@ -284,7 +286,10 @@ export function LocalMap() {
     const match = searchable.find(
       (m) => m.name.toLowerCase() === v || m.nameFr.toLowerCase() === v,
     );
-    if (match) setSelected(match.nis);
+    if (match) {
+      setSelected(match.nis);
+      revealBelowMap(details.current);
+    }
   };
 
   // Legend for the current view.
@@ -331,7 +336,7 @@ export function LocalMap() {
               <select
                 value={view}
                 onChange={(e) => setView(e.target.value as View)}
-                className="h-8 rounded-md border bg-background px-2 text-sm"
+                className="h-9 rounded-md border bg-background px-2 text-sm"
               >
                 <option value="mayor">Partij van de burgemeester</option>
                 <option value="largest">Grootste lijst</option>
@@ -371,11 +376,21 @@ export function LocalMap() {
             className="w-full touch-manipulation"
             role="img"
             aria-label="Kaart van België per gemeente, lokale verkiezingen 2024"
-            onPointerOver={(e) => setHover(idAt(e.target) ?? null)}
+            onPointerOver={(e) => {
+              // Touch has no hover; a tap selects instead.
+              if (e.pointerType === "mouse") setHover(idAt(e.target) ?? null);
+            }}
             onPointerLeave={() => setHover(null)}
             onClick={(e) => {
               const id = idAt(e.target);
-              setSelected(id && id !== selected ? id : null);
+              const next = id && id !== selected ? id : null;
+              setSelected(next);
+              // A mouse can hover to preview; a tap needs the details brought into view.
+              if (
+                next &&
+                (e.nativeEvent as PointerEvent).pointerType !== "mouse"
+              )
+                revealBelowMap(details.current);
             }}
           >
             <Shapes view={view} />
@@ -448,7 +463,7 @@ export function LocalMap() {
         </CardContent>
       </Card>
 
-      <Card className="h-fit lg:sticky lg:top-4">
+      <Card ref={details} className="h-fit scroll-mt-4 lg:sticky lg:top-4">
         <CardHeader>
           <div className="flex items-start justify-between gap-2">
             <div className="grid gap-1">
@@ -469,7 +484,7 @@ export function LocalMap() {
                   setQuery("");
                 }}
                 aria-label="Selectie wissen"
-                className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="-m-2 rounded-md p-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 <X className="size-4" />
               </button>
