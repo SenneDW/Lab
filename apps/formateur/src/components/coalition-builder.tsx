@@ -273,7 +273,7 @@ export function CoalitionBuilder() {
                 type="button"
                 onClick={() => setSelection([])}
                 disabled={selected.size === 0}
-                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors hover:bg-muted disabled:opacity-50"
               >
                 <RotateCcw className="size-3.5" aria-hidden />
                 Opnieuw
@@ -282,7 +282,7 @@ export function CoalitionBuilder() {
                 type="button"
                 onClick={share}
                 disabled={selected.size === 0}
-                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors hover:bg-muted disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm transition-colors hover:bg-muted disabled:opacity-50"
               >
                 {copied ? (
                   <Check className="size-3.5" aria-hidden />
@@ -376,7 +376,11 @@ export function CoalitionBuilder() {
                           <PopoverContent
                             side="left"
                             align="start"
-                            className="w-[min(92vw,380px)] bg-transparent p-0 shadow-lg ring-0"
+                            collisionAvoidance={{
+                              side: "shift",
+                              align: "shift",
+                            }}
+                            className="max-h-(--available-height) w-[min(92vw,380px)] overflow-y-auto overscroll-contain bg-transparent p-0 shadow-lg ring-0"
                           >
                             <PartyCard id={s.party} seats={s.seats} />
                           </PopoverContent>
@@ -483,7 +487,7 @@ export function CoalitionBuilder() {
           </CardHeader>
           <CardContent className="grid gap-3">
             {parliament.cordon.length > 0 && (
-              <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
+              <label className="flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm">
                 <input
                   type="checkbox"
                   checked={cordon}

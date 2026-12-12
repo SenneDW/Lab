@@ -69,7 +69,7 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
           className={cn(
-            "rounded-md px-3 py-1 text-sm font-medium whitespace-nowrap transition-colors",
+            "rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:py-1",
             value === o.id
               ? "bg-background text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground",

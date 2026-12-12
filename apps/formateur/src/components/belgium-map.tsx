@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ELECTION_DATE, type ParliamentId, parliaments } from "@/lib/elections";
 import shapes from "@/lib/map/shapes.json";
@@ -16,6 +16,7 @@ import {
 import { cn } from "@/lib/utils";
 import { ParliamentTabs, Segmented } from "./parliament-tabs";
 import { ResultBars } from "./result-bars";
+import { revealBelowMap } from "./reveal";
 
 type Level = "gemeente" | "kieskring";
 type Area = { id: string; name: string; d: string; result?: AreaResult };
@@ -120,6 +121,7 @@ export function BelgiumMap() {
   const [level, setLevel] = useState<Level>("gemeente");
   const [view, setView] = useState<string>(WINNER);
   const [hover, setHover] = useState<string | null>(null);
+  const details = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
@@ -190,6 +192,7 @@ export function BelgiumMap() {
     if (match) {
       setLevel("gemeente");
       setSelected(match.nis);
+      revealBelowMap(details.current);
     }
   };
 
@@ -251,7 +254,7 @@ export function BelgiumMap() {
               <select
                 value={viewParty}
                 onChange={(e) => setView(e.target.value)}
-                className="h-8 rounded-md border bg-background px-2 text-sm"
+                className="h-9 rounded-md border bg-background px-2 text-sm"
               >
                 <option value={WINNER}>Grootste partij</option>
                 {seatParties.map((l) => (
@@ -269,11 +272,21 @@ export function BelgiumMap() {
               className="w-full touch-manipulation"
               role="img"
               aria-label={`Kaart van België per ${label}, ${parliaments[parliament].name}`}
-              onPointerOver={(e) => setHover(idAt(e.target) ?? null)}
+              onPointerOver={(e) => {
+                // Touch has no hover; a tap selects instead.
+                if (e.pointerType === "mouse") setHover(idAt(e.target) ?? null);
+              }}
               onPointerLeave={() => setHover(null)}
               onClick={(e) => {
                 const id = idAt(e.target);
-                setSelected(id && id !== selected ? id : null);
+                const next = id && id !== selected ? id : null;
+                setSelected(next);
+                // A mouse can hover to preview; a tap needs the details brought into view.
+                if (
+                  next &&
+                  (e.nativeEvent as PointerEvent).pointerType !== "mouse"
+                )
+                  revealBelowMap(details.current);
               }}
             >
               <Shapes
@@ -355,7 +368,7 @@ export function BelgiumMap() {
         </Card>
 
         {/* Details of the hovered or selected area, or the whole parliament */}
-        <Card className="h-fit lg:sticky lg:top-4">
+        <Card ref={details} className="h-fit scroll-mt-4 lg:sticky lg:top-4">
           <CardHeader>
             <div className="flex items-start justify-between gap-2">
               <div className="grid gap-1">
@@ -376,7 +389,7 @@ export function BelgiumMap() {
                     setQuery("");
                   }}
                   aria-label="Selectie wissen"
-                  className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  className="-m-2 rounded-md p-2.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   <X className="size-4" />
                 </button>

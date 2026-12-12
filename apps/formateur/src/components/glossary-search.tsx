@@ -108,7 +108,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
                 input.current?.focus();
               }}
               aria-label="Zoekopdracht wissen"
-              className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="size-4" aria-hidden />
             </button>
@@ -135,7 +135,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
                 <a
                   key={l}
                   href={`#letter-${l}`}
-                  className="grid size-7 place-items-center rounded-md bg-secondary text-sm font-medium text-secondary-foreground hover:bg-primary hover:text-primary-foreground"
+                  className="grid size-9 place-items-center rounded-md bg-secondary text-sm font-medium text-secondary-foreground hover:bg-primary hover:text-primary-foreground sm:size-7"
                 >
                   {l}
                 </a>
@@ -143,7 +143,7 @@ export function GlossarySearch({ items }: { items: GlossaryItem[] }) {
                 <span
                   key={l}
                   aria-hidden
-                  className="grid size-7 place-items-center text-sm text-muted-foreground/40"
+                  className="grid size-9 place-items-center text-sm text-muted-foreground/40 sm:size-7"
                 >
                   {l}
                 </span>
