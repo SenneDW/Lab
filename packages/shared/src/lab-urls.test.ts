@@ -6,6 +6,7 @@ describe("labUrl", () => {
     expect(labUrl("lab", true)).toBe("http://localhost:3000");
     expect(labUrl("formateur", true)).toBe("http://localhost:3001");
     expect(labUrl("lutgarden", true)).toBe("http://localhost:5180");
+    expect(labUrl("eetfestijn", true)).toBe("http://localhost:3004");
   });
 
   it("points to the live address otherwise", () => {

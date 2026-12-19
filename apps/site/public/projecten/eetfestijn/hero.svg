@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Eetfestijn: van tafel tot kassa. Bestellingen, keuken en kassa voor je eetfestijn.">
+  <style>
+    .sans { font-family: Geist, Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes line { 0%, 4% { opacity: 0; transform: translateX(-8px); } 10%, 100% { opacity: 1; transform: none; } }
+    @keyframes press { 0%, 34% { transform: scale(1); } 37% { transform: scale(.96); } 40%, 100% { transform: scale(1); } }
+    @keyframes soft { 0%, 36% { opacity: 1; } 39%, 88% { opacity: 0; } 94%, 100% { opacity: 1; } }
+    @keyframes solid { 0%, 36% { opacity: 0; } 39%, 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+    @keyframes toast { 0%, 40% { opacity: 0; transform: translateY(12px); } 46%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(6px); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
+    .in1 { animation: up .8s ease-out .1s both; }
+    .in2 { animation: up .8s ease-out .35s both; }
+    .in3 { animation: up .8s ease-out .6s both; }
+    .card { animation: up .9s ease-out .4s both; }
+    .l { animation: line 8s ease-out infinite; }
+    .l2 { animation-delay: .15s; } .l3 { animation-delay: .3s; }
+    .btn { transform-box: fill-box; transform-origin: center; animation: press 8s ease-in-out infinite; }
+    .soft { animation: soft 8s infinite; }
+    .solid { animation: solid 8s infinite; }
+    .toast { animation: toast 8s ease-out infinite; }
+    .glow { transform-box: fill-box; transform-origin: center; animation: breathe 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .solid { opacity: 0; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5F9FD"/>
+      <stop offset="1" stop-color="#E2EEF8"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="420" rx="28"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <g clip-path="url(#frame)"><circle class="glow" cx="1040" cy="40" r="220" fill="#126EAB" opacity=".08"/></g>
+
+  <!-- Logo: a cloche on a tray -->
+  <g transform="translate(64 64)"><g class="in1">
+    <rect width="64" height="64" rx="14" fill="#126EAB"/>
+    <g fill="none" stroke="#EFF6FD" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 40h44M14 40a18 18 0 0 1 36 0M32 22v-4" stroke-width="4"/>
+      <path d="M14 48h36" stroke-width="3"/>
+    </g>
+    <text class="sans" x="84" y="44" font-size="34" font-weight="700" fill="#0B2235" letter-spacing="-0.5">Eetfestijn</text>
+  </g></g>
+
+  <g class="in2 sans" fill="#0B2235">
+    <text x="64" y="212" font-size="56" font-weight="700" letter-spacing="-1.5">Van tafel tot kassa.</text>
+    <text x="64" y="258" font-size="24" fill="#40576B">Bestellingen, keuken en kassa voor je eetfestijn.</text>
+  </g>
+  <g class="in3 sans" font-size="18" fill="#126EAB" font-weight="600">
+    <rect x="64" y="300" width="206" height="40" rx="20" fill="#126EAB" fill-opacity=".1"/>
+    <text x="167" y="326" text-anchor="middle">Meedoen met pincode</text>
+    <rect x="282" y="300" width="196" height="40" rx="20" fill="#126EAB" fill-opacity=".1"/>
+    <text x="380" y="326" text-anchor="middle">Keuken &amp; bar live</text>
+    <rect x="490" y="300" width="214" height="40" rx="20" fill="#126EAB" fill-opacity=".1"/>
+    <text x="597" y="326" text-anchor="middle">Per tafel afrekenen</text>
+  </g>
+
+  <!-- A keuken card, with another order behind it -->
+  <g class="card sans">
+    <rect x="762" y="34" width="372" height="282" rx="22" fill="#fff" fill-opacity=".55" stroke="#D3E3F1" stroke-width="2"/>
+    <rect x="740" y="50" width="396" height="282" rx="22" fill="#fff" stroke="#D3E3F1" stroke-width="2"/>
+    <text x="772" y="112" fill="#0B2235"><tspan font-size="40" font-weight="700" letter-spacing="-1">Tafel 12</tspan><tspan dx="12" font-size="24" fill="#5B7083">Peeters</tspan></text>
+    <g font-size="21" font-weight="600" fill="#0B2235" class="num">
+      <text class="l" x="772" y="158">3× Spaghetti bolognaise</text>
+      <text class="l l2" x="772" y="190">1× Spaghetti veggie</text>
+      <text class="l l3" x="772" y="222">2× Kinderportie spaghetti</text>
+    </g>
+    <text x="772" y="254" font-size="15" fill="#5B7083" class="num">Bestelling 16 · Lotte · Besteld 19.32 u</text>
+    <g class="btn">
+      <rect x="772" y="270" width="334" height="44" rx="10" fill="#E3EEF8"/>
+      <rect class="solid" x="772" y="270" width="334" height="44" rx="10" fill="#126EAB"/>
+      <text class="soft" x="939" y="298" font-size="18" font-weight="600" fill="#126EAB" text-anchor="middle">Klaar</text>
+      <text class="solid" x="939" y="298" font-size="18" font-weight="600" fill="#EFF6FD" text-anchor="middle">Klaar</text>
+    </g>
+  </g>
+
+  <!-- The toast that says where the card went -->
+  <g class="toast sans">
+    <rect x="772" y="350" width="334" height="46" rx="12" fill="#E6F6EA" stroke="#B4E0C0" stroke-width="1.5"/>
+    <circle cx="798" cy="373" r="10" fill="none" stroke="#1D5E36" stroke-width="2"/>
+    <path d="M793.5 373.2l3 3 5.5-6" fill="none" stroke="#1D5E36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="818" y="379" font-size="16" font-weight="500" fill="#1D5E36">Tafel 12: hoofdgerecht klaar</text>
+  </g>
+</svg>

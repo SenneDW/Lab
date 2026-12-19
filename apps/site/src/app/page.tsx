@@ -13,7 +13,7 @@ const sections: {
     id: "webapps",
     title: "Kleine webapps die één vraag goed beantwoorden",
     intro:
-      "Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten? Gratis, zonder account, en je gegevens blijven in je browser.",
+      "Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten? Hoe draai je een eetfestijn zonder stapels bonnetjes? Gratis, en waar het kan zonder account en met je gegevens in je browser.",
     projects: apps,
   },
   {
@@ -45,8 +45,8 @@ export default function Home() {
           Projecten van Senne De Wever
         </h1>
         <p className="text-muted-foreground text-pretty">
-          Een verzameling webapps, een kaartspel en websites. Gratis en zonder
-          account.
+          Een verzameling webapps, een kaartspel en websites. Gratis, en bijna
+          allemaal zonder account.
         </p>
         <LiveCount />
       </section>

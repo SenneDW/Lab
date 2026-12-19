@@ -28,6 +28,7 @@ Run `bun install` once at the repo root (Bun workspaces). Inside an app folder:
 | Formateur | 3001 |
 | Hypotheur | 3002 |
 | Netto (parked, never released; Verloneur on `feat/verloneur`) | 3003 |
+| Eetfestijn (own repo) | 3004 |
 | Lutgarden (card game, own repo, Vite) | 5180 |
 
 A new project takes the next free port. The ports are in `packages/shared/src/lab-urls.ts` too,

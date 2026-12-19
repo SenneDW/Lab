@@ -41,6 +41,13 @@ describe("projects", () => {
     expect(lutgarden?.folder).toBeUndefined();
   });
 
+  it("has no source link for Eetfestijn, whose repo is private", () => {
+    const eetfestijn = getProject("eetfestijn");
+    expect(eetfestijn?.kind).toBe("app");
+    expect(eetfestijn?.repo).toBeUndefined();
+    expect(eetfestijn?.folder).toBeUndefined();
+  });
+
   it("has no source link for Strafwerk, whose repo is private", () => {
     const strafwerk = getProject("strafwerk");
     expect(strafwerk?.kind).toBe("other");
