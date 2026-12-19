@@ -48,6 +48,17 @@ kleurkeuze van de ene app naar de andere.
       <a href="apps/hypotheur">Broncode</a></p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://eetfestijn.sennedewever.be"><img src="apps/site/public/projecten/eetfestijn/hero.svg" alt="Eetfestijn" width="100%"></a>
+      <h3>🍝 <a href="https://eetfestijn.sennedewever.be">Eetfestijn</a></h3>
+      <p><b>Van tafel tot kassa.</b> Neem bestellingen op met je gsm, keuken en bar zien ze
+      meteen, en de kassa rekent per tafel af. Voor de spaghetti-, mosselen- of
+      stoofvleesavond van je club. In testfase.</p>
+      <p><a href="https://eetfestijn.sennedewever.be">Open de app</a></p>
+    </td>
+    <td width="50%"></td>
+  </tr>
 </table>
 
 ## En een spel
@@ -76,6 +87,10 @@ kleurkeuze van de ene app naar de andere.
 | 📚 **Eerlijk over de bronnen** | Elk cijfer zegt waar het vandaan komt, en wat een schatting is. |
 | 🎨 **Eén stijl, één thema** | Kies een kleur in de ene app en de andere gebruikt ze ook. |
 
+Eetfestijn is de uitzondering: daar delen alle toestellen van je ploeg dezelfde bestellingen, dus
+staat een event in een databank in de EU en log je als organisator in met Google. Je
+vrijwilligers en je gasten hebben nog altijd geen account nodig.
+
 ---
 
 <details>
@@ -90,7 +105,7 @@ voor elk project gelden, de code die ze delen en de Lab-site.
 apps/formateur/   Formateur (formateur.sennedewever.be)
 apps/hypotheur/   Hypotheur (hypotheur.sennedewever.be)
 apps/netto/       Netto (geparkeerd; Verloneur staat op de branch feat/verloneur)
-apps/site/        de Lab-site voor lab.sennedewever.be (ook met Lutgarden, dat in een eigen repo zit)
+apps/site/        de Lab-site voor lab.sennedewever.be (ook met Eetfestijn en Lutgarden, die in een eigen repo zitten)
 packages/shared/  code die elke app gebruikt (@lab/shared: thema, Lab-link)
 docs/             afspraken voor alle projecten (in het Engels)
   rules/          product, design, copy en code: de regels voor elke app

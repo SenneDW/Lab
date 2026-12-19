@@ -10,6 +10,7 @@ import { labUrl } from "./lab-urls";
 const projects = [
   { slug: "formateur", name: "Formateur" },
   { slug: "hypotheur", name: "Hypotheur" },
+  { slug: "eetfestijn", name: "Eetfestijn" },
   { slug: "lutgarden", name: "Lutgarden" },
 ] as const;
 

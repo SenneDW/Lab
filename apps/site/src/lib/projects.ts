@@ -119,6 +119,68 @@ export const projects: Project[] = [
     ],
   },
   {
+    // In its own, private repo: no folder here and no source link. Unlike the other apps it
+    // has a backend (Supabase), so every gsm of the ploeg sees the same orders; the description
+    // says organisers log in.
+    slug: "eetfestijn",
+    name: "Eetfestijn",
+    kind: "app",
+    tagline: "Van tafel tot kassa",
+    description:
+      "Neem bestellingen op aan tafel met je gsm, stuur ze naar keuken en bar, en reken per tafel af aan de kassa. Voor de spaghetti-, mosselen- of stoofvleesavond van je club, school of jeugdbeweging. Je vrijwilligers doen mee met een pincode; als organisator log je in met Google. Gratis tijdens de testfase.",
+    url: labUrl("eetfestijn"),
+    // Eetfestijn's own blue is hue 245, which Hypotheur already has here.
+    hue: 235,
+    tags: ["Verenigingen", "Bestellingen", "Kassa"],
+    status: "in opbouw",
+    started: "2026-12",
+    screenshots: [
+      {
+        file: "01-opnemer.jpg",
+        caption: "De opnemer tikt de bestelling voor tafel 23 in",
+      },
+      {
+        file: "02-keuken.jpg",
+        caption: "De keuken: elke tafel een kaart, per gang",
+      },
+      { file: "03-bar.jpg", caption: "De bar: drankjes per tafel" },
+      {
+        file: "04-kassa.jpg",
+        caption: "De kassa rekent tafel 12 af, met het wisselgeld",
+      },
+      { file: "05-tafels.jpg", caption: "Elke tafel in één oogopslag" },
+      {
+        file: "06-overzicht.jpg",
+        caption: "Het overzicht: ontvangen, verkocht en kassa tellen",
+      },
+      {
+        file: "07-beheer.jpg",
+        caption: "Beheer: menu, stock en de pincode met QR-code",
+      },
+      { file: "08-meedoen.jpg", caption: "Meedoen met een pincode" },
+      { file: "09-rol.jpg", caption: "Kies je rol" },
+      { file: "10-keuken-donker.jpg", caption: "De keuken in donkere modus" },
+    ],
+    highlights: [
+      {
+        title: "Bestellen op je eigen gsm",
+        text: "De opnemer typt het tafelnummer en tikt één keer per portie. Wat uitverkocht is, kan niemand nog bestellen, en het hoofdgerecht gaat pas naar de keuken als het voorgerecht afgeruimd is.",
+      },
+      {
+        title: "Keuken en bar zien alles live",
+        text: "Elke tafel is een kaart, per gang: voorgerecht, afruimen, hoofdgerecht, klaar om op te dienen. Het tafelnummer lees je van twee meter ver, en een tafel die te lang wacht, valt op.",
+      },
+      {
+        title: "Afrekenen per tafel",
+        text: "De kassa ziet wat elke tafel nog moet betalen, rekent het wisselgeld uit en laat een tafel in delen betalen. Kaart en Payconiq lopen via je eigen terminal.",
+      },
+      {
+        title: "Meedoen zonder account",
+        text: "Vrijwilligers scannen de QR-code of typen de pincode, geven hun voornaam en kiezen een rol. Geen app, geen wachtwoord. Je gasten merken er niets van.",
+      },
+    ],
+  },
+  {
     // In its own, private repo: no folder here and no source link.
     slug: "lutgarden",
     name: "Lutgarden",
