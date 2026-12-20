@@ -1,8 +1,11 @@
 import { LiveCount } from "@/components/live-count";
 import { ProjectCard } from "@/components/project-card";
-import { apps, games, others, type Project } from "@/lib/projects";
+import { apps, games, others, type Project, products } from "@/lib/projects";
 
-/** The sections of the home page, each with a heading of its own. Empty ones are left out. */
+/**
+ * The sections of the home page, each with a heading of its own. Empty ones are left out.
+ * Products come first.
+ */
 const sections: {
   id: string;
   title: string;
@@ -10,10 +13,17 @@ const sections: {
   projects: Project[];
 }[] = [
   {
+    id: "voor-je-vereniging",
+    title: "Voor je vereniging",
+    intro:
+      "Een volwaardige app op een eigen adres, eetfestijn.app. Je hele ploeg werkt samen, van de opnemer aan tafel tot de kassa.",
+    projects: products,
+  },
+  {
     id: "webapps",
     title: "Kleine webapps die één vraag goed beantwoorden",
     intro:
-      "Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten? Hoe draai je een eetfestijn zonder stapels bonnetjes? Gratis, en waar het kan zonder account en met je gegevens in je browser.",
+      "Welke regering is er mogelijk? Hoeveel mag mijn eerste huis kosten? Gratis, zonder account en met je gegevens in je browser.",
     projects: apps,
   },
   {
@@ -45,8 +55,8 @@ export default function Home() {
           Projecten van Senne De Wever
         </h1>
         <p className="text-muted-foreground text-pretty">
-          Een verzameling webapps, een kaartspel en websites. Gratis, en bijna
-          allemaal zonder account.
+          Eetfestijn voor je vereniging, kleine webapps, een kaartspel en
+          websites. Gratis, en bijna allemaal zonder account.
         </p>
         <LiveCount />
       </section>

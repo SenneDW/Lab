@@ -30,4 +30,6 @@ site. In `projects.ts`, leave out `folder` (`bun scripts/sync.ts` skips it and o
 its images are there) and put its `hero.svg` and screenshots straight in
 `apps/site/public/projecten/<slug>/`. Leave out `repo` when that repo is private: the site then
 shows no "Broncode" link. A game gets `kind: "game"` and appears under *Om te spelen* on the home
-page, below the apps.
+page, below the apps. A full product that verenigingen use for real, with a backend and a domain
+of its own (Eetfestijn), gets `kind: "product"`: it comes first, under *Voor je vereniging*, and
+first in the navigation.

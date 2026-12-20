@@ -8,6 +8,7 @@ import {
   games,
   getProject,
   others,
+  products,
   projects,
 } from "./projects";
 
@@ -19,8 +20,11 @@ describe("projects", () => {
     expect(new Set(projects.map((p) => p.hue)).size).toBe(projects.length);
   });
 
-  it("splits the projects into apps, games and other work", () => {
-    expect([...apps, ...games, ...others]).toHaveLength(projects.length);
+  it("splits the projects into products, apps, games and other work", () => {
+    expect([...products, ...apps, ...games, ...others]).toHaveLength(
+      projects.length,
+    );
+    expect(products.every((p) => p.kind === "product")).toBe(true);
     expect(apps.every((p) => p.kind === "app")).toBe(true);
     expect(games.every((p) => p.kind === "game")).toBe(true);
     expect(others.every((p) => p.kind === "other")).toBe(true);
@@ -43,7 +47,10 @@ describe("projects", () => {
 
   it("has no source link for Eetfestijn, whose repo is private", () => {
     const eetfestijn = getProject("eetfestijn");
-    expect(eetfestijn?.kind).toBe("app");
+    expect(eetfestijn?.kind).toBe("product");
+    expect(eetfestijn?.url).toBe("https://eetfestijn.app");
+    // First in the list, so first in the nav and on the home page.
+    expect(projects[0]).toBe(eetfestijn);
     expect(eetfestijn?.repo).toBeUndefined();
     expect(eetfestijn?.folder).toBeUndefined();
   });

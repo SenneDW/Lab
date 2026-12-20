@@ -25,7 +25,22 @@ Het Lab is een verzameling kleine webapps die zo'n vraag in één scherm beantwo
 gebouwd met [Claude Code](https://claude.com/claude-code), delen één stijl en onthouden je
 kleurkeuze van de ene app naar de andere.
 
-## De apps
+## Voor je vereniging
+
+<table>
+  <tr>
+    <td valign="top">
+      <a href="https://eetfestijn.app"><img src="apps/site/public/projecten/eetfestijn/hero.svg" alt="Eetfestijn" width="100%"></a>
+      <h3>🍝 <a href="https://eetfestijn.app">Eetfestijn</a></h3>
+      <p><b>Van tafel tot kassa.</b> Neem bestellingen op met je gsm, keuken en bar zien ze
+      meteen, en de kassa rekent per tafel af. Voor de spaghetti-, mosselen- of
+      stoofvleesavond van je vereniging. Een volwaardige app op een eigen adres, in testfase.</p>
+      <p><a href="https://eetfestijn.app">Open eetfestijn.app</a></p>
+    </td>
+  </tr>
+</table>
+
+## Kleine webapps
 
 <table>
   <tr>
@@ -47,17 +62,6 @@ kleurkeuze van de ene app naar de andere.
       <p><a href="https://hypotheur.sennedewever.be">Open de app</a> ·
       <a href="apps/hypotheur">Broncode</a></p>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://eetfestijn.sennedewever.be"><img src="apps/site/public/projecten/eetfestijn/hero.svg" alt="Eetfestijn" width="100%"></a>
-      <h3>🍝 <a href="https://eetfestijn.sennedewever.be">Eetfestijn</a></h3>
-      <p><b>Van tafel tot kassa.</b> Neem bestellingen op met je gsm, keuken en bar zien ze
-      meteen, en de kassa rekent per tafel af. Voor de spaghetti-, mosselen- of
-      stoofvleesavond van je club. In testfase.</p>
-      <p><a href="https://eetfestijn.sennedewever.be">Open de app</a></p>
-    </td>
-    <td width="50%"></td>
   </tr>
 </table>
 

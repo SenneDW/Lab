@@ -8,9 +8,9 @@ import { labUrl } from "./lab-urls";
  * The links cover every project in the Lab, the card game in its own repo included.
  */
 const projects = [
+  { slug: "eetfestijn", name: "Eetfestijn" },
   { slug: "formateur", name: "Formateur" },
   { slug: "hypotheur", name: "Hypotheur" },
-  { slug: "eetfestijn", name: "Eetfestijn" },
   { slug: "lutgarden", name: "Lutgarden" },
 ] as const;
 
