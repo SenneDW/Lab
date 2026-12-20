@@ -62,7 +62,7 @@ is. Je krijgt twee scenario's naast elkaar, en een buffer voor onverwachte koste
 gewoon op je spaarrekening staan. Want een nieuwe ketel in je eerste winter? Die komt sneller
 dan je denkt.
 
-<p align="center"><img src="docs/screenshots/01-situatie.jpg" alt="Jouw situatie invullen, met een voorstel voor een comfortabel en een maximaal budget" width="90%"></p>
+<p align="center"><img src="docs/screenshots/01-situatie.webp" alt="Jouw situatie invullen, met een voorstel voor een comfortabel en een maximaal budget" width="90%"></p>
 
 ### ⚡ Live resultaat terwijl je schuift
 
@@ -70,7 +70,7 @@ Iets meer eigen inbreng? Een jaartje langer lenen? Je ziet meteen wat het doet m
 aankoopprijs, je lening en wat je in totaal terugbetaalt. Spelen met de cijfers was nog nooit
 zo leuk (en zo leerrijk).
 
-<p align="center"><img src="docs/screenshots/02-budget.jpg" alt="Budget met live maximaal aankoopbedrag" width="90%"></p>
+<p align="center"><img src="docs/screenshots/02-budget.webp" alt="Budget met live maximaal aankoopbedrag" width="90%"></p>
 
 ### ✅ Ben je er klaar voor? Eerlijk antwoord.
 
@@ -78,7 +78,7 @@ Hypotheur zegt het je recht in je gezicht, maar wel vriendelijk. 🙂 Volstaat j
 Blijft je schuldratio onder een derde? Hou je genoeg leefgeld over? Groen, oranje of rood, met
 uitleg over wat je kan doen.
 
-<p align="center"><img src="docs/screenshots/03-klaar.jpg" alt="Checklist: ben je er klaar voor?" width="80%"></p>
+<p align="center"><img src="docs/screenshots/03-klaar.webp" alt="Checklist: ben je er klaar voor?" width="80%"></p>
 
 ### 💶 Wat het je echt kost (ook over 25 jaar)
 
@@ -86,7 +86,7 @@ Niet alleen de maandlast, maar het volledige plaatje: hoeveel je de bank uiteind
 terugbetaalt, hoeveel daarvan interest is, en wat je woning je in totaal kost. Even slikken,
 maar beter nu dan later.
 
-<p align="center"><img src="docs/screenshots/04-kostprijs.jpg" alt="Wat kost het je uiteindelijk" width="80%"></p>
+<p align="center"><img src="docs/screenshots/04-kostprijs.webp" alt="Wat kost het je uiteindelijk" width="80%"></p>
 
 ### 🔑 Kopen of huren? Eindelijk een antwoord.
 
@@ -94,7 +94,7 @@ De eeuwige discussie op familiefeesten, nu met cijfers. Hypotheur vergelijkt je 
 kopen met blijven huren en je eigen inbreng beleggen, over 10, 15 of 25 jaar. Inclusief het
 *omslagpunt*: vanaf wanneer kopen de betere keuze wordt.
 
-<p align="center"><img src="docs/screenshots/05-kopen-huren.jpg" alt="Kopen of huren: vermogen over de jaren" width="80%"></p>
+<p align="center"><img src="docs/screenshots/05-kopen-huren.webp" alt="Kopen of huren: vermogen over de jaren" width="80%"></p>
 
 ### 🇧🇪 Gemaakt voor België, tot in het kleinste detail
 
@@ -103,7 +103,7 @@ registratierechten per gewest, het wettelijke notarisbarema, inschrijving of man
 Belgische manier om de maandrente te berekenen. Je krijgt een financieel plan zoals bij een
 kredietmakelaar, en uitgaven en financiering kloppen tot op de cent.
 
-<p align="center"><img src="docs/screenshots/06-financieel-plan.jpg" alt="Financieel plan met alle kosten" width="80%"></p>
+<p align="center"><img src="docs/screenshots/06-financieel-plan.webp" alt="Financieel plan met alle kosten" width="80%"></p>
 
 ### 🏦 Wat geven de banken vandaag?
 
@@ -111,7 +111,7 @@ Hypotheur legt de tarieflijsten van Argenta, Belfius, Crelan, BNP Paribas Fortis
 elkaar en toont per bank wat dat voor jouw aankoopbudget betekent. Het verschil loopt al snel
 op tot tienduizenden euro's. Handig om mee te nemen naar je volgende afspraak. 😉
 
-<p align="center"><img src="docs/screenshots/07-banken.jpg" alt="Bankvergelijking" width="80%"></p>
+<p align="center"><img src="docs/screenshots/07-banken.webp" alt="Bankvergelijking" width="80%"></p>
 
 ### 📈 De rente van vandaag, live
 
@@ -119,7 +119,7 @@ Hypotheur rekent standaard met de rente die Belgische kopers effectief betalen, 
 de Nationale Bank. Met een grafiek van twintig jaar zie je meteen of de rente stijgt of daalt.
 Nieuwe cijfers verschijnen vanzelf.
 
-<p align="center"><img src="docs/screenshots/08-rentegrafiek.jpg" alt="Hypotheekrente in België over 20 jaar" width="90%"></p>
+<p align="center"><img src="docs/screenshots/08-rentegrafiek.webp" alt="Hypotheekrente in België over 20 jaar" width="90%"></p>
 
 ### 🧠 Nooit meer "euh, wat is een quotiteit?"
 
@@ -132,9 +132,9 @@ Werkt even vlot op je gsm als op je laptop. Licht of donker, twaalf kleurthema's
 gewoon je eigen kleur.
 
 <p align="center">
-  <img src="docs/screenshots/10-donker-oceaan.jpg" alt="Hypotheur in donkere modus" width="62%">
+  <img src="docs/screenshots/10-donker-oceaan.webp" alt="Hypotheur in donkere modus" width="62%">
   &nbsp;
-  <img src="docs/screenshots/11-mobiel.jpg" alt="Hypotheur op mobiel" width="22%">
+  <img src="docs/screenshots/11-mobiel.webp" alt="Hypotheur op mobiel" width="22%">
 </p>
 
 ---
