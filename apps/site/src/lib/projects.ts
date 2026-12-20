@@ -63,30 +63,30 @@ export const projects: Project[] = [
     started: "2026-12",
     screenshots: [
       {
-        file: "01-opnemer.jpg",
+        file: "01-opnemer.webp",
         caption: "De opnemer tikt de bestelling voor tafel 23 in",
       },
       {
-        file: "02-keuken.jpg",
+        file: "02-keuken.webp",
         caption: "De keuken: elke tafel een kaart, per gang",
       },
-      { file: "03-bar.jpg", caption: "De bar: drankjes per tafel" },
+      { file: "03-bar.webp", caption: "De bar: drankjes per tafel" },
       {
-        file: "04-kassa.jpg",
+        file: "04-kassa.webp",
         caption: "De kassa rekent tafel 12 af, met het wisselgeld",
       },
-      { file: "05-tafels.jpg", caption: "Elke tafel in één oogopslag" },
+      { file: "05-tafels.webp", caption: "Elke tafel in één oogopslag" },
       {
-        file: "06-overzicht.jpg",
+        file: "06-overzicht.webp",
         caption: "Het overzicht: ontvangen, verkocht en kassa tellen",
       },
       {
-        file: "07-beheer.jpg",
+        file: "07-beheer.webp",
         caption: "Beheer: menu, stock en de pincode met QR-code",
       },
-      { file: "08-meedoen.jpg", caption: "Meedoen met een pincode" },
-      { file: "09-rol.jpg", caption: "Kies je rol" },
-      { file: "10-keuken-donker.jpg", caption: "De keuken in donkere modus" },
+      { file: "08-meedoen.webp", caption: "Meedoen met een pincode" },
+      { file: "09-rol.webp", caption: "Kies je rol" },
+      { file: "10-keuken-donker.webp", caption: "De keuken in donkere modus" },
     ],
     highlights: [
       {
@@ -123,28 +123,28 @@ export const projects: Project[] = [
     started: "2026-11",
     screenshots: [
       {
-        file: "01-coalitiebouwer.jpg",
+        file: "01-coalitiebouwer.webp",
         caption: "De coalitiebouwer met Arizona: 82 van de 150 zetels",
       },
       {
-        file: "02-coalities.jpg",
+        file: "02-coalities.webp",
         caption: "Bekende coalities en alle kleinste meerderheden",
       },
       {
-        file: "03-kaart.jpg",
+        file: "03-kaart.webp",
         caption: "De grootste partij per gemeente voor de Kamer",
       },
       {
-        file: "04-lokaal.jpg",
+        file: "04-lokaal.webp",
         caption: "De partij van de burgemeester in alle 565 gemeenten",
       },
-      { file: "05-uitslag.jpg", caption: "Opkomst, stemmen en zetels" },
+      { file: "05-uitslag.webp", caption: "Opkomst, stemmen en zetels" },
       {
-        file: "06-begrippen.jpg",
+        file: "06-begrippen.webp",
         caption: "Verkiezingswoorden in gewone taal",
       },
-      { file: "07-donker.jpg", caption: "Donkere modus" },
-      { file: "08-mobiel.jpg", caption: "Op mobiel" },
+      { file: "07-donker.webp", caption: "Donkere modus" },
+      { file: "08-mobiel.webp", caption: "Op mobiel" },
     ],
   },
   {
@@ -163,22 +163,22 @@ export const projects: Project[] = [
     started: "2026-11",
     screenshots: [
       {
-        file: "01-situatie.jpg",
+        file: "01-situatie.webp",
         caption: "Jouw situatie, met een comfortabel en een maximaal budget",
       },
-      { file: "02-budget.jpg", caption: "Je maximale aankoopprijs, live" },
-      { file: "03-klaar.jpg", caption: "Checklist: ben je er klaar voor?" },
-      { file: "04-kostprijs.jpg", caption: "Wat het je uiteindelijk kost" },
-      { file: "05-kopen-huren.jpg", caption: "Kopen of huren" },
+      { file: "02-budget.webp", caption: "Je maximale aankoopprijs, live" },
+      { file: "03-klaar.webp", caption: "Checklist: ben je er klaar voor?" },
+      { file: "04-kostprijs.webp", caption: "Wat het je uiteindelijk kost" },
+      { file: "05-kopen-huren.webp", caption: "Kopen of huren" },
       {
-        file: "06-financieel-plan.jpg",
+        file: "06-financieel-plan.webp",
         caption: "Financieel plan met alle kosten",
       },
-      { file: "07-banken.jpg", caption: "Bankvergelijking" },
-      { file: "08-rentegrafiek.jpg", caption: "Hypotheekrente over 20 jaar" },
-      { file: "09-aflossing.jpg", caption: "Aflossingstabel" },
-      { file: "10-donker-oceaan.jpg", caption: "Donkere modus" },
-      { file: "11-mobiel.jpg", caption: "Op mobiel" },
+      { file: "07-banken.webp", caption: "Bankvergelijking" },
+      { file: "08-rentegrafiek.webp", caption: "Hypotheekrente over 20 jaar" },
+      { file: "09-aflossing.webp", caption: "Aflossingstabel" },
+      { file: "10-donker-oceaan.webp", caption: "Donkere modus" },
+      { file: "11-mobiel.webp", caption: "Op mobiel" },
     ],
   },
   {
@@ -196,31 +196,31 @@ export const projects: Project[] = [
     started: "2026-12",
     screenshots: [
       {
-        file: "01-menu.jpg",
+        file: "01-menu.webp",
         caption: "Het menu, met de oma's die je al versloeg",
       },
       {
-        file: "02-tegenstanders.jpg",
+        file: "02-tegenstanders.webp",
         caption: "Kies één oma, of speel tegen twee of drie tegelijk",
       },
       {
-        file: "03-tafel.jpg",
+        file: "03-tafel.webp",
         caption: "Aan tafel met Annie, Lilianne en Lut",
       },
       {
-        file: "04-ronde.jpg",
+        file: "04-ronde.webp",
         caption: "Als eerste je kaarten kwijt: de anderen tellen strafpunten",
       },
       {
-        file: "05-spelregels.jpg",
+        file: "05-spelregels.webp",
         caption: "De spelregels, met voorbeelden",
       },
       {
-        file: "06-samen.jpg",
+        file: "06-samen.webp",
         caption: "Samen spelen: Mila schuift aan met de code",
       },
-      { file: "07-mobiel-menu.jpg", caption: "Het menu op je gsm" },
-      { file: "08-mobiel-tafel.jpg", caption: "Aan tafel op je gsm" },
+      { file: "07-mobiel-menu.webp", caption: "Het menu op je gsm" },
+      { file: "08-mobiel-tafel.webp", caption: "Aan tafel op je gsm" },
     ],
     highlights: [
       {
