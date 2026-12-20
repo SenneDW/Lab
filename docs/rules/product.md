@@ -31,8 +31,8 @@ already exists.
   end of `<body>` in the root layout, with its own Umami website id set in that Vercel project.
   A new app also gets an entry in `labSites` (`@lab/shared/lab-urls`), or its pings are refused.
 - A README that is a Dutch product page: `docs/hero.svg` at the top (1200 × 420), a
-  "Ken je dat?" section, three steps, screenshots in `docs/screenshots/`, a *Meer uit het Lab*
-  section linking the other projects, and technical info at the bottom in a `<details>`. The
-  Lab site uses those files directly.
+  "Ken je dat?" section, three steps, screenshots in `docs/screenshots/` (WebP, at most 1600 px
+  wide, quality about 80), a *Meer uit het Lab* section linking the other projects, and
+  technical info at the bottom in a `<details>`. The Lab site uses those files directly.
 - An Open Graph image and metadata for link previews.
 - Works as well on mobile as on desktop.
