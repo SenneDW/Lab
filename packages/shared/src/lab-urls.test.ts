@@ -16,6 +16,7 @@ describe("labUrl", () => {
     expect(labUrl("lutgarden", false)).toBe(
       "https://lutgarden.sennedewever.be",
     );
+    expect(labUrl("eetfestijn", false)).toBe("https://eetfestijn.app");
   });
 
   it("gives every site its own port", () => {
