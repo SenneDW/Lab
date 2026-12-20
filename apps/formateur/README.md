@@ -55,7 +55,7 @@ Je ziet niet alleen óf het lukt, je ziet ook hoe krap het is. Herken je meteen 
 federale regering? Formateur wel: kies N-VA, MR, Les Engagés, Vooruit en CD&V en je krijgt
 *"= Arizona"* te zien.
 
-<p align="center"><img src="docs/screenshots/01-coalitiebouwer.jpg" alt="De coalitiebouwer met de Arizona-coalitie: 82 van de 150 zetels in de Kamer" width="90%"></p>
+<p align="center"><img src="docs/screenshots/01-coalitiebouwer.webp" alt="De coalitiebouwer met de Arizona-coalitie: 82 van de 150 zetels in de Kamer" width="90%"></p>
 
 ### 🧩 Alle mogelijke meerderheden, al uitgerekend
 
@@ -64,7 +64,7 @@ Dolimont), hoe vroegere coalities zoals Vivaldi en de Zweedse het met deze uitsl
 en elke *kleinste* meerderheid: coalities waarin geen enkele partij overbodig is. Met of zonder
 cordon sanitaire, jij kiest.
 
-<p align="center"><img src="docs/screenshots/02-coalities.jpg" alt="Bekende coalities en alle kleinste meerderheden, met de optie om het cordon sanitaire te respecteren" width="90%"></p>
+<p align="center"><img src="docs/screenshots/02-coalities.webp" alt="Bekende coalities en alle kleinste meerderheden, met de optie om het cordon sanitaire te respecteren" width="90%"></p>
 
 ### 🗺️ België op de kaart
 
@@ -72,7 +72,7 @@ Waar is N-VA het sterkst? In welke gemeenten won PVDA? Op de kaart zie je de gro
 het aandeel van één partij, per gemeente of per kieskring. Zoek je eigen gemeente op en bekijk de
 volledige uitslag.
 
-<p align="center"><img src="docs/screenshots/03-kaart.jpg" alt="Kaart van België met de grootste partij per gemeente voor de Kamer" width="90%"></p>
+<p align="center"><img src="docs/screenshots/03-kaart.webp" alt="Kaart van België met de grootste partij per gemeente voor de Kamer" width="90%"></p>
 
 ### 🏘️ Ook jouw gemeente
 
@@ -80,7 +80,7 @@ De gemeenteraadsverkiezingen van 13 oktober 2024 zitten er ook in. Wie werd burg
 565 gemeenten, welke lijsten vormen de meerderheid, en met wie bestuurt jouw partij? Klik op een
 gemeente voor de zetels en de stemmen.
 
-<p align="center"><img src="docs/screenshots/04-lokaal.jpg" alt="Kaart met de partij van de burgemeester in alle 565 gemeenten" width="90%"></p>
+<p align="center"><img src="docs/screenshots/04-lokaal.webp" alt="Kaart met de partij van de burgemeester in alle 565 gemeenten" width="90%"></p>
 
 ### 📊 De uitslag, zonder ruis
 
@@ -88,7 +88,7 @@ Opkomst, stemmen en percentages per partij, en het verschil tussen stemmen en ze
 heeft MR met 10,3 % van de stemmen 13,3 % van de zetels? Formateur legt het uit: de kiesdrempel,
 de kieskringen en D'Hondt.
 
-<p align="center"><img src="docs/screenshots/05-uitslag.jpg" alt="De uitslag: kiesgerechtigden, opkomst, stemmen per partij en stemmen tegenover zetels" width="90%"></p>
+<p align="center"><img src="docs/screenshots/05-uitslag.webp" alt="De uitslag: kiesgerechtigden, opkomst, stemmen per partij en stemmen tegenover zetels" width="90%"></p>
 
 ### 🇧🇪 Gemaakt voor België, met al z'n eigenaardigheden
 
@@ -103,7 +103,7 @@ Kiesdrempel, D'Hondt, taalgroep, regeerakkoord, kartel... Op de pagina *Begrippe
 allemaal bij elkaar, bijna veertig in totaal. En bij elke partij vind je in één oogopslag waar ze
 staat, waar ze voor bekend is en in welke Europese fractie ze zit.
 
-<p align="center"><img src="docs/screenshots/06-begrippen.jpg" alt="Begrippenlijst met verkiezingswoorden in gewone taal" width="80%"></p>
+<p align="center"><img src="docs/screenshots/06-begrippen.webp" alt="Begrippenlijst met verkiezingswoorden in gewone taal" width="80%"></p>
 
 ### 🎨 Mooi op elk scherm
 
@@ -111,9 +111,9 @@ Werkt even vlot op je gsm als op je laptop. Licht of donker, twaalf kleurthema's
 je eigen kleur.
 
 <p align="center">
-  <img src="docs/screenshots/07-donker.jpg" alt="Formateur in donkere modus met de Vlaamse regering in het Vlaams Parlement" width="62%">
+  <img src="docs/screenshots/07-donker.webp" alt="Formateur in donkere modus met de Vlaamse regering in het Vlaams Parlement" width="62%">
   &nbsp;
-  <img src="docs/screenshots/08-mobiel.jpg" alt="Formateur op mobiel met een Brusselse meerderheid in beide taalgroepen" width="22%">
+  <img src="docs/screenshots/08-mobiel.webp" alt="Formateur op mobiel met een Brusselse meerderheid in beide taalgroepen" width="22%">
 </p>
 
 ---
