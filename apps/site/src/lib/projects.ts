@@ -54,44 +54,40 @@ export const projects: Project[] = [
     kind: "product",
     tagline: "Van tafel tot kassa",
     description:
-      "Neem bestellingen op aan tafel met je gsm, stuur ze naar keuken en bar, en reken per tafel af aan de kassa. Voor de spaghetti-, mosselen- of stoofvleesavond van je vereniging, school of jeugdbeweging. Je vrijwilligers doen mee met een pincode; als organisator log je in met Google. Gratis tijdens de testfase.",
+      "Neem bestellingen op aan tafel met je gsm, stuur ze naar keuken en bar, en reken per tafel af aan de kassa. Voor de spaghetti-, mosselen- of stoofvleesavond van je vereniging, school of jeugdbeweging. Je vrijwilligers doen mee met een pincode; als organisator log je in met Google. De demo probeer je zonder account.",
     url: labUrl("eetfestijn"),
-    // Eetfestijn's own blue is hue 245, which Hypotheur already has here.
-    hue: 235,
+    // The jade of its logo.
+    hue: 175,
     tags: ["Verenigingen", "Bestellingen", "Kassa"],
     status: "in opbouw",
     started: "2026-12",
     screenshots: [
       {
         file: "01-opnemer.webp",
-        caption: "De opnemer tikt de bestelling voor tafel 23 in",
+        caption: "De opnemer tikt de bestelling voor tafel 24 in",
       },
       {
         file: "02-keuken.webp",
-        caption: "De keuken: elke tafel een kaart, per gang",
+        caption: "De keuken: wat te maken is, en elke tafel een kaart per gang",
       },
       { file: "03-bar.webp", caption: "De bar: drankjes per tafel" },
       {
         file: "04-kassa.webp",
-        caption: "De kassa rekent tafel 12 af, met het wisselgeld",
+        caption: "De kassa rekent tafel 12 af: cash, met de kaart of Payconiq",
       },
       { file: "05-tafels.webp", caption: "Elke tafel in één oogopslag" },
       {
         file: "06-overzicht.webp",
         caption: "Het overzicht: ontvangen, verkocht en kassa tellen",
       },
-      {
-        file: "07-beheer.webp",
-        caption: "Beheer: menu, stock en de pincode met QR-code",
-      },
-      { file: "08-meedoen.webp", caption: "Meedoen met een pincode" },
-      { file: "09-rol.webp", caption: "Kies je rol" },
-      { file: "10-keuken-donker.webp", caption: "De keuken in donkere modus" },
+      { file: "07-meedoen.webp", caption: "Meedoen met een pincode" },
+      { file: "08-demo.webp", caption: "Probeer elke rol in de demo" },
+      { file: "09-keuken-donker.webp", caption: "De keuken in donkere modus" },
     ],
     highlights: [
       {
         title: "Bestellen op je eigen gsm",
-        text: "De opnemer typt het tafelnummer en tikt één keer per portie. Wat uitverkocht is, kan niemand nog bestellen, en het hoofdgerecht gaat pas naar de keuken als het voorgerecht afgeruimd is.",
+        text: "De opnemer typt het tafelnummer en tikt één keer per portie. Wat uitverkocht is, kan niemand nog bestellen, en het hoofdgerecht gaat pas naar de keuken als het voorgerecht afgeruimd is. Een gerecht waar de keuken nog niet aan begon, pas je achteraf nog aan.",
       },
       {
         title: "Keuken en bar zien alles live",
@@ -104,6 +100,14 @@ export const projects: Project[] = [
       {
         title: "Meedoen zonder account",
         text: "Vrijwilligers scannen de QR-code of typen de pincode, geven hun voornaam en kiezen een rol. Geen app, geen wachtwoord. Je gasten merken er niets van.",
+      },
+      {
+        title: "Allergieën vallen op",
+        text: "De opnemer kijkt aan tafel na welke allergenen in een gerecht zitten en zet de allergie van een gast erbij. De keuken ziet ze meteen op de kaart. Bespreek een allergie wel altijd met de keuken.",
+      },
+      {
+        title: "Probeer het eerst uit",
+        text: "In de demo neem je zonder account een bestelling op en volg je ze in de keuken, aan de bar en aan de kassa. Op eetfestijn.app vind je ook een draaiboek en een stappenplan voor een proefavond.",
       },
     ],
   },
