@@ -34,8 +34,8 @@ kleurkeuze van de ene app naar de andere.
       <h3>🍝 <a href="https://eetfestijn.app">Eetfestijn</a></h3>
       <p><b>Van tafel tot kassa.</b> Neem bestellingen op met je gsm, keuken en bar zien ze
       meteen, en de kassa rekent per tafel af. Voor de spaghetti-, mosselen- of
-      stoofvleesavond van je vereniging. Een volwaardige app op een eigen adres, in testfase.</p>
-      <p><a href="https://eetfestijn.app">Open eetfestijn.app</a></p>
+      stoofvleesavond van je vereniging. Een volwaardige app op een eigen adres, nog in opbouw.</p>
+      <p><a href="https://eetfestijn.app">Open eetfestijn.app</a> · <a href="https://eetfestijn.app/demo">Probeer de demo</a></p>
     </td>
   </tr>
 </table>
